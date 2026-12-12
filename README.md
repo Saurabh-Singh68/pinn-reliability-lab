@@ -4,7 +4,7 @@ This folder contains a discovery-stage investigation of localized error estimati
 
 ## Current status
 
-The project combines controlled manufactured PINN experiments with a PINNacle public COMSOL Burgers1D trajectory study (30 model seeds, 15-seed locked holdout). The boundary-aware FDM correction ranks error better than residual and zero-mismatch baselines on this case, but overestimates global error and does not show decision utility. The correction-grid refinement test preserves ranking while worsening calibration/top-decile recall. Literature on nonlinear posteriori estimation and certification is substantial; no contribution or novelty is established.
+The project combines controlled studies, PINNacle Burgers1D COMSOL-reference trials, and a separate analytical Poisson1D control. Burgers 20x2/1,000-step holdout ranking improved, but correction scale was grid sensitive: one 100x5 checkpoint moved from 13,554x overestimate on 101x11 to 1.066x on 201x21. Three fresh default-architecture seeds are being checked. Poisson1D verifies the expected linear defect identity; it is not novelty evidence. No decision utility or defensible contribution is established.
 
 ## Reproduce
 

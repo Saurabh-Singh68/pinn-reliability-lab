@@ -2,7 +2,7 @@
 
 ## Current phase
 
-Stage 14: PINNacle Burgers1D external-reference and correction-grid sensitivity tests. A locked 15-seed holdout replicated improved pointwise error ranking for the boundary-aware local FDM correction (mean Spearman 0.930 vs 0.674 raw residual, 0.575 zero-mismatch), but its correction norm remains about 1.48x too large. Grid refinement raised ranking correlation while worsening scale and top-decile metrics. This is one nonlinear PDE, reduced 20x2 network and 1,000 steps; full benchmark baseline reproduction, second PDE, closest-work comparison, novelty and practical decision utility remain unestablished.
+Stage 17: Public benchmark, architecture/grid stress test, and linear-Poisson control. E013 had a 15-seed Burgers holdout ranking gain at 20x2/1,000 steps but 1.48x norm overestimation. E015 found a catastrophic 13,554x ratio on one 100x5 seed at the coarse mesh; E017 showed that 2x2 correction-grid refinement rescues that one seed, with three new default-architecture seeds now being evaluated. E016 independently verified the expected linear Poisson defect identity on an 8/7 seed split. No general nonlinear reliability, decision utility, novelty, full PINNacle reproduction, or systematic review has been established.
 
 ## Completed
 
@@ -57,3 +57,11 @@ External benchmark work is now running on PINNacle's COMSOL Burgers1D trajectory
 ## E014 update (2026-12-12)
 
 The boundary-aware ranking gain persists and slightly strengthens when the FDM correction grid is refined on the same holdout models. However, global scale overestimation worsens and top-decile recall falls. The method is promising for ranking on this trajectory, but decision utility and calibrated error estimates remain unproven.
+
+## E015 update (2026-12-12)
+
+Fresh seed 71 at PINNacle default 100x5 architecture / 1,000 steps produced mixed ranking and severe calibration failure: boundary-aware Spearman 0.909 vs residual 0.800, but top-decile recall 0.343 vs 0.657, correction norm 13,553x true error. n=1 descriptive only. Runtime 566.6 seconds per 1,000 steps; extrapolated 3.15h per seed at default 20,000 steps, so the multi-seed full budget is beyond the current CPU's practical capacity. This limits completion of the requested benchmark. Proceed with a new PDE under an explicitly cost-matched short budget; preserve the E013/Burgers checkpoint and do not tune this test seed.
+
+## E015-E017 current status (2026-12-12)
+
+E015 reveals the central unresolved issue is correction-grid resolution relative to the trained network: one official 100x5 Burgers checkpoint produced a 13,554x correction/error ratio at 101x11, but 1.066x at 201x21. Seed 71 is development; seeds 72-74 are an exploratory fixed-grid check. E016 is an expected-positive linear Poisson control and does not establish novelty. The estimator remains unvalidated across multiple nonlinear PDEs at adequate architecture/budget, and there is no demonstrated adaptive decision benefit.

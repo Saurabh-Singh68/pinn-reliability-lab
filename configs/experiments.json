@@ -269,5 +269,59 @@
       ]
     ],
     "meaning": "spatial/temporal FDM correction-grid sensitivity; same trained heldout models, no retuning"
+  },
+  "E015": {
+    "script": "experiments/analyze_pinnacle_architecture_pilot.py",
+    "seeds": [
+      71
+    ],
+    "training": "PINNacle Burgers1D, 100x5 tanh, Adam, 1000 steps, CPU, one thread",
+    "status": "exploratory single-seed; correction norm inflated 13553x; full 20k step multi-seed run impractical at measured CPU rate",
+    "training_seconds": 566.602616
+  },
+  "E016_development": {
+    "script": "experiments/analyze_pinnacle_poisson1d.py --seeds 81 82 83 84 85 86 87 88 --split development",
+    "equation": "u_xx + sin(x)=0, x in [0,2pi], exact u=sin(x)",
+    "seeds": [
+      81,
+      88
+    ],
+    "architecture": "20x2 tanh",
+    "steps": 1000,
+    "status": "analytical expected-positive control; not novelty evidence"
+  },
+  "E016_holdout": {
+    "script": "experiments/analyze_pinnacle_poisson1d.py --seeds 89 90 91 92 93 94 95 --split holdout",
+    "seeds": [
+      89,
+      95
+    ],
+    "status": "locked holdout; results in CSV/JSON"
+  },
+  "E017": {
+    "script": "experiments/diagnose_pinnacle_architecture_instability.py",
+    "seeds": [
+      71
+    ],
+    "meshes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "purpose": "post-hoc decomposition of correction-grid aliasing; repeated evaluations of one development checkpoint; no independent inference",
+    "status": "2x2 refinement rescued scale on seed 71; seeds 72-74 reserved as exploratory confirmation"
   }
 }

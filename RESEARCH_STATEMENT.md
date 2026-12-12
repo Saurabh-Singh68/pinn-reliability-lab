@@ -26,3 +26,8 @@ The candidate question above is superseded as an unvalidated exploration. The ob
 ## E013-E014 evidence update
 
 The locked PINNacle Burgers seed holdout now gives evidence for a localized ranking benefit from including known soft IC/BC mismatch in a nonlinear FDM defect solve, relative to raw residual and a zero-mismatch correction. The signal persists on finer FDM grids. The correction magnitude is poorly calibrated and top-decile recall declines with grid refinement. This narrows the empirical observation to one benchmark PDE and does not settle novelty, cost-matched decision benefit, architecture transfer, or independent-PDE transfer. The candidate statement above remains unapproved and must not be presented as a contribution claim.
+
+
+## E015-E017 revision
+
+The most important unresolved hypothesis is now mesh adequacy for the local correction, especially relative to high-capacity PINN derivative structure. E015 initially appeared to show architectural failure (13,554x correction norm), but post-hoc refinement on that same checkpoint reduced the ratio to 1.066x at a 2x2 finer space-time grid. This was selected on seed 71, so fresh seeds 72-74 are being used as an exploratory locked check. The result weakens any claim of a simple architecture failure while showing that the estimator can be unusable on the benchmark grid. E016 Poisson1D is an expected-positive linear control, not contribution evidence. No novelty claim is established.

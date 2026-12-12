@@ -80,3 +80,19 @@ On the PINNacle Burgers1D COMSOL 6.0 reference, 15 untouched seeds (56?70) show 
 ## E014: error-map ranking survives FDM grid refinement; calibration worsens
 
 On E013 holdout seeds, boundary-aware Spearman increased from 0.930 at 101x11 (dx=0.02, dt=0.1) to 0.947 at 201x21 (dx=0.01, dt=0.05) and 0.956 at 201x41 (dx=0.01, dt=0.025). It beat residual and zero-mismatch correction on all 15 seeds at every grid; Holm-adjusted p=1.83e-4 across six comparisons. But norm ratio rose from 1.480 to 1.526 and 1.560, and top-decile recall fell from 0.596 to 0.570 and 0.557. The spatial ranking gain is robust to this resolution change, while magnitude calibration remains poor and top-decile utility is not uniformly improved. Grid evaluations are repeated measures on the same trained seeds. Full per-grid intervals/counts are in `results/pinnacle_burgers_grid_refinement.json`.
+
+## E015 architecture-transfer failure
+
+One fresh seed using PINNacle's default 100x5 architecture at 1,000 Adam steps yielded boundary-aware Spearman 0.909 versus residual 0.800, but top-decile recall was lower (0.343 vs 0.657) and the correction norm was 13,553x the true error norm. This is descriptive n=1 and makes no statistical or generalization claim. Runtime was 566.6 seconds, implying about 3.15 hours per seed at 20,000 steps on this CPU. Full architecture benchmark, multi-seed comparison, and calibration remain incomplete. See `results/pinnacle_burgers_architecture_pilot.json`.
+
+## E015 architecture-transfer failure
+
+One fresh seed using PINNacle's default 100x5 architecture at 1,000 Adam steps yielded boundary-aware Spearman 0.909 versus residual 0.800, but top-decile recall was lower (0.343 vs 0.657) and correction norm was 13,553x the true error norm. This is descriptive n=1 and makes no statistical or generalization claim. Runtime was 566.6 seconds, implying about 3.15 hours per seed at 20,000 steps on this CPU. Full architecture benchmark, multi-seed comparison, and calibration remain incomplete. See `results/pinnacle_burgers_architecture_pilot.json`.
+
+## E016 analytical linear-Poisson control
+
+On an 8-seed development split and 7-seed locked holdout, the boundary-aware FDM correction recovered the analytical error field for PINNacle Poisson1D (mean Spearman about 1.000 and correction norm ratio about 1.000), outperforming raw residual and a zero-boundary correction. This verifies the expected linear defect identity with soft endpoint errors; it is not a novel result and does not address nonlinear Burgers, where E015 had a catastrophic scale failure. See `results/pinnacle_poisson1d_development.json` and `results/pinnacle_poisson1d_holdout.json`.
+
+## E017 grid-resolution diagnosis
+
+On the E015 default-width/depth seed, the coarse 101x11 correction mesh gave a 13,554x norm ratio. A 2x2 refined correction mesh reduced this to 1.066 and improved ranking/top-decile recall; the local time-slice matrix condition number stayed modest (max 190 at the coarse grid). This one-checkpoint refinement suggests unresolved residual/derivative structure, not a stable general rescue. Fresh seeds 72-74 are the locked exploratory follow-up. See `results/pinnacle_burgers_architecture_diagnosis.json`.

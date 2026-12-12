@@ -1,0 +1,52 @@
+{
+  "experiment": "E015 exploratory architecture transfer",
+  "benchmark_commit": "6f8d69c9c84c41d19644e4ceebdc64c4a11d3adf",
+  "seeds": [
+    71
+  ],
+  "architecture": "100x5 tanh",
+  "training": "vanilla PINN Adam, 1,000 steps, CPU, 1 thread",
+  "training_wall_seconds": 566.602616,
+  "data": "PINNacle bundled COMSOL Burgers1D reference; reference used only for post-fit scoring",
+  "grid_shape": [
+    101,
+    11
+  ],
+  "records": [
+    {
+      "seed": 71,
+      "architecture": "100x5 tanh",
+      "steps": 1000,
+      "checkpoint_sha256": "f8143333c3872ffbbade6275c89c7f88f3756095bbf1c653c01d6f5b6687d706",
+      "method": "residual",
+      "spearman_abs_error": 0.8003185268822721,
+      "top_decile_recall": 0.6565656565656566,
+      "correction_norm_ratio": null,
+      "relative_l2_error": 0.16671953974571246
+    },
+    {
+      "seed": 71,
+      "architecture": "100x5 tanh",
+      "steps": 1000,
+      "checkpoint_sha256": "f8143333c3872ffbbade6275c89c7f88f3756095bbf1c653c01d6f5b6687d706",
+      "method": "linearized_zero_constraint",
+      "spearman_abs_error": 0.825912688412089,
+      "top_decile_recall": 0.25252525252525254,
+      "correction_norm_ratio": 14402.939830305948,
+      "relative_l2_error": 0.16671953974571246
+    },
+    {
+      "seed": 71,
+      "architecture": "100x5 tanh",
+      "steps": 1000,
+      "checkpoint_sha256": "f8143333c3872ffbbade6275c89c7f88f3756095bbf1c653c01d6f5b6687d706",
+      "method": "linearized_boundary_aware",
+      "spearman_abs_error": 0.908786864357271,
+      "top_decile_recall": 0.3434343434343434,
+      "correction_norm_ratio": 13552.787642177878,
+      "relative_l2_error": 0.16671953974571246
+    }
+  ],
+  "inference": "No inferential test: one model seed; descriptive estimator comparison only. Not a reproduction of the 20,000-step benchmark default.",
+  "limitation": "Full 20,000-step training extrapolates to roughly 3.15 hours per seed at the observed mean rate, before analysis. Multi-seed default-budget study is not practical on this CPU."
+}

@@ -1,14 +1,14 @@
 # Next steps
 
-1. Audit the prior FDM-PINN project and compare the exact defect equation to Krasowski et al., F?hrer?Rojas (arXiv:2507.06017v2), nonlinear VPINN estimators, and certified bounds. The prior project is not currently present in this folder.
-2. Measure the official 100x5 architecture's runtime on a fresh seed at the same 1,000-step budget; estimate full 20,000-step cost and document CPU feasibility before scheduling a longer run. E011?E013 used 20x2 and 1,000 steps (5% budget).
-3. Validate the locked boundary-aware estimator on a second materially different PINNacle PDE, keeping a new seed/PDE holdout untouched. Compare residual, zero-mismatch correction, and established posteriori/certification baselines under matched operator-evaluation cost.
-4. Evaluate whether error-map-guided decisions/refinement improve error per total operator call. Until then, this is estimator ranking evidence, not decision utility.
-5. Complete a systematic literature search protocol and screen citations/implementations. The current review is targeted; no novelty claim is established.
-6. If the effect does not survive full-budget/multi-case/baseline comparisons, report this as a negative feasibility study. Do not tune additional warnings on the same manufactured examples.
+1. Continue the exact audit of the unavailable earlier FDM-PINN source. Its absence prevents a direct comparison with the current defect equation.
+2. Finish the fixed 201x21 correction-grid check on fresh default 100x5 Burgers seeds 72-74. Seed 71 was used to choose this resolution, so these are an exploratory holdout only.
+3. Run a second nonlinear PINNacle reference case with a new locked seed split and an estimator that handles its geometry/operator; Poisson1D E016 is only an analytic mechanism control, not a second nonlinear benchmark.
+4. Compare against an established posteriori/certification estimator and independent dense residual validation under matched operator-evaluation cost; investigate whether adaptive actions improve error per total evaluation.
+5. Complete the systematic literature review: database-specific searches, counts, duplicate removal, and full-text/code screening remain outstanding. Close or narrow the gap only after screening local conformal calibration, adaptive FD refinement, and residual-overfit work.
+6. If the multi-case, compute-matched study does not support useful gains, report a negative feasibility study. Do not calibrate to seed 71 or the same locked holdouts.
 
 ## Current gate
 
-E001?E014 are logged. The E013 seed holdout provides encouraging external-reference ranking evidence on one public COMSOL Burgers trajectory, with a clear magnitude-calibration failure and strict scope limits. Cross-PDE condition and remainder warning candidates failed. E014 shows rank robustness to grid refinement but continued scale/top-decile failures. The project is not complete and has no defensible novel contribution yet. The public benchmark checkout and Python 3.9/PyTorch environment are project-local; full PINNacle execution remains incomplete.
+E001-E017 are logged. E013 provides a 15-seed Burgers ranking gain on 20x2/1,000-step models with 1.48x correction-norm overestimation. E015/E017 show one 100x5 checkpoint moves from catastrophic coarse-grid scale error to near-correct scale after 2x2 refinement; fresh seed checks are underway. E016 is an expected linear control. No adaptive decision benefit, novelty, full benchmark reproduction, or systematic review has been established.
 
-E014 shows grid refinement (dx 0.02?0.01, dt 0.1?0.025) strengthens Spearman ranking but worsens correction norm calibration and top-decile recall. The next robustness tests are architecture/operator transfer and, only if justified, a normalization method fitted on development data and checked on a separate holdout.
+E014 and E017 show correction-grid resolution materially affects outputs, but E017 selected its 2x2 mesh on seed 71. Complete the independent check on seeds 72-74 before claiming a resolution effect.

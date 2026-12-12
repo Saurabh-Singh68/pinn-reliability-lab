@@ -44,3 +44,24 @@ foreach ($seed in 41..70) {
 `requirements-lock-py39.txt` captures the installed transitive versions from the local benchmark environment; the cloned repository is pinned by commit in `configs/experiments.json`. On a clean setup, recreate Python 3.9 locally with `uv`, install `benchmark/PINNacle/requirements.txt` (or the lock file), and keep all caches under `benchmark/`. The generated case-limited runner changes only `pde_list` in the official script. Training outputs/checkpoints remain local and ignored; their SHA-256 hashes are included in the tracked result CSVs so recreated checkpoints can be compared.
 
 E013 initially inspected seeds 41?43 as an exploratory pilot; these were later included in the development pool 41?55. The independent holdout is seeds 56?70. E014 reuses these holdout checkpoints to assess correction-grid sensitivity; it does not train additional models.
+
+## E015-E016 reproduction commands
+
+All commands below run from `benchmark/PINNacle` in PowerShell. The generated Poisson1D runner removes only PINNacle's 2D Delaunay tester/plot callbacks, which error on a one-dimensional input; it retains the benchmark PDE, network, losses, data sampler, Adam optimizer and 1,000-step training budget.
+
+```powershell
+$env:DDEBACKEND='pytorch'
+$env:MPLCONFIGDIR=(Join-Path (Get-Location) '..\mpl-config')
+$env:PYTHONUTF8='1'
+$env:OMP_NUM_THREADS='1'
+$env:MKL_NUM_THREADS='1'
+$env:OPENBLAS_NUM_THREADS='1'
+foreach ($seed in 81..95) {
+  ..\.venv\Scripts\python.exe benchmark_poisson1d.py --device cpu --seed $seed --iter 1000 --log-every 1000 --plot-every 2000 --hidden-layers 20*2 --name "research_poisson_1000_seed$seed"
+}
+..\.venv\Scripts\python.exe ..\..\experiments\analyze_pinnacle_poisson1d.py --seeds 81 82 83 84 85 86 87 88 --split development
+..\.venv\Scripts\python.exe ..\..\experiments\analyze_pinnacle_poisson1d.py --seeds 89 90 91 92 93 94 95 --split holdout
+..\.venv\Scripts\python.exe ..\..\experiments\analyze_pinnacle_architecture_pilot.py
+```
+
+The first two analysis calls use disjoint development/holdout seeds. The E015 analyzer expects its separately trained seed-71 default-width/depth checkpoint. These are short-budget experiments; neither is a full PINNacle reproduction.
