@@ -44,3 +44,5 @@ For soft-constrained PINNs on selected nonlinear PDEs, a localized correction th
 - Research folder exists; no FDM-PINN files are currently present in it.
 - Initial research-discovery documents are being prepared; candidate selection is provisional pending Stage 1 and deeper source review.
 
+
+- E009 tested an observable nonlinear Taylor-remainder proxy. Allen-Cahn threshold/direction fit on seeds 400-429 achieved holdout AUC 0.981 and 0.990 (negative classes n=7 and n=4); transferring unchanged to Burgers reversed the score direction, missed 4/4 dev events, and flagged 144/176 non-events. Burgers holdout had no positive events and specificity 31/180. This rejects a generic cross-PDE proxy warning; detailed counts/intervals are in `results/remainder_proxy_transfer.json`.

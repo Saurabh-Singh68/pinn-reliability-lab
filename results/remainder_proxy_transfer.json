@@ -1,0 +1,104 @@
+{
+  "threshold_fit": "Allen-Cahn seed range 400-429 only; lower estimated nonlinear Taylor remainder flags underestimation",
+  "threshold_transformed_score": -11.29487830682167,
+  "threshold_original_proxy_upper_bound": 11.29487830682167,
+  "allen_cahn": {
+    "400": {
+      "n": 29,
+      "events": 25,
+      "tp": 25,
+      "fn": 0,
+      "fp": 0,
+      "tn": 4,
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "sensitivity_ci": [
+        0.8628148284692875,
+        1.0
+      ],
+      "specificity_ci": [
+        0.3976353643835253,
+        1.0
+      ],
+      "auc": 1.0
+    },
+    "500": {
+      "n": 29,
+      "events": 22,
+      "tp": 20,
+      "fn": 2,
+      "fp": 0,
+      "tn": 7,
+      "sensitivity": 0.9090909090909091,
+      "specificity": 1.0,
+      "sensitivity_ci": [
+        0.7083872584460664,
+        0.988794413975849
+      ],
+      "specificity_ci": [
+        0.5903836027749966,
+        1.0
+      ],
+      "auc": 0.9805194805194806
+    },
+    "600": {
+      "n": 30,
+      "events": 26,
+      "tp": 24,
+      "fn": 2,
+      "fp": 0,
+      "tn": 4,
+      "sensitivity": 0.9230769230769231,
+      "specificity": 1.0,
+      "sensitivity_ci": [
+        0.7486970833046263,
+        0.9905446089962873
+      ],
+      "specificity_ci": [
+        0.3976353643835253,
+        1.0
+      ],
+      "auc": 0.9903846153846154
+    }
+  },
+  "burgers_transfer": {
+    "Burgers_development_0_19": {
+      "n": 180,
+      "events": 4,
+      "tp": 0,
+      "fn": 4,
+      "fp": 144,
+      "tn": 32,
+      "sensitivity": 0.0,
+      "specificity": 0.18181818181818182,
+      "sensitivity_ci": [
+        0.0,
+        0.6023646356164746
+      ],
+      "specificity_ci": [
+        0.12781259566710973,
+        0.24686660763620288
+      ],
+      "auc": 0.10369318181818182,
+      "auc_if_high_proxy_flags_failure": 0.8963068181818182
+    },
+    "Burgers_holdout_100_119": {
+      "n": 180,
+      "events": 0,
+      "tp": 0,
+      "fn": 0,
+      "fp": 149,
+      "tn": 31,
+      "sensitivity": null,
+      "specificity": 0.17222222222222222,
+      "sensitivity_ci": null,
+      "specificity_ci": [
+        0.12011755195973088,
+        0.23545847002817347
+      ],
+      "auc": null,
+      "auc_if_high_proxy_flags_failure": null
+    }
+  },
+  "interpretation": "Proxy direction reverses across Allen-Cahn and Burgers. It is not a cross-PDE warning without operator-aware calibration. Burgers holdout has no positive cases."
+}

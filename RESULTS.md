@@ -65,3 +65,8 @@ The locked raw condition threshold failed to transfer across evaluation resoluti
 The Allen–Cahn threshold 1.85311 on `h^2 * cond` was applied unchanged to converged Burgers results. In development it flagged 4/4 false-reassurance cases but also 176/176 non-events (specificity 0; AUC 0.892). In the separate Burgers seed range it flagged all 180 cases, despite zero observed false-reassurance events. This shows the threshold is operator-specific and unusable as a general warning. The seed-holdout has no positive events, so sensitivity/AUC are undefined. See `results/cross_operator_warning_analysis.json`.
 
 ![Error-map ranking and Allen–Cahn failure summary](results/estimator_reliability_summary.svg)
+
+
+## E009: remainder-proxy direction reverses across operators
+
+On Allen-Cahn, a development-selected low-proxy warning had AUC 0.981 and 0.990 on two seed holdouts, but each holdout contained only 7 or 4 non-failure cases. Transferred unchanged to Burgers, it missed all four development failures, flagged 144/176 non-failures, and had AUC 0.104; the opposite direction had development AUC 0.896. Burgers holdout had no positive cases and specificity was 0.172 (149/180 alarms). This is a negative transfer result with sparse classes, not evidence for a practical warning system. Detailed exact intervals and counts are in `results/remainder_proxy_transfer.json`.

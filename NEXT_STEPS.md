@@ -11,3 +11,5 @@
 ## Current gate
 
 E001–E008 are logged. The Allen–Cahn condition-warning signal generalized across evaluation grids after h² scaling but failed cross-PDE transfer to Burgers. This negative result prevents a general condition-aware abstention claim. Novelty remains unproven; the prior project is unavailable. PyTorch installation failed due package-index DNS, so experiments use SciPy random-feature networks; one fully trainable pilot had inadequate convergence and is excluded from estimator evidence.
+
+8. E009 shows the remainder proxy also fails cross-PDE transfer (direction reverses); stop tuning the same manufactured warning family. Prioritize a systematic literature/implementation audit and public benchmark/reference. If those cannot reveal an unaddressed, testable gap, write up the negative feasibility study and explicitly leave the contribution unresolved.

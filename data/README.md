@@ -18,3 +18,5 @@ E003 uses feature initialization seeds 0–19 for development and 100–119 as a
 ## Limitations
 
 Manufactured references remove numerical-reference error but do not provide external validity. The current random-feature PINNs have fixed hidden layers; the full trainable shallow network pilot did not converge reliably. No real-world trajectories, PINNacle tasks, or independent external solver data have been run.
+
+- **E009:** Reuses converged Allen-Cahn penalty-1 model seeds 400-429, 500-529, 600-629 to compute a post-fit observable Taylor-remainder proxy; threshold calibration uses only 400-429. Transfer evaluation reuses Burgers E003 development and holdout outputs. See `EXPERIMENTS.md`; this is not external data.

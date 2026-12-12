@@ -2,7 +2,7 @@
 
 ## Current phase
 
-Stage 11: cross-PDE transfer test failed. The h²-scaled condition threshold that worked across grids within Allen–Cahn flagged every Burgers case, yielding zero specificity. The warning is operator-specific. Further work must find a principled cross-operator normalization or pivot. Fully trainable shallow-network pilot exposed optimizer nonconvergence. Stage 1 remains blocked; novelty is unestablished.
+Stage 12: two warning candidates failed cross-PDE transfer. The h²-scaled condition threshold that worked across grids within Allen–Cahn flagged every Burgers case, yielding zero specificity. The warning is operator-specific. Further work must find a principled cross-operator normalization or pivot. Fully trainable shallow-network pilot exposed optimizer nonconvergence. Stage 1 remains blocked; novelty is unestablished.
 
 ## Completed
 
@@ -41,3 +41,7 @@ The broad localized-error-estimator direction is likely too weak as stated given
 
 Complete Stages 1–3, revise the candidate comparison, and present the final research statement for approval before designing experiments.
 
+
+## E009 update (2026-12-12)
+
+The nonlinear-remainder warning also failed cross-operator transfer: direction selected on Allen-Cahn missed all four Burgers development false-reassurance cases and flagged 144/176 non-events. Its Allen-Cahn holdout specificity is based on only 11 negatives combined. Both simple warning candidates now fail as general rules; novelty is unestablished. Continue with literature/benchmark audit or close this branch as a negative feasibility study rather than threshold tuning.

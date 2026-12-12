@@ -10,5 +10,6 @@
   "E006_holdout2": {"script": "experiments/allen_cahn_random_features.py 600", "seeds": [600, 629], "viscosity": 0.05, "boundary_penalties": [0.1, 1.0, 10.0], "collocation_points": 120, "evaluation_points": 401, "hidden_features": 12},
   "E006_warning_analysis": {"script": "experiments/analyze_allen_cahn_warning.py", "threshold_fit_seeds": [400, 429], "threshold_test_seeds": [[500, 529], [600, 629]], "metric": "linearized operator condition number"},
   "E007": {"script": "experiments/condition_grid_sweep.py", "seed_ranges": [[400, 429], [500, 529], [600, 629]], "evaluation_grid_points": [101, 201, 401, 801], "boundary_penalty": 1.0, "warning_normalization": "h^2 * condition number"},
-  "E008": {"script": "experiments/analyze_cross_operator_warning.py", "threshold_source": "Allen-Cahn development at 401 points", "application": "Burgers development and holdout, no retuning"}
+  "E008": {"script": "experiments/analyze_cross_operator_warning.py", "threshold_source": "Allen-Cahn development at 401 points", "application": "Burgers development and holdout, no retuning"},
+  "E009": {"script": "experiments/allen_cahn_remainder_proxy.py; experiments/analyze_remainder_proxy_transfer.py", "threshold_fit_seeds": [400, 429], "threshold_holdout_seeds": [[500, 529], [600, 629]], "transfer": "Burgers development 0-19 and seed holdout 100-119; no retuning", "result": "negative: score direction reverses across operators"}
 }

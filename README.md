@@ -24,6 +24,8 @@ python experiments/analyze_allen_cahn_warning.py
 python experiments/condition_grid_sweep.py
 python experiments/analyze_condition_grid.py
 python experiments/analyze_cross_operator_warning.py
+python experiments/allen_cahn_remainder_proxy.py
+python experiments/analyze_remainder_proxy_transfer.py
 python experiments/make_figures.py
 python -m unittest discover -s tests -v
 ```
@@ -43,3 +45,6 @@ The boundary-aware correction ranked pointwise error better than a zero-boundary
 - `RESEARCH_GAPS.md`
 - `RESULTS.md`
 - `PROJECT_STATUS.md`
+
+
+The warning analyses have now failed cross-PDE transfer: both the h-squared condition threshold and the nonlinear-remainder proxy are operator/setup dependent. E009's holdout warning metrics have very small negative classes; see `EXPERIMENTS.md` and the JSON artifact. No contribution or general safety claim is established.
