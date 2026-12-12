@@ -1,0 +1,56 @@
+{
+  "raw_residual": {
+    "spearman": {
+      "mean": 0.022085011523784333,
+      "sd": 0.2504191980711154
+    },
+    "top10_recall": {
+      "mean": 0.24100000000000002,
+      "sd": 0.2552389836516166
+    },
+    "mae_map": {
+      "mean": 1.8355533596723808,
+      "sd": 0.5397008636990565
+    }
+  },
+  "residual_only_defect": {
+    "spearman": {
+      "mean": 0.19555266936184684,
+      "sd": 0.5556962205500502
+    },
+    "top10_recall": {
+      "mean": 0.35200000000000004,
+      "sd": 0.4196949815652081
+    },
+    "mae_map": {
+      "mean": 0.02357235242090792,
+      "sd": 0.015804483528899422
+    }
+  },
+  "boundary_aware_defect": {
+    "spearman": {
+      "mean": 0.9998074318963236,
+      "sd": 0.00034091085284914004
+    },
+    "top10_recall": {
+      "mean": 0.9935,
+      "sd": 0.017357289828889812
+    },
+    "mae_map": {
+      "mean": 0.00013095485576143705,
+      "sd": 8.862084265198205e-05
+    }
+  },
+  "paired_test_boundary_vs_residual_only_spearman": {
+    "test": "Wilcoxon signed-rank, one-sided",
+    "statistic": 1275.0,
+    "p_value": 8.881784197001252e-16,
+    "n_seeds": 50
+  },
+  "design": {
+    "seeds": 50,
+    "grid_points": 401,
+    "noise_sd": "1.5% of residual SD",
+    "scope": "manufactured linear Poisson sanity control; not PINN training or nonlinear validation"
+  }
+}

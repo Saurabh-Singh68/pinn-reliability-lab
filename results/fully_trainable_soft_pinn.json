@@ -1,0 +1,297 @@
+{
+  "design": {
+    "equation": "-0.1 u_xx + u u_x = f; exact u=sin(pi*x)+0.35 sin(3 pi*x), zero Dirichlet",
+    "architecture": "1-6-1 tanh MLP; all weights and biases trainable",
+    "seeds": 30,
+    "penalties": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "collocation_points": 100,
+    "evaluation_points": 401,
+    "optimizer": "SciPy least_squares with analytic full parameter Jacobian; max_nfev=1000; xtol=ftol=1e-8; gtol=1e-4",
+    "scope": "shallow fully trainable PINN; one manufactured nonlinear PDE"
+  },
+  "groups": {
+    "0.1": {
+      "raw_residual": {
+        "solution_rel_l2": {
+          "mean": 0.26988464018578096,
+          "sd": 0.8107936022208392
+        },
+        "training_residual_rms": {
+          "mean": 0.0023612394631057467,
+          "sd": 0.002938483477713
+        },
+        "boundary_mismatch_l2": {
+          "mean": 0.25578777464828784,
+          "sd": 0.5491139699359804
+        },
+        "spearman": {
+          "mean": 0.12103433835845895,
+          "sd": 0.23359337131842287
+        },
+        "top10_recall": {
+          "mean": 0.35749999999999993,
+          "sd": 0.25104522878667046
+        },
+        "map_mae": {
+          "mean": 0.1862655314942761,
+          "sd": 0.587016024536939
+        },
+        "convergence_rate": 0.06666666666666667
+      },
+      "linearized_residual_only": {
+        "solution_rel_l2": {
+          "mean": 0.26988464018578096,
+          "sd": 0.8107936022208392
+        },
+        "training_residual_rms": {
+          "mean": 0.0023612394631057467,
+          "sd": 0.002938483477713
+        },
+        "boundary_mismatch_l2": {
+          "mean": 0.25578777464828784,
+          "sd": 0.5491139699359804
+        },
+        "spearman": {
+          "mean": 0.00579248372186748,
+          "sd": 0.25124930085401265
+        },
+        "top10_recall": {
+          "mean": 0.06749999999999999,
+          "sd": 0.11802067323289098
+        },
+        "map_mae": {
+          "mean": 0.1878844181145341,
+          "sd": 0.588110488214878
+        },
+        "convergence_rate": 0.06666666666666667
+      },
+      "linearized_boundary_aware": {
+        "solution_rel_l2": {
+          "mean": 0.26988464018578096,
+          "sd": 0.8107936022208392
+        },
+        "training_residual_rms": {
+          "mean": 0.0023612394631057467,
+          "sd": 0.002938483477713
+        },
+        "boundary_mismatch_l2": {
+          "mean": 0.25578777464828784,
+          "sd": 0.5491139699359804
+        },
+        "spearman": {
+          "mean": 0.9312990390549236,
+          "sd": 0.2391361749086359
+        },
+        "top10_recall": {
+          "mean": 0.9225,
+          "sd": 0.2517481979526642
+        },
+        "map_mae": {
+          "mean": 0.041415178416134714,
+          "sd": 0.14765245820374936
+        },
+        "convergence_rate": 0.06666666666666667
+      },
+      "paired_test": {
+        "wilcoxon_stat": 465.0,
+        "p_one_sided": 9.313225746154785e-10,
+        "mean_delta": 0.9255065553330563,
+        "bootstrap_95_ci": [
+          0.8247511922079069,
+          1.021621005245526
+        ],
+        "n": 30
+      }
+    },
+    "1.0": {
+      "raw_residual": {
+        "solution_rel_l2": {
+          "mean": 0.5092150990266745,
+          "sd": 1.1120423934081065
+        },
+        "training_residual_rms": {
+          "mean": 0.007000474999017866,
+          "sd": 0.01085814825637682
+        },
+        "boundary_mismatch_l2": {
+          "mean": 0.34451603672419623,
+          "sd": 0.6964704236883554
+        },
+        "spearman": {
+          "mean": 0.08347574337854688,
+          "sd": 0.28283492858971127
+        },
+        "top10_recall": {
+          "mean": 0.3166666666666666,
+          "sd": 0.22565358457131818
+        },
+        "map_mae": {
+          "mean": 0.360904408976353,
+          "sd": 0.79473081540675
+        },
+        "convergence_rate": 0.2
+      },
+      "linearized_residual_only": {
+        "solution_rel_l2": {
+          "mean": 0.5092150990266745,
+          "sd": 1.1120423934081065
+        },
+        "training_residual_rms": {
+          "mean": 0.007000474999017866,
+          "sd": 0.01085814825637682
+        },
+        "boundary_mismatch_l2": {
+          "mean": 0.34451603672419623,
+          "sd": 0.6964704236883554
+        },
+        "spearman": {
+          "mean": 0.01439607183788618,
+          "sd": 0.3472235405126498
+        },
+        "top10_recall": {
+          "mean": 0.13583333333333333,
+          "sd": 0.17154009953106136
+        },
+        "map_mae": {
+          "mean": 0.364838899091129,
+          "sd": 0.8010333608898627
+        },
+        "convergence_rate": 0.2
+      },
+      "linearized_boundary_aware": {
+        "solution_rel_l2": {
+          "mean": 0.5092150990266745,
+          "sd": 1.1120423934081065
+        },
+        "training_residual_rms": {
+          "mean": 0.007000474999017866,
+          "sd": 0.01085814825637682
+        },
+        "boundary_mismatch_l2": {
+          "mean": 0.34451603672419623,
+          "sd": 0.6964704236883554
+        },
+        "spearman": {
+          "mean": 0.840405246785305,
+          "sd": 0.3597000992852951
+        },
+        "top10_recall": {
+          "mean": 0.8283333333333334,
+          "sd": 0.37747649694666613
+        },
+        "map_mae": {
+          "mean": 0.09994422336393302,
+          "sd": 0.22488053363116228
+        },
+        "convergence_rate": 0.2
+      },
+      "paired_test": {
+        "wilcoxon_stat": 465.0,
+        "p_one_sided": 9.313225746154785e-10,
+        "mean_delta": 0.8260091749474187,
+        "bootstrap_95_ci": [
+          0.6968973917205074,
+          0.963330852571126
+        ],
+        "n": 30
+      }
+    },
+    "10.0": {
+      "raw_residual": {
+        "solution_rel_l2": {
+          "mean": 0.0005875859698726932,
+          "sd": 0.0007507686206337823
+        },
+        "training_residual_rms": {
+          "mean": 0.0020021705594119683,
+          "sd": 0.002242158120695854
+        },
+        "boundary_mismatch_l2": {
+          "mean": 0.0009021875141113298,
+          "sd": 0.001118324286651035
+        },
+        "spearman": {
+          "mean": 0.28477847886046775,
+          "sd": 0.3425796273776155
+        },
+        "top10_recall": {
+          "mean": 0.4383333333333333,
+          "sd": 0.21553195352083124
+        },
+        "map_mae": {
+          "mean": 0.0010320312216512133,
+          "sd": 0.0010734692723316126
+        },
+        "convergence_rate": 0.26666666666666666
+      },
+      "linearized_residual_only": {
+        "solution_rel_l2": {
+          "mean": 0.0005875859698726932,
+          "sd": 0.0007507686206337823
+        },
+        "training_residual_rms": {
+          "mean": 0.0020021705594119683,
+          "sd": 0.002242158120695854
+        },
+        "boundary_mismatch_l2": {
+          "mean": 0.0009021875141113298,
+          "sd": 0.001118324286651035
+        },
+        "spearman": {
+          "mean": 0.25323954358257456,
+          "sd": 0.3956062695643811
+        },
+        "top10_recall": {
+          "mean": 0.16666666666666666,
+          "sd": 0.20035887342695738
+        },
+        "map_mae": {
+          "mean": 0.0003549316537385414,
+          "sd": 0.00046507319135653455
+        },
+        "convergence_rate": 0.26666666666666666
+      },
+      "linearized_boundary_aware": {
+        "solution_rel_l2": {
+          "mean": 0.0005875859698726932,
+          "sd": 0.0007507686206337823
+        },
+        "training_residual_rms": {
+          "mean": 0.0020021705594119683,
+          "sd": 0.002242158120695854
+        },
+        "boundary_mismatch_l2": {
+          "mean": 0.0009021875141113298,
+          "sd": 0.001118324286651035
+        },
+        "spearman": {
+          "mean": 0.9999956360751123,
+          "sd": 3.898946132957942e-06
+        },
+        "top10_recall": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "map_mae": {
+          "mean": 2.412488753925348e-07,
+          "sd": 3.316160452790624e-07
+        },
+        "convergence_rate": 0.26666666666666666
+      },
+      "paired_test": {
+        "wilcoxon_stat": 465.0,
+        "p_one_sided": 9.313225746154785e-10,
+        "mean_delta": 0.7467560924925377,
+        "bootstrap_95_ci": [
+          0.6072559208952027,
+          0.8863308895668819
+        ],
+        "n": 30
+      }
+    }
+  }
+}

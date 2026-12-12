@@ -1,0 +1,42 @@
+# Project status
+
+## Current phase
+
+Stage 10: the E006 condition warning was tested across four grid resolutions. Raw condition thresholds failed to transfer; h²-scaled condition retained 46/48 sensitivity and 11/11 specificity across two holdouts at all grids. This remains one operator/model and requires cross-PDE validation. Fully trainable shallow-network pilot exposed optimizer nonconvergence. Stage 1 remains blocked; novelty is unestablished.
+
+## Completed
+
+- Read the research mission and confirmed the designated folder.
+- Inspected the folder twice; no source code, result files, or prior research logs were present.
+- Began a verified-source review of established PINN failures, adaptive sampling, benchmarks, and error estimation.
+- Compared six candidate problems with explicit scores and explanations.
+- Drafted a provisional research statement and falsifiable hypotheses.
+- Implemented `experiments/boundary_defect_control.py`, a reproducible manufactured 1-D Poisson sanity control with three scores and 50 seeds.
+- Saved CSV/JSON outputs and independently verified 150 result rows across 50 seeds and 3 methods.
+- The boundary-aware defect estimate ranked true error extremely well in this controlled setup (mean Spearman 0.9998 vs 0.1956 for residual-only defect; paired one-sided Wilcoxon p=8.88e-16). This is a sanity check whose setup supplies the exact boundary mismatch; it is not evidence on trained PINNs or nonlinear PDEs.
+- Implemented E002, a nonlinear 1-D stationary viscous Burgers manufactured case with a random-feature PINN; 30 seeds, 3 soft-boundary penalties, 3 estimators. All 90 fits converged and 270 rows were independently validated.
+- Boundary-aware local-linearized estimates ranked pointwise error better than zero-boundary linearized corrections in this single setup. Detailed statistics, paired bootstrap CIs, and caveats are in `EXPERIMENTS.md` and `RESULTS.md`.
+- E003 varied amplitude and viscosity over nine regimes with 20 development and 20 separate holdout random-feature seeds per regime. All fits converged. A false-reassurance cluster occurred on one development initialization, but did not replicate. The observable nonlinear-remainder proxy did not outperform training residual in regime-stratified AUC (0.972 vs 0.975 development; sparse holdout 0.931 vs 0.931).
+- E004 added a fully trainable shallow network and checked its analytic Jacobian numerically (max error 6.3e-12). Only 16/90 fits converged under the documented cap, so estimator metrics are explicitly excluded from evidence.
+- E005 tested a new multi-frequency solution shape with the stable random-feature model. 88/90 fits converged. Boundary-aware error-map ranking remained better, but estimates overpredicted true error norm by factors 1.79–5.10 and solution relative L2 remained 0.588–1.165; evidence is exploratory and same-PDE only.
+- E006 tested a new operator, stationary Allen–Cahn, with separate seed ranges. At boundary penalty 1, 29/30 fits converged in each range; a >2x error-underestimate failure replicated in 25/29 and 22/29 fits, while rank advantage varied (development p=0.147; holdout p=0.00162). Other penalty settings had low convergence and are not inferential evidence.
+- The E006 condition threshold was selected on development and locked on two holdouts: sensitivity 46/48=0.958 (exact 95% CI [0.857,0.995]); specificity 11/11=1.00 (exact CI [0.715,1.00]). Promising but narrow, small negative class, grid-dependent raw threshold.
+- E007 tested the locked raw threshold and an h²-scaled condition warning at 101/201/401/801 points using fixed fitted predictions. Raw threshold specificity collapsed at low grid and sensitivity at high grid; the normalized threshold retained the same 46/48 sensitivity and 11/11 specificity at every resolution. Scripts/results and caveats are logged.
+
+## Current assessment
+
+The broad localized-error-estimator direction is likely too weak as stated given adjacent posteriori/certification work. E003's proposed nonlinear-remainder proxy did not improve over residuals; E005 showed location ranking but poor magnitude calibration; E006 revealed a replicated Allen–Cahn scale-underestimation failure at one penalty, with ranking advantage inconsistent. A condition-number threshold selected on development seeds flagged 46/48 false-reassurance cases across two holdout seed ranges (0/11 false alarms), but this is one operator/grid/model and has few negative cases. A potentially defensible direction is condition-aware abstention for localized PINN error estimates, but novelty and cross-problem validity remain unestablished.
+
+## Not completed
+
+- Systematic review protocol/search across all relevant databases and full-paper screening.
+- Audit of the earlier FDM-PINN implementation/results.
+- Full audit of closest 2026 papers and classical nonlinear a posteriori error literature.
+- Final selection/approval of the research statement.
+- Reliable fully trainable network optimization, public benchmark and independent solver reproduction, condition-warning validation, matched-budget comparisons, and a defensible novel contribution.
+- Public benchmark execution and independent reproduction.
+
+## Next checkpoint
+
+Complete Stages 1–3, revise the candidate comparison, and present the final research statement for approval before designing experiments.
+

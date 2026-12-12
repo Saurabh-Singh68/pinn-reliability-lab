@@ -1,0 +1,44 @@
+# Research gaps — provisional
+
+## What is already established
+
+- PINNs can have gradient-flow stiffness, loss-term imbalance, spectral bias, and poor high-frequency/multiscale behavior.
+- Adaptive collocation, residual-guided resampling, causal training, domain decomposition, and adaptive loss weighting each have multiple established methods and comparisons.
+- Training residual and training loss are not universal certificates of solution accuracy. Error bounds exist for specified linear PDE classes; recent Allen–Cahn theory gives an explicit low-loss/high-error example.
+- Adaptive-sampling comparisons must account for the residual calls needed to maintain the proposal, not only optimizer iterations.
+
+## Candidate gap
+
+**Localized a posteriori error estimates for soft-constrained nonlinear PINNs.** The closest 2026 FDM defect-equation estimator assumes hard constraints and linear PDEs; it reports soft constraints and nonlinear/high-dimensional transfer as open. Existing theoretical error estimates cover important classes but require problem-specific stability/coercivity assumptions and often provide global bounds rather than local error maps.
+
+## Why the gap may matter
+
+Soft boundary/initial penalties can leave mismatch at the boundary, while nonlinear operator error does not satisfy the original linear operator equation without a linearization and remainder. An estimator that ignores either effect may mislocalize error or appear confident in precisely the failure cases where adaptive refinement is most needed. This matters for deciding whether a solution is trustworthy and where additional collocation/refinement effort should go.
+
+## Novelty risks
+
+- Classical defect-correction and a posteriori FEM/PDE estimation may already imply the construction.
+- Nonlinear PINN a posteriori estimates may have been published under terminology not found in the first search.
+- Goal-oriented DWR sampling (2026) and finite-difference residual error maps (2026) are close.
+- The “soft constraints/nonlinear” extension may be technically straightforward and too incremental unless the study establishes a useful validity criterion, failure boundary, or sharp cost-accuracy result.
+- The older FDM-PINN project may already include relevant estimator ideas; it is not currently available for inspection.
+
+## Evidence threshold before choosing
+
+1. Find no equivalent pointwise estimator for the proposed soft/nonlinear class after a systematic search.
+2. Derive the defect relation, including boundary/initial mismatch and nonlinear remainder; state assumptions and when it should fail.
+3. Show the estimate is more useful than sampled residual magnitude, a high-resolution numerical reference, and available certified/global bounds under matched evaluation budgets.
+4. Demonstrate both successful and failed regimes across at least two materially different PDE families, with repeated seeds.
+
+## Updated assessment after expanded review and E003
+
+The broad candidate above is now assessed as **preempted or too weak**. Adjacent work already covers posteriori error estimation for variational PINNs, nonlinear stationary Navier–Stokes, recovery-based adaptive PINNs, rigorous PDE-defined PINN bounds, and nonlinear ODE certificates. A strong-form pointwise FDM defect map under soft boundary penalties may still be a distinct niche, but its defect-correction construction is classical and must be compared directly before it can count as a gap.
+
+E003 found no incremental value for the observable estimated-remainder proxy over training residual RMS in development or seed-range holdout. Four false-reassurance rows came from one development initialization and did not repeat in holdout. Current evidence therefore does not support the proposed new warning signal. The most honest next action is literature/code reproduction and testing on an unseen PDE/solution shape; if no distinct gap survives, pivot away from this estimator idea rather than extending it by parameter sweeps alone.
+
+E005 found that error-location ranking transfers to a multi-frequency solution shape within Burgers, but estimated error magnitude was off by factors of 1.79–5.10. E006 found a replicated Allen–Cahn scale-underestimation failure at one soft-boundary penalty (25/29 and 22/29 converged fits across two seed ranges), but ranking gains were inconsistent. These are potentially useful reliability observations, yet the general Allen–Cahn low-loss/high-error phenomenon is already directly studied and the current model is a random-feature PINN. A contribution would need to establish a new predictive failure criterion or benchmark protocol beyond that literature, then validate it on distinct architectures and equations.
+
+E006 now provides a candidate criterion: a development-selected threshold on the condition number of the local linearized correction system flagged 46/48 underestimation cases on two held-out seed ranges (0 false alarms among 11 non-failure cases). This appears more predictive than training residual for this one setup. However, the threshold was selected and tested only within one Allen–Cahn operator, grid, and fixed-feature model; the specificity interval is wide, and matrix conditioning is a classical warning for linear solves. Treat it as a falsifiable lead. A defensible gap would require normalized condition diagnostics, unseen grids/operators/architectures, comparison to known certificates and calibration methods, and proof that the warning improves decisions.
+
+E007 showed the raw condition threshold does not transfer across evaluation grids, while an `h^2`-scaled condition statistic retained the same confusion counts at four grid resolutions on this one PDE. This strengthens the warning hypothesis slightly but also reveals a basic discretization-scaling issue. A possible research angle is not a new error estimator; it is a rigorously normalized abstention rule for post-hoc local defect maps. Its novelty is still unclear because condition-based reliability/conditioning bounds are standard numerical analysis. The decisive test is generalization to a different operator, coefficient scale, architecture, and reference estimator.
+

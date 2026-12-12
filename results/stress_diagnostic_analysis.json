@@ -1,0 +1,109 @@
+{
+  "development_seed_range_0_19": {
+    "boundary_aware_rows": 180,
+    "seeds": 20,
+    "poor_error_threshold": ">0.5 relative L2",
+    "regimes_with_both_classes": {
+      "nu=0.1,A=0.5": {
+        "poor": 15,
+        "total": 20
+      },
+      "nu=0.1,A=1.0": {
+        "poor": 2,
+        "total": 20
+      },
+      "nu=0.1,A=2.0": {
+        "poor": 2,
+        "total": 20
+      },
+      "nu=0.03,A=1.0": {
+        "poor": 1,
+        "total": 20
+      },
+      "nu=0.03,A=2.0": {
+        "poor": 1,
+        "total": 20
+      },
+      "nu=0.01,A=0.5": {
+        "poor": 1,
+        "total": 20
+      },
+      "nu=0.01,A=1.0": {
+        "poor": 1,
+        "total": 20
+      },
+      "nu=0.01,A=2.0": {
+        "poor": 1,
+        "total": 20
+      }
+    },
+    "macro_regime_auc": {
+      "estimated_remainder_proxy": {
+        "mean": 0.9722222222222222,
+        "bootstrap_95_ci": [
+          0.9166666666666666,
+          1.0
+        ],
+        "eligible_regimes": 8
+      },
+      "training_residual_rms": {
+        "mean": 0.975,
+        "bootstrap_95_ci": [
+          0.875,
+          1.0
+        ],
+        "eligible_regimes": 8
+      },
+      "linearized_operator_cond": {
+        "mean": 0.0,
+        "bootstrap_95_ci": [
+          0.0,
+          0.0
+        ],
+        "eligible_regimes": 8
+      }
+    }
+  },
+  "holdout_seed_range_100_119": {
+    "boundary_aware_rows": 180,
+    "seeds": 20,
+    "poor_error_threshold": ">0.5 relative L2",
+    "regimes_with_both_classes": {
+      "nu=0.1,A=0.5": {
+        "poor": 18,
+        "total": 20
+      },
+      "nu=0.1,A=1.0": {
+        "poor": 2,
+        "total": 20
+      }
+    },
+    "macro_regime_auc": {
+      "estimated_remainder_proxy": {
+        "mean": 0.9305555555555556,
+        "bootstrap_95_ci": [
+          0.7894736842105263,
+          1.0
+        ],
+        "eligible_regimes": 2
+      },
+      "training_residual_rms": {
+        "mean": 0.9305555555555556,
+        "bootstrap_95_ci": [
+          0.803921568627451,
+          1.0
+        ],
+        "eligible_regimes": 2
+      },
+      "linearized_operator_cond": {
+        "mean": 0.0,
+        "bootstrap_95_ci": [
+          0.0,
+          0.0
+        ],
+        "eligible_regimes": 2
+      }
+    }
+  },
+  "interpretation": "Exploratory; the >0.5 error threshold is descriptive, and holdout has few eligible regimes. No performance threshold or model selection was fit."
+}

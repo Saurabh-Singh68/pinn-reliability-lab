@@ -1,0 +1,380 @@
+{
+  "design": {
+    "equation": "-0.05 u_xx + u^3 - u = f",
+    "exact_solution": "sin(pi*x)",
+    "seeds": "400-429",
+    "features": 12,
+    "collocation_points": 120,
+    "evaluation_points": 401,
+    "boundary_penalties": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "optimizer": "SciPy least_squares; max_nfev=1500; xtol=ftol=1e-8; gtol=1e-4",
+    "architecture": "fixed random tanh features with fitted output coefficients",
+    "scope": "new nonlinear operator; 1-D manufactured stationary Allen-Cahn problem"
+  },
+  "groups": {
+    "0.1": {
+      "raw_residual": {
+        "solution_rel_l2": {
+          "mean": 0.9298736442913018,
+          "sd": 0.6248679110561602
+        },
+        "training_residual_rms": {
+          "mean": 0.01809503498314778,
+          "sd": 0.017274159903561032
+        },
+        "boundary_mismatch_l2": {
+          "mean": 0.6287384203204206,
+          "sd": 0.39432705510379973
+        },
+        "linearized_operator_cond": {
+          "mean": 9007002.321881857,
+          "sd": 46594552.35168535
+        },
+        "estimate_to_true_error_norm_ratio": {
+          "mean": 0.05085001745962069,
+          "sd": 0.04747912354858737
+        },
+        "spearman": {
+          "mean": -0.02312032594047934,
+          "sd": 0.5103249904904701
+        },
+        "top10_recall": {
+          "mean": 0.17250000000000001,
+          "sd": 0.24161364856401174
+        },
+        "map_mae": {
+          "mean": 0.5847404811763197,
+          "sd": 0.399994883575645
+        },
+        "convergence_rate": 1.0,
+        "false_reassurance_rate": 0.8333333333333334
+      },
+      "linearized_residual_only": {
+        "solution_rel_l2": {
+          "mean": 0.9298736442913018,
+          "sd": 0.6248679110561602
+        },
+        "training_residual_rms": {
+          "mean": 0.01809503498314778,
+          "sd": 0.017274159903561032
+        },
+        "boundary_mismatch_l2": {
+          "mean": 0.6287384203204206,
+          "sd": 0.39432705510379973
+        },
+        "linearized_operator_cond": {
+          "mean": 9007002.321881857,
+          "sd": 46594552.35168535
+        },
+        "estimate_to_true_error_norm_ratio": {
+          "mean": 0.10911303319875662,
+          "sd": 0.3189493454982168
+        },
+        "spearman": {
+          "mean": 0.2572965579778592,
+          "sd": 0.3671782043624075
+        },
+        "top10_recall": {
+          "mean": 0.13333333333333333,
+          "sd": 0.2947334661892912
+        },
+        "map_mae": {
+          "mean": 0.5694450092984642,
+          "sd": 0.3945758512011879
+        },
+        "convergence_rate": 1.0,
+        "false_reassurance_rate": 0.7666666666666667
+      },
+      "linearized_boundary_aware": {
+        "solution_rel_l2": {
+          "mean": 0.9298736442913018,
+          "sd": 0.6248679110561602
+        },
+        "training_residual_rms": {
+          "mean": 0.01809503498314778,
+          "sd": 0.017274159903561032
+        },
+        "boundary_mismatch_l2": {
+          "mean": 0.6287384203204206,
+          "sd": 0.39432705510379973
+        },
+        "linearized_operator_cond": {
+          "mean": 9007002.321881857,
+          "sd": 46594552.35168535
+        },
+        "estimate_to_true_error_norm_ratio": {
+          "mean": 3.9441927058497597,
+          "sd": 8.041088461475685
+        },
+        "spearman": {
+          "mean": 0.2731077505321091,
+          "sd": 0.5504962402805488
+        },
+        "top10_recall": {
+          "mean": 0.26666666666666666,
+          "sd": 0.44977644510880355
+        },
+        "map_mae": {
+          "mean": 2.782573471772025,
+          "sd": 7.601224930757945
+        },
+        "convergence_rate": 1.0,
+        "false_reassurance_rate": 0.26666666666666666
+      },
+      "paired_test": {
+        "wilcoxon_stat": 265.0,
+        "p_one_sided": 0.2579242214560509,
+        "mean_delta": 0.015811192554249936,
+        "bootstrap_95_ci": [
+          -0.15730054722232714,
+          0.177559911241672
+        ],
+        "n": 30
+      }
+    },
+    "1.0": {
+      "raw_residual": {
+        "solution_rel_l2": {
+          "mean": 1.548818114539795,
+          "sd": 0.148657066389642
+        },
+        "training_residual_rms": {
+          "mean": 0.03835667678301657,
+          "sd": 0.013512353569331344
+        },
+        "boundary_mismatch_l2": {
+          "mean": 0.30495533397519636,
+          "sd": 0.09433472488426137
+        },
+        "linearized_operator_cond": {
+          "mean": 202354.03402440622,
+          "sd": 216804.33049744286
+        },
+        "estimate_to_true_error_norm_ratio": {
+          "mean": 0.035881859663593106,
+          "sd": 0.014259329493253155
+        },
+        "spearman": {
+          "mean": 0.07199224191131096,
+          "sd": 0.1154632045442107
+        },
+        "top10_recall": {
+          "mean": 0.0008333333333333334,
+          "sd": 0.004564354645876385
+        },
+        "map_mae": {
+          "mean": 0.9912681533725662,
+          "sd": 0.10247199324649084
+        },
+        "convergence_rate": 0.9666666666666667,
+        "false_reassurance_rate": 1.0
+      },
+      "linearized_residual_only": {
+        "solution_rel_l2": {
+          "mean": 1.548818114539795,
+          "sd": 0.148657066389642
+        },
+        "training_residual_rms": {
+          "mean": 0.03835667678301657,
+          "sd": 0.013512353569331344
+        },
+        "boundary_mismatch_l2": {
+          "mean": 0.30495533397519636,
+          "sd": 0.09433472488426137
+        },
+        "linearized_operator_cond": {
+          "mean": 202354.03402440622,
+          "sd": 216804.33049744286
+        },
+        "estimate_to_true_error_norm_ratio": {
+          "mean": 0.00911272724482169,
+          "sd": 0.009538047953639321
+        },
+        "spearman": {
+          "mean": 0.36167696250676945,
+          "sd": 0.3269045429279336
+        },
+        "top10_recall": {
+          "mean": 0.1125,
+          "sd": 0.2708344385477007
+        },
+        "map_mae": {
+          "mean": 1.013752150814036,
+          "sd": 0.10417805397860246
+        },
+        "convergence_rate": 0.9666666666666667,
+        "false_reassurance_rate": 1.0
+      },
+      "linearized_boundary_aware": {
+        "solution_rel_l2": {
+          "mean": 1.548818114539795,
+          "sd": 0.148657066389642
+        },
+        "training_residual_rms": {
+          "mean": 0.03835667678301657,
+          "sd": 0.013512353569331344
+        },
+        "boundary_mismatch_l2": {
+          "mean": 0.30495533397519636,
+          "sd": 0.09433472488426137
+        },
+        "linearized_operator_cond": {
+          "mean": 202354.03402440622,
+          "sd": 216804.33049744286
+        },
+        "estimate_to_true_error_norm_ratio": {
+          "mean": 0.3193993214091319,
+          "sd": 0.20132861844120048
+        },
+        "spearman": {
+          "mean": 0.4528179242075037,
+          "sd": 0.36781871378010794
+        },
+        "top10_recall": {
+          "mean": 0.035833333333333335,
+          "sd": 0.10248703310186606
+        },
+        "map_mae": {
+          "mean": 0.7311015667500158,
+          "sd": 0.20723658757420388
+        },
+        "convergence_rate": 0.9666666666666667,
+        "false_reassurance_rate": 0.8666666666666667
+      },
+      "paired_test": {
+        "wilcoxon_stat": 289.0,
+        "p_one_sided": 0.12671805266290903,
+        "mean_delta": 0.09114096170073424,
+        "bootstrap_95_ci": [
+          -0.022147592127303186,
+          0.2109871753819221
+        ],
+        "n": 30
+      }
+    },
+    "10.0": {
+      "raw_residual": {
+        "solution_rel_l2": {
+          "mean": 1.473513246315483,
+          "sd": 0.015389236886689453
+        },
+        "training_residual_rms": {
+          "mean": 0.059878609381118365,
+          "sd": 0.015259953334484218
+        },
+        "boundary_mismatch_l2": {
+          "mean": 0.10508777074910838,
+          "sd": 0.007209850559732407
+        },
+        "linearized_operator_cond": {
+          "mean": 510662.8234729584,
+          "sd": 150418.06091195758
+        },
+        "estimate_to_true_error_norm_ratio": {
+          "mean": 0.05806525196725902,
+          "sd": 0.015272172593400576
+        },
+        "spearman": {
+          "mean": 0.0877104129670911,
+          "sd": 0.06402685121088944
+        },
+        "top10_recall": {
+          "mean": 0.12583333333333332,
+          "sd": 0.15121395742305083
+        },
+        "map_mae": {
+          "mean": 0.9171503128361265,
+          "sd": 0.01956992822650345
+        },
+        "convergence_rate": 0.1,
+        "false_reassurance_rate": 1.0
+      },
+      "linearized_residual_only": {
+        "solution_rel_l2": {
+          "mean": 1.473513246315483,
+          "sd": 0.015389236886689453
+        },
+        "training_residual_rms": {
+          "mean": 0.059878609381118365,
+          "sd": 0.015259953334484218
+        },
+        "boundary_mismatch_l2": {
+          "mean": 0.10508777074910838,
+          "sd": 0.007209850559732407
+        },
+        "linearized_operator_cond": {
+          "mean": 510662.8234729584,
+          "sd": 150418.06091195758
+        },
+        "estimate_to_true_error_norm_ratio": {
+          "mean": 0.28359144210181875,
+          "sd": 0.0880160108706025
+        },
+        "spearman": {
+          "mean": 0.9650299555421216,
+          "sd": 0.09150133816040439
+        },
+        "top10_recall": {
+          "mean": 0.7099999999999999,
+          "sd": 0.29144408584223114
+        },
+        "map_mae": {
+          "mean": 0.695063687817068,
+          "sd": 0.07702936898136555
+        },
+        "convergence_rate": 0.1,
+        "false_reassurance_rate": 1.0
+      },
+      "linearized_boundary_aware": {
+        "solution_rel_l2": {
+          "mean": 1.473513246315483,
+          "sd": 0.015389236886689453
+        },
+        "training_residual_rms": {
+          "mean": 0.059878609381118365,
+          "sd": 0.015259953334484218
+        },
+        "boundary_mismatch_l2": {
+          "mean": 0.10508777074910838,
+          "sd": 0.007209850559732407
+        },
+        "linearized_operator_cond": {
+          "mean": 510662.8234729584,
+          "sd": 150418.06091195758
+        },
+        "estimate_to_true_error_norm_ratio": {
+          "mean": 0.8035717595001817,
+          "sd": 0.2244314811494925
+        },
+        "spearman": {
+          "mean": 0.9900922091661316,
+          "sd": 0.03648870059344689
+        },
+        "top10_recall": {
+          "mean": 0.8208333333333332,
+          "sd": 0.18136020232814515
+        },
+        "map_mae": {
+          "mean": 0.2548783862108253,
+          "sd": 0.1651689928186065
+        },
+        "convergence_rate": 0.1,
+        "false_reassurance_rate": 0.16666666666666666
+      },
+      "paired_test": {
+        "wilcoxon_stat": 428.0,
+        "p_one_sided": 5.304813385009766e-06,
+        "mean_delta": 0.02506225362400981,
+        "bootstrap_95_ci": [
+          0.00611893285349057,
+          0.04977152743668219
+        ],
+        "n": 30
+      }
+    }
+  }
+}

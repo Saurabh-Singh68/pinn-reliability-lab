@@ -1,0 +1,141 @@
+{
+  "selection": "Youden-optimal threshold selected only on seeds 400-429, penalty 1, converged fits; tested unchanged on seeds 500-529 and 600-629. Positive means false reassurance.",
+  "definition": "relative solution L2 > 0.05 and estimated correction norm < 0.5 times true error norm",
+  "datasets": {
+    "development_400_429": {
+      "n_converged": 29,
+      "false_reassurance": 25
+    },
+    "holdout_500_529": {
+      "n_converged": 29,
+      "false_reassurance": 22
+    },
+    "holdout_600_629": {
+      "n_converged": 30,
+      "false_reassurance": 26
+    }
+  },
+  "locked_threshold_tests": {
+    "linearized_operator_cond": {
+      "direction": "lower",
+      "threshold_on_transformed_score": -296497.73950205784,
+      "threshold_on_original_scale": 296497.73950205784,
+      "development_auc": 1.0,
+      "holdouts": {
+        "holdout_500_529": {
+          "auc": 1.0,
+          "tp": 21,
+          "fn": 1,
+          "fp": 0,
+          "tn": 7,
+          "n": 29
+        },
+        "holdout_600_629": {
+          "auc": 1.0,
+          "tp": 25,
+          "fn": 1,
+          "fp": 0,
+          "tn": 4,
+          "n": 30
+        }
+      },
+      "combined_holdouts": {
+        "tp": 46,
+        "fn": 2,
+        "fp": 0,
+        "tn": 11,
+        "sensitivity": 0.9583333333333334,
+        "sensitivity_exact_95_ci": [
+          0.8574590267986226,
+          0.994913532069967
+        ],
+        "specificity": 1.0,
+        "specificity_exact_95_ci": [
+          0.7150858470818455,
+          1.0
+        ]
+      }
+    },
+    "training_residual_rms": {
+      "direction": "higher",
+      "threshold_on_transformed_score": 0.02989172910626603,
+      "threshold_on_original_scale": 0.02989172910626603,
+      "development_auc": 0.44,
+      "holdouts": {
+        "holdout_500_529": {
+          "auc": 0.42207792207792205,
+          "tp": 12,
+          "fn": 10,
+          "fp": 5,
+          "tn": 2,
+          "n": 29
+        },
+        "holdout_600_629": {
+          "auc": 0.27884615384615385,
+          "tp": 17,
+          "fn": 9,
+          "fp": 3,
+          "tn": 1,
+          "n": 30
+        }
+      },
+      "combined_holdouts": {
+        "tp": 29,
+        "fn": 19,
+        "fp": 8,
+        "tn": 3,
+        "sensitivity": 0.6041666666666666,
+        "sensitivity_exact_95_ci": [
+          0.4526958009106797,
+          0.7423010271535911
+        ],
+        "specificity": 0.2727272727272727,
+        "specificity_exact_95_ci": [
+          0.06021773417290665,
+          0.6097425595724211
+        ]
+      }
+    },
+    "boundary_mismatch_l2": {
+      "direction": "higher",
+      "threshold_on_transformed_score": 0.29854716010625565,
+      "threshold_on_original_scale": 0.29854716010625565,
+      "development_auc": 0.55,
+      "holdouts": {
+        "holdout_500_529": {
+          "auc": 0.5454545454545454,
+          "tp": 7,
+          "fn": 15,
+          "fp": 2,
+          "tn": 5,
+          "n": 29
+        },
+        "holdout_600_629": {
+          "auc": 0.5576923076923077,
+          "tp": 11,
+          "fn": 15,
+          "fp": 2,
+          "tn": 2,
+          "n": 30
+        }
+      },
+      "combined_holdouts": {
+        "tp": 18,
+        "fn": 30,
+        "fp": 4,
+        "tn": 7,
+        "sensitivity": 0.375,
+        "sensitivity_exact_95_ci": [
+          0.23952240345658585,
+          0.5264942393532239
+        ],
+        "specificity": 0.6363636363636364,
+        "specificity_exact_95_ci": [
+          0.30790471501167715,
+          0.8907365561809019
+        ]
+      }
+    }
+  },
+  "limitations": "Single manufactured Allen-Cahn operator, one grid, fixed random-feature architecture, penalty=1 only, 29/30 converged seeds per set. Raw condition threshold is grid/operator dependent; this is a candidate warning signal, not validated general-purpose certificate."
+}

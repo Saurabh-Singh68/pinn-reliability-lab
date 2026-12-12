@@ -1,0 +1,18 @@
+# Provisional research statement
+
+## Candidate statement (not yet approved)
+
+For PINNs trained with soft initial/boundary penalties on selected nonlinear PDEs, can an a posteriori localized correction that accounts for boundary/initial mismatch and local operator linearization estimate the spatial distribution of solution error more reliably than raw PDE-residual magnitude, under a matched operator-evaluation budget—and can we identify conditions (for example, strong local nonlinearity or ill-conditioning) under which this estimate must be treated as unreliable?
+
+This is a candidate statement, not a novelty claim or a final method specification. It is motivated by the explicit scope limitations of the 2026 finite-difference defect-estimator preprint and by recent low-loss/high-error results. It must survive review of nonlinear a posteriori error estimation and the missing FDM-PINN project before experiment design.
+
+## Falsifiable hypotheses
+
+1. **H1 — Linear control:** On hard-constrained linear PDEs covered by the published defect-equation estimator, its pointwise error-map accuracy and spatial ranking can be reproduced within a predeclared tolerance using the released method and references.
+2. **H2 — Soft-constraint effect:** On otherwise matched PINNs with soft boundary/initial penalties, a residual-only defect solve will show larger boundary-localized error-estimation bias than an estimator that includes the measured boundary/initial mismatch.
+3. **H3 — Nonlinear correction:** On selected nonlinear PDEs, a local linearized defect correction will improve pointwise error ranking/calibration over raw residual magnitude in a moderate-conditioning regime at matched residual/operator-call budget.
+4. **H4 — Failure boundary:** As local Jacobian conditioning or nonlinear remainder grows, H3's gain will shrink or reverse; a condition indicator will predict those failures better than training loss alone.
+5. **H5 — Allocation utility:** Using the proposed estimate to choose refinement points will lower held-out solution error per total operator evaluation than uniform refinement and residual-only refinement on at least two problem families.
+
+All five remain hypotheses. If H2–H5 fail or an equivalent method is found, stop or reframe the contribution rather than tune until it appears positive.
+

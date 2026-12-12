@@ -1,0 +1,674 @@
+{
+  "design": {
+    "equation": "-nu*u_xx + u*u_x = f; u=A sin(pi*x)",
+    "seeds_per_regime": 20,
+    "seed_start": 100,
+    "viscosities": [
+      0.1,
+      0.03,
+      0.01
+    ],
+    "amplitudes": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "boundary_penalty": 0.1,
+    "hidden_features": 10,
+    "collocation_points": 100,
+    "evaluation_points": 401,
+    "false_reassurance_definition": "relative solution L2 > 0.05 and estimated correction L2 < 0.5 times true error L2",
+    "scope": "manufactured nonlinear random-feature PINN stress test"
+  },
+  "groups": {
+    "nu=0.1,A=0.5": {
+      "raw_residual": {
+        "solution_rel_l2": {
+          "mean": 0.4935840947922996,
+          "sd": 0.1453340827069088
+        },
+        "spearman": {
+          "mean": 0.12791818113122003,
+          "sd": 0.19225626594741313
+        },
+        "top10_recall": {
+          "mean": 0.45624999999999993,
+          "sd": 0.1724198898649823
+        },
+        "map_mae": {
+          "mean": 0.11741477561327711,
+          "sd": 0.034147062691177
+        }
+      },
+      "linearized_residual_only": {
+        "solution_rel_l2": {
+          "mean": 0.4935840947922996,
+          "sd": 0.1453340827069088
+        },
+        "spearman": {
+          "mean": -0.46671138587675226,
+          "sd": 0.18740440834989067
+        },
+        "top10_recall": {
+          "mean": 0.0075,
+          "sd": 0.03354101966249685
+        },
+        "map_mae": {
+          "mean": 0.12194560031616528,
+          "sd": 0.035028065712449506
+        }
+      },
+      "linearized_boundary_aware": {
+        "solution_rel_l2": {
+          "mean": 0.4935840947922996,
+          "sd": 0.1453340827069088
+        },
+        "spearman": {
+          "mean": 0.9495555030793064,
+          "sd": 0.019150639610068642
+        },
+        "top10_recall": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "map_mae": {
+          "mean": 0.02348663989693783,
+          "sd": 0.008108337789935756
+        }
+      },
+      "diagnostics": {
+        "nonlinearity_ratio_A_over_nu": 5.0,
+        "mean_operator_condition": 43931.76862948687,
+        "mean_nonlinear_remainder_ratio": 51.27326942998648,
+        "false_reassurance_rate": 0.0,
+        "wilcoxon_stat": 210.0,
+        "wilcoxon_p_one_sided": 9.5367431640625e-07,
+        "mean_paired_spearman_delta": 1.4162668889560586,
+        "bootstrap_95_ci_delta": [
+          1.3327062967563383,
+          1.491094992821249
+        ],
+        "n": 20
+      }
+    },
+    "nu=0.1,A=1.0": {
+      "raw_residual": {
+        "solution_rel_l2": {
+          "mean": 0.2822130507067167,
+          "sd": 0.241866093144194
+        },
+        "spearman": {
+          "mean": 0.22610051195828768,
+          "sd": 0.21095989713194124
+        },
+        "top10_recall": {
+          "mean": 0.3375,
+          "sd": 0.2719931307182127
+        },
+        "map_mae": {
+          "mean": 0.12311268493159296,
+          "sd": 0.12879025040076153
+        }
+      },
+      "linearized_residual_only": {
+        "solution_rel_l2": {
+          "mean": 0.2822130507067167,
+          "sd": 0.241866093144194
+        },
+        "spearman": {
+          "mean": 0.041281567612498585,
+          "sd": 0.26399110919260776
+        },
+        "top10_recall": {
+          "mean": 0.032499999999999994,
+          "sd": 0.10945438848166271
+        },
+        "map_mae": {
+          "mean": 0.13400384545815638,
+          "sd": 0.13592227747817323
+        }
+      },
+      "linearized_boundary_aware": {
+        "solution_rel_l2": {
+          "mean": 0.2822130507067167,
+          "sd": 0.241866093144194
+        },
+        "spearman": {
+          "mean": 0.9721881493935844,
+          "sd": 0.03203368986955404
+        },
+        "top10_recall": {
+          "mean": 0.9974999999999999,
+          "sd": 0.007694837640638664
+        },
+        "map_mae": {
+          "mean": 0.02859601880913361,
+          "sd": 0.02521210256468218
+        }
+      },
+      "diagnostics": {
+        "nonlinearity_ratio_A_over_nu": 10.0,
+        "mean_operator_condition": 34309.99282301542,
+        "mean_nonlinear_remainder_ratio": 28.356751742957208,
+        "false_reassurance_rate": 0.0,
+        "wilcoxon_stat": 210.0,
+        "wilcoxon_p_one_sided": 9.5367431640625e-07,
+        "mean_paired_spearman_delta": 0.930906581781086,
+        "bootstrap_95_ci_delta": [
+          0.8206121859296482,
+          1.0481283270204405
+        ],
+        "n": 20
+      }
+    },
+    "nu=0.1,A=2.0": {
+      "raw_residual": {
+        "solution_rel_l2": {
+          "mean": 0.008931076950674936,
+          "sd": 0.005511960360324302
+        },
+        "spearman": {
+          "mean": 0.28576308232893793,
+          "sd": 0.17385750143237477
+        },
+        "top10_recall": {
+          "mean": 0.5937500000000001,
+          "sd": 0.2081995184280795
+        },
+        "map_mae": {
+          "mean": 0.006746583731021436,
+          "sd": 0.004368411483236159
+        }
+      },
+      "linearized_residual_only": {
+        "solution_rel_l2": {
+          "mean": 0.008931076950674936,
+          "sd": 0.005511960360324302
+        },
+        "spearman": {
+          "mean": 0.0881100332489515,
+          "sd": 0.2924589573280242
+        },
+        "top10_recall": {
+          "mean": 0.31000000000000005,
+          "sd": 0.2770141550629916
+        },
+        "map_mae": {
+          "mean": 0.008884777108022417,
+          "sd": 0.006523748754479624
+        }
+      },
+      "linearized_boundary_aware": {
+        "solution_rel_l2": {
+          "mean": 0.008931076950674936,
+          "sd": 0.005511960360324302
+        },
+        "spearman": {
+          "mean": 0.9999091699096988,
+          "sd": 8.162695606511337e-05
+        },
+        "top10_recall": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "map_mae": {
+          "mean": 9.167200339961276e-05,
+          "sd": 8.853120329128089e-05
+        }
+      },
+      "diagnostics": {
+        "nonlinearity_ratio_A_over_nu": 20.0,
+        "mean_operator_condition": 26463.010945968806,
+        "mean_nonlinear_remainder_ratio": 0.07900147387610076,
+        "false_reassurance_rate": 0.0,
+        "wilcoxon_stat": 210.0,
+        "wilcoxon_p_one_sided": 9.5367431640625e-07,
+        "mean_paired_spearman_delta": 0.9117991366607473,
+        "bootstrap_95_ci_delta": [
+          0.7910006645067443,
+          1.0413139005648544
+        ],
+        "n": 20
+      }
+    },
+    "nu=0.03,A=0.5": {
+      "raw_residual": {
+        "solution_rel_l2": {
+          "mean": 0.03151744177206359,
+          "sd": 0.06019947209145734
+        },
+        "spearman": {
+          "mean": 0.22075107681263462,
+          "sd": 0.174445117545337
+        },
+        "top10_recall": {
+          "mean": 0.4225,
+          "sd": 0.23729561843050492
+        },
+        "map_mae": {
+          "mean": 0.005871627708420939,
+          "sd": 0.009499748258059937
+        }
+      },
+      "linearized_residual_only": {
+        "solution_rel_l2": {
+          "mean": 0.03151744177206359,
+          "sd": 0.06019947209145734
+        },
+        "spearman": {
+          "mean": 0.1555089356557222,
+          "sd": 0.24489335444594756
+        },
+        "top10_recall": {
+          "mean": 0.11625,
+          "sd": 0.21904022101215254
+        },
+        "map_mae": {
+          "mean": 0.007102880632765751,
+          "sd": 0.010547595598473628
+        }
+      },
+      "linearized_boundary_aware": {
+        "solution_rel_l2": {
+          "mean": 0.03151744177206359,
+          "sd": 0.06019947209145734
+        },
+        "spearman": {
+          "mean": 0.9991613424264176,
+          "sd": 0.002442366885094917
+        },
+        "top10_recall": {
+          "mean": 0.9925,
+          "sd": 0.014281014264436998
+        },
+        "map_mae": {
+          "mean": 0.0007475647672815232,
+          "sd": 0.0030257870748537914
+        }
+      },
+      "diagnostics": {
+        "nonlinearity_ratio_A_over_nu": 16.666666666666668,
+        "mean_operator_condition": 29128.131146060863,
+        "mean_nonlinear_remainder_ratio": 1.3883343755908308,
+        "false_reassurance_rate": 0.0,
+        "wilcoxon_stat": 210.0,
+        "wilcoxon_p_one_sided": 9.5367431640625e-07,
+        "mean_paired_spearman_delta": 0.8436524067706956,
+        "bootstrap_95_ci_delta": [
+          0.7414933147882269,
+          0.950085808742963
+        ],
+        "n": 20
+      }
+    },
+    "nu=0.03,A=1.0": {
+      "raw_residual": {
+        "solution_rel_l2": {
+          "mean": 0.008217182175523464,
+          "sd": 0.004618453969505317
+        },
+        "spearman": {
+          "mean": 0.16394721728945477,
+          "sd": 0.13994629518085952
+        },
+        "top10_recall": {
+          "mean": 0.4562500000000001,
+          "sd": 0.24958847708725826
+        },
+        "map_mae": {
+          "mean": 0.003100741965174046,
+          "sd": 0.0016743805346412862
+        }
+      },
+      "linearized_residual_only": {
+        "solution_rel_l2": {
+          "mean": 0.008217182175523464,
+          "sd": 0.004618453969505317
+        },
+        "spearman": {
+          "mean": 0.19576084369214491,
+          "sd": 0.26728579570231115
+        },
+        "top10_recall": {
+          "mean": 0.355,
+          "sd": 0.3089242795998977
+        },
+        "map_mae": {
+          "mean": 0.004429333165690528,
+          "sd": 0.0030328526803684833
+        }
+      },
+      "linearized_boundary_aware": {
+        "solution_rel_l2": {
+          "mean": 0.008217182175523464,
+          "sd": 0.004618453969505317
+        },
+        "spearman": {
+          "mean": 0.9999435995768315,
+          "sd": 0.00012108420256569747
+        },
+        "top10_recall": {
+          "mean": 0.9925,
+          "sd": 0.011754058649540693
+        },
+        "map_mae": {
+          "mean": 3.63590236546536e-05,
+          "sd": 3.171773765559363e-05
+        }
+      },
+      "diagnostics": {
+        "nonlinearity_ratio_A_over_nu": 33.333333333333336,
+        "mean_operator_condition": 18912.774554566666,
+        "mean_nonlinear_remainder_ratio": 0.04997814515352978,
+        "false_reassurance_rate": 0.0,
+        "wilcoxon_stat": 210.0,
+        "wilcoxon_p_one_sided": 9.5367431640625e-07,
+        "mean_paired_spearman_delta": 0.8041827558846866,
+        "bootstrap_95_ci_delta": [
+          0.6856337682302489,
+          0.9094358812389013
+        ],
+        "n": 20
+      }
+    },
+    "nu=0.03,A=2.0": {
+      "raw_residual": {
+        "solution_rel_l2": {
+          "mean": 0.0038222039779412407,
+          "sd": 0.002464600964481727
+        },
+        "spearman": {
+          "mean": 0.17497962557146635,
+          "sd": 0.19029330144346118
+        },
+        "top10_recall": {
+          "mean": 0.27,
+          "sd": 0.2073644135332772
+        },
+        "map_mae": {
+          "mean": 0.007536632949101006,
+          "sd": 0.004743834005125308
+        }
+      },
+      "linearized_residual_only": {
+        "solution_rel_l2": {
+          "mean": 0.0038222039779412407,
+          "sd": 0.002464600964481727
+        },
+        "spearman": {
+          "mean": 0.23905425624362414,
+          "sd": 0.3489503340907661
+        },
+        "top10_recall": {
+          "mean": 0.34750000000000003,
+          "sd": 0.2520834239524268
+        },
+        "map_mae": {
+          "mean": 0.003771004202804617,
+          "sd": 0.0029438410008704777
+        }
+      },
+      "linearized_boundary_aware": {
+        "solution_rel_l2": {
+          "mean": 0.0038222039779412407,
+          "sd": 0.002464600964481727
+        },
+        "spearman": {
+          "mean": 0.9998675709373938,
+          "sd": 0.00047535304699062854
+        },
+        "top10_recall": {
+          "mean": 0.99375,
+          "sd": 0.011106541457982991
+        },
+        "map_mae": {
+          "mean": 4.827423353442688e-05,
+          "sd": 6.131766120686123e-05
+        }
+      },
+      "diagnostics": {
+        "nonlinearity_ratio_A_over_nu": 66.66666666666667,
+        "mean_operator_condition": 11861.169166896163,
+        "mean_nonlinear_remainder_ratio": 0.03267635338378251,
+        "false_reassurance_rate": 0.0,
+        "wilcoxon_stat": 210.0,
+        "wilcoxon_p_one_sided": 9.5367431640625e-07,
+        "mean_paired_spearman_delta": 0.7608133146937697,
+        "bootstrap_95_ci_delta": [
+          0.6065768669475194,
+          0.9047050763686857
+        ],
+        "n": 20
+      }
+    },
+    "nu=0.01,A=0.5": {
+      "raw_residual": {
+        "solution_rel_l2": {
+          "mean": 0.007169249396852111,
+          "sd": 0.0033108607274824364
+        },
+        "spearman": {
+          "mean": 0.15041267427362376,
+          "sd": 0.15451146921019207
+        },
+        "top10_recall": {
+          "mean": 0.225,
+          "sd": 0.19517198893068108
+        },
+        "map_mae": {
+          "mean": 0.0014569138464876868,
+          "sd": 0.0006768373593327498
+        }
+      },
+      "linearized_residual_only": {
+        "solution_rel_l2": {
+          "mean": 0.007169249396852111,
+          "sd": 0.0033108607274824364
+        },
+        "spearman": {
+          "mean": 0.3000091151244947,
+          "sd": 0.41066144332227333
+        },
+        "top10_recall": {
+          "mean": 0.39125000000000004,
+          "sd": 0.32880115171395163
+        },
+        "map_mae": {
+          "mean": 0.0016503129400322245,
+          "sd": 0.00119913552309215
+        }
+      },
+      "linearized_boundary_aware": {
+        "solution_rel_l2": {
+          "mean": 0.007169249396852111,
+          "sd": 0.0033108607274824364
+        },
+        "spearman": {
+          "mean": 0.9998709241697208,
+          "sd": 0.00024146649728933332
+        },
+        "top10_recall": {
+          "mean": 0.99,
+          "sd": 0.012565617248750877
+        },
+        "map_mae": {
+          "mean": 2.4237379979284994e-05,
+          "sd": 2.4630152828107296e-05
+        }
+      },
+      "diagnostics": {
+        "nonlinearity_ratio_A_over_nu": 50.0,
+        "mean_operator_condition": 14378.838872497052,
+        "mean_nonlinear_remainder_ratio": 0.04489188306025752,
+        "false_reassurance_rate": 0.0,
+        "wilcoxon_stat": 210.0,
+        "wilcoxon_p_one_sided": 9.5367431640625e-07,
+        "mean_paired_spearman_delta": 0.699861809045226,
+        "bootstrap_95_ci_delta": [
+          0.5277309779631238,
+          0.8762193252446443
+        ],
+        "n": 20
+      }
+    },
+    "nu=0.01,A=1.0": {
+      "raw_residual": {
+        "solution_rel_l2": {
+          "mean": 0.0035859282883780952,
+          "sd": 0.0019915888121438447
+        },
+        "spearman": {
+          "mean": 0.1188343692144935,
+          "sd": 0.19449582802745474
+        },
+        "top10_recall": {
+          "mean": 0.20375000000000001,
+          "sd": 0.19889083887769615
+        },
+        "map_mae": {
+          "mean": 0.0028028975448909994,
+          "sd": 0.0015312447591135639
+        }
+      },
+      "linearized_residual_only": {
+        "solution_rel_l2": {
+          "mean": 0.0035859282883780952,
+          "sd": 0.0019915888121438447
+        },
+        "spearman": {
+          "mean": 0.17042186496391737,
+          "sd": 0.3702431460108931
+        },
+        "top10_recall": {
+          "mean": 0.34125000000000005,
+          "sd": 0.30942168042299406
+        },
+        "map_mae": {
+          "mean": 0.0017362073395893536,
+          "sd": 0.0011724905566539035
+        }
+      },
+      "linearized_boundary_aware": {
+        "solution_rel_l2": {
+          "mean": 0.0035859282883780952,
+          "sd": 0.0019915888121438447
+        },
+        "spearman": {
+          "mean": 0.9995957890958552,
+          "sd": 0.0009550139696071563
+        },
+        "top10_recall": {
+          "mean": 0.9912500000000002,
+          "sd": 0.01467857371531001
+        },
+        "map_mae": {
+          "mean": 3.159461135162976e-05,
+          "sd": 3.327612154139083e-05
+        }
+      },
+      "diagnostics": {
+        "nonlinearity_ratio_A_over_nu": 100.0,
+        "mean_operator_condition": 8952.11221058464,
+        "mean_nonlinear_remainder_ratio": 0.03346153036086009,
+        "false_reassurance_rate": 0.0,
+        "wilcoxon_stat": 210.0,
+        "wilcoxon_p_one_sided": 9.5367431640625e-07,
+        "mean_paired_spearman_delta": 0.829173924131938,
+        "bootstrap_95_ci_delta": [
+          0.6644662357841842,
+          0.980568734178411
+        ],
+        "n": 20
+      }
+    },
+    "nu=0.01,A=2.0": {
+      "raw_residual": {
+        "solution_rel_l2": {
+          "mean": 0.001667271223036931,
+          "sd": 0.0011802399421465516
+        },
+        "spearman": {
+          "mean": 0.212605877130011,
+          "sd": 0.18457295392959788
+        },
+        "top10_recall": {
+          "mean": 0.2525,
+          "sd": 0.12744968047285005
+        },
+        "map_mae": {
+          "mean": 0.008459327467889587,
+          "sd": 0.005028903315450598
+        }
+      },
+      "linearized_residual_only": {
+        "solution_rel_l2": {
+          "mean": 0.001667271223036931,
+          "sd": 0.0011802399421465516
+        },
+        "spearman": {
+          "mean": 0.292225176635055,
+          "sd": 0.3535048129792017
+        },
+        "top10_recall": {
+          "mean": 0.355,
+          "sd": 0.30225033194009027
+        },
+        "map_mae": {
+          "mean": 0.001462172539645938,
+          "sd": 0.0012099897417315803
+        }
+      },
+      "linearized_boundary_aware": {
+        "solution_rel_l2": {
+          "mean": 0.001667271223036931,
+          "sd": 0.0011802399421465516
+        },
+        "spearman": {
+          "mean": 0.9996795348925076,
+          "sd": 0.0004874326344893453
+        },
+        "top10_recall": {
+          "mean": 0.9950000000000001,
+          "sd": 0.01025978352085155
+        },
+        "map_mae": {
+          "mean": 2.7121260199885387e-05,
+          "sd": 3.8276706058396195e-05
+        }
+      },
+      "diagnostics": {
+        "nonlinearity_ratio_A_over_nu": 200.0,
+        "mean_operator_condition": 5512.28523505558,
+        "mean_nonlinear_remainder_ratio": 0.020268205148238443,
+        "false_reassurance_rate": 0.0,
+        "wilcoxon_stat": 210.0,
+        "wilcoxon_p_one_sided": 9.5367431640625e-07,
+        "mean_paired_spearman_delta": 0.7074543582574526,
+        "bootstrap_95_ci_delta": [
+          0.5569982268012998,
+          0.854129683190388
+        ],
+        "n": 20
+      }
+    }
+  },
+  "diagnostic_associations": {
+    "condition_vs_true_solution_error_spearman": {
+      "rho": 0.8043293517289628,
+      "n": 180
+    },
+    "nonlinear_remainder_vs_true_solution_error_spearman": {
+      "rho": 0.9460291984320502,
+      "n": 180
+    },
+    "estimated_remainder_proxy_vs_true_solution_error_spearman": {
+      "rho": 0.9450188791835138,
+      "n": 180
+    },
+    "training_residual_vs_true_solution_error_spearman": {
+      "rho": 0.08137699723242486,
+      "n": 180
+    }
+  },
+  "false_reassurance_cases": []
+}

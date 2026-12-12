@@ -1,0 +1,171 @@
+{
+  "threshold_selection": "Youden threshold selected using converged development seeds 400-429 at 401 evaluation points only. Raw comparator also includes the previous locked E006 threshold. Holdout seeds 500-529 and 600-629 are not used to select thresholds.",
+  "thresholds": {
+    "raw_dev401": 296497.73950205784,
+    "raw_E006_locked": 296497.73950205784,
+    "h2_scaled_dev401": 1.8531108718878615
+  },
+  "holdouts_by_grid": {
+    "101": {
+      "raw_E006_locked": {
+        "n": 59,
+        "positive": 48,
+        "tp": 48,
+        "fn": 0,
+        "fp": 11,
+        "tn": 0,
+        "sensitivity": 1.0,
+        "sensitivity_exact_95_ci": [
+          0.9260272146527198,
+          1.0
+        ],
+        "specificity": 0.0,
+        "specificity_exact_95_ci": [
+          0.0,
+          0.28491415291815436
+        ],
+        "auc": 1.0
+      },
+      "h2_scaled_locked": {
+        "n": 59,
+        "positive": 48,
+        "tp": 46,
+        "fn": 2,
+        "fp": 0,
+        "tn": 11,
+        "sensitivity": 0.9583333333333334,
+        "sensitivity_exact_95_ci": [
+          0.8574590267986226,
+          0.994913532069967
+        ],
+        "specificity": 1.0,
+        "specificity_exact_95_ci": [
+          0.7150858470818455,
+          1.0
+        ],
+        "auc": 1.0
+      }
+    },
+    "201": {
+      "raw_E006_locked": {
+        "n": 59,
+        "positive": 48,
+        "tp": 48,
+        "fn": 0,
+        "fp": 7,
+        "tn": 4,
+        "sensitivity": 1.0,
+        "sensitivity_exact_95_ci": [
+          0.9260272146527198,
+          1.0
+        ],
+        "specificity": 0.36363636363636365,
+        "specificity_exact_95_ci": [
+          0.1092634438190981,
+          0.6920952849883228
+        ],
+        "auc": 1.0
+      },
+      "h2_scaled_locked": {
+        "n": 59,
+        "positive": 48,
+        "tp": 46,
+        "fn": 2,
+        "fp": 0,
+        "tn": 11,
+        "sensitivity": 0.9583333333333334,
+        "sensitivity_exact_95_ci": [
+          0.8574590267986226,
+          0.994913532069967
+        ],
+        "specificity": 1.0,
+        "specificity_exact_95_ci": [
+          0.7150858470818455,
+          1.0
+        ],
+        "auc": 1.0
+      }
+    },
+    "401": {
+      "raw_E006_locked": {
+        "n": 59,
+        "positive": 48,
+        "tp": 46,
+        "fn": 2,
+        "fp": 0,
+        "tn": 11,
+        "sensitivity": 0.9583333333333334,
+        "sensitivity_exact_95_ci": [
+          0.8574590267986226,
+          0.994913532069967
+        ],
+        "specificity": 1.0,
+        "specificity_exact_95_ci": [
+          0.7150858470818455,
+          1.0
+        ],
+        "auc": 1.0
+      },
+      "h2_scaled_locked": {
+        "n": 59,
+        "positive": 48,
+        "tp": 46,
+        "fn": 2,
+        "fp": 0,
+        "tn": 11,
+        "sensitivity": 0.9583333333333334,
+        "sensitivity_exact_95_ci": [
+          0.8574590267986226,
+          0.994913532069967
+        ],
+        "specificity": 1.0,
+        "specificity_exact_95_ci": [
+          0.7150858470818455,
+          1.0
+        ],
+        "auc": 1.0
+      }
+    },
+    "801": {
+      "raw_E006_locked": {
+        "n": 59,
+        "positive": 48,
+        "tp": 6,
+        "fn": 42,
+        "fp": 0,
+        "tn": 11,
+        "sensitivity": 0.125,
+        "sensitivity_exact_95_ci": [
+          0.04728376042117953,
+          0.25246050864195285
+        ],
+        "specificity": 1.0,
+        "specificity_exact_95_ci": [
+          0.7150858470818455,
+          1.0
+        ],
+        "auc": 1.0
+      },
+      "h2_scaled_locked": {
+        "n": 59,
+        "positive": 48,
+        "tp": 46,
+        "fn": 2,
+        "fp": 0,
+        "tn": 11,
+        "sensitivity": 0.9583333333333334,
+        "sensitivity_exact_95_ci": [
+          0.8574590267986226,
+          0.994913532069967
+        ],
+        "specificity": 1.0,
+        "specificity_exact_95_ci": [
+          0.7150858470818455,
+          1.0
+        ],
+        "auc": 1.0
+      }
+    }
+  },
+  "limitations": "One stationary Allen-Cahn equation, fixed random-feature model, penalty 1; same trained prediction is evaluated at multiple grids. h^2 scaling is an empirical normalization requiring testing on unseen operators, boundary conditions and architectures."
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350">
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="34" font-family="Arial" font-size="20" font-weight="bold">Error-map ranking in manufactured Poisson control</text>
+<text x="40" y="57" font-family="Arial" font-size="13" fill="#444">Mean Spearman correlation to known absolute error; 50 seeds (sanity control, not trained PINNs)</text>
+<text x="40" y="128" font-family="Arial" font-size="15">Raw residual</text>
+<rect x="250" y="106" width="8.4" height="34" rx="4" fill="#8da0cb"/>
+<text x="268.4" y="129" font-family="Arial" font-size="14">0.0221</text>
+<text x="40" y="200" font-family="Arial" font-size="15">Residual-only defect</text>
+<rect x="250" y="178" width="74.3" height="34" rx="4" fill="#fc8d62"/>
+<text x="334.3" y="201" font-family="Arial" font-size="14">0.1956</text>
+<text x="40" y="272" font-family="Arial" font-size="15">Boundary-aware defect</text>
+<rect x="250" y="250" width="379.9" height="34" rx="4" fill="#66c2a5"/>
+<text x="639.9" y="273" font-family="Arial" font-size="14">0.9998</text>
+<line x1="250" y1="315" x2="630" y2="315" stroke="#555"/>
+<text x="245" y="337" font-family="Arial" font-size="12">0</text>
+<text x="610" y="337" font-family="Arial" font-size="12">1.0</text>
+</svg>
