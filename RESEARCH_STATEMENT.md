@@ -21,3 +21,8 @@ All five remain hypotheses. If H2–H5 fail or an equivalent method is found, st
 ## Current status after E009-E010
 
 The candidate question above is superseded as an unvalidated exploration. The observed warning metrics do not transfer across the two manufactured PDE operators, and close 2026 posteriori work covers broader neural-PDE residual estimation and weak boundary handling. No novelty claim or proposed contribution is currently defensible. Next decision should follow a direct implementation/theory comparison and public benchmark trial, not additional threshold tuning.
+
+
+## E013-E014 evidence update
+
+The locked PINNacle Burgers seed holdout now gives evidence for a localized ranking benefit from including known soft IC/BC mismatch in a nonlinear FDM defect solve, relative to raw residual and a zero-mismatch correction. The signal persists on finer FDM grids. The correction magnitude is poorly calibrated and top-decile recall declines with grid refinement. This narrows the empirical observation to one benchmark PDE and does not settle novelty, cost-matched decision benefit, architecture transfer, or independent-PDE transfer. The candidate statement above remains unapproved and must not be presented as a contribution claim.

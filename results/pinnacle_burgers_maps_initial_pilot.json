@@ -1,0 +1,401 @@
+{
+  "experiment": "E013_initial_pilot",
+  "data": "PINNacle bundled COMSOL 6.0 Burgers1D reference trajectory",
+  "benchmark_commit": "6f8d69c9c84c41d19644e4ceebdc64c4a11d3adf",
+  "seeds": [
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55
+  ],
+  "trained_model": "vanilla PINN, Adam, 1,000 steps, 20x2 tanh, CPU",
+  "n_grid": 1111,
+  "grid_shape": [
+    101,
+    11
+  ],
+  "scoring_domain": "interior spatial nodes and times t>0; prescribed boundary/initial values excluded from estimator score",
+  "equation": "u_t + u*u_x - (0.01/pi)*u_xx = 0",
+  "estimator": "backward-Euler finite-difference solve of local linearized defect equation; boundary-aware variant uses known initial/boundary target mismatch",
+  "caveats": "one PDE, one COMSOL reference, one short-budget architecture; correction temporal discretization is coarse (dt=0.1); three seeds give low power; no claim of generalization or contribution",
+  "records": [
+    {
+      "seed": 41,
+      "method": "residual",
+      "spearman_abs_error": 0.6839562806070271,
+      "top_decile_recall": 0.18181818181818182,
+      "correction_norm_ratio": null,
+      "relative_l2_error": 0.4899756038345667
+    },
+    {
+      "seed": 41,
+      "method": "linearized_zero_constraint",
+      "spearman_abs_error": 0.6421182065497589,
+      "top_decile_recall": 0.5252525252525253,
+      "correction_norm_ratio": 0.5515425169310649,
+      "relative_l2_error": 0.4899756038345667
+    },
+    {
+      "seed": 41,
+      "method": "linearized_boundary_aware",
+      "spearman_abs_error": 0.9547606739912824,
+      "top_decile_recall": 0.6161616161616161,
+      "correction_norm_ratio": 1.5230719187313888,
+      "relative_l2_error": 0.4899756038345667
+    },
+    {
+      "seed": 42,
+      "method": "residual",
+      "spearman_abs_error": 0.6228959554395047,
+      "top_decile_recall": 0.18181818181818182,
+      "correction_norm_ratio": null,
+      "relative_l2_error": 0.4866763485409182
+    },
+    {
+      "seed": 42,
+      "method": "linearized_zero_constraint",
+      "spearman_abs_error": 0.5795782287546896,
+      "top_decile_recall": 0.5353535353535354,
+      "correction_norm_ratio": 0.5248341307539826,
+      "relative_l2_error": 0.4866763485409182
+    },
+    {
+      "seed": 42,
+      "method": "linearized_boundary_aware",
+      "spearman_abs_error": 0.9661861122440105,
+      "top_decile_recall": 0.6262626262626263,
+      "correction_norm_ratio": 1.5199461510558454,
+      "relative_l2_error": 0.4866763485409182
+    },
+    {
+      "seed": 43,
+      "method": "residual",
+      "spearman_abs_error": 0.7008958062276145,
+      "top_decile_recall": 0.09090909090909091,
+      "correction_norm_ratio": null,
+      "relative_l2_error": 0.5161811504527143
+    },
+    {
+      "seed": 43,
+      "method": "linearized_zero_constraint",
+      "spearman_abs_error": 0.5894095052302539,
+      "top_decile_recall": 0.5050505050505051,
+      "correction_norm_ratio": 0.49552978016983507,
+      "relative_l2_error": 0.5161811504527143
+    },
+    {
+      "seed": 43,
+      "method": "linearized_boundary_aware",
+      "spearman_abs_error": 0.9076975619067795,
+      "top_decile_recall": 0.5656565656565656,
+      "correction_norm_ratio": 1.461348560133421,
+      "relative_l2_error": 0.5161811504527143
+    },
+    {
+      "seed": 44,
+      "method": "residual",
+      "spearman_abs_error": 0.6694536269326163,
+      "top_decile_recall": 0.1414141414141414,
+      "correction_norm_ratio": null,
+      "relative_l2_error": 0.48423029980282534
+    },
+    {
+      "seed": 44,
+      "method": "linearized_zero_constraint",
+      "spearman_abs_error": 0.62482894507843,
+      "top_decile_recall": 0.5252525252525253,
+      "correction_norm_ratio": 0.6016096528941437,
+      "relative_l2_error": 0.48423029980282534
+    },
+    {
+      "seed": 44,
+      "method": "linearized_boundary_aware",
+      "spearman_abs_error": 0.9511752229606243,
+      "top_decile_recall": 0.6363636363636364,
+      "correction_norm_ratio": 1.5526532791796763,
+      "relative_l2_error": 0.48423029980282534
+    },
+    {
+      "seed": 45,
+      "method": "residual",
+      "spearman_abs_error": 0.6211778853385467,
+      "top_decile_recall": 0.2222222222222222,
+      "correction_norm_ratio": null,
+      "relative_l2_error": 0.48741833214341856
+    },
+    {
+      "seed": 45,
+      "method": "linearized_zero_constraint",
+      "spearman_abs_error": 0.5540214289422278,
+      "top_decile_recall": 0.5151515151515151,
+      "correction_norm_ratio": 0.5830008841464039,
+      "relative_l2_error": 0.48741833214341856
+    },
+    {
+      "seed": 45,
+      "method": "linearized_boundary_aware",
+      "spearman_abs_error": 0.9552184137737231,
+      "top_decile_recall": 0.6262626262626263,
+      "correction_norm_ratio": 1.5475620219257227,
+      "relative_l2_error": 0.48741833214341856
+    },
+    {
+      "seed": 46,
+      "method": "residual",
+      "spearman_abs_error": 0.6562924703926787,
+      "top_decile_recall": 0.1414141414141414,
+      "correction_norm_ratio": null,
+      "relative_l2_error": 0.5104209297848123
+    },
+    {
+      "seed": 46,
+      "method": "linearized_zero_constraint",
+      "spearman_abs_error": 0.47356920993788293,
+      "top_decile_recall": 0.5959595959595959,
+      "correction_norm_ratio": 0.48171297593239654,
+      "relative_l2_error": 0.5104209297848123
+    },
+    {
+      "seed": 46,
+      "method": "linearized_boundary_aware",
+      "spearman_abs_error": 0.9159449414927688,
+      "top_decile_recall": 0.6060606060606061,
+      "correction_norm_ratio": 1.4573332782684263,
+      "relative_l2_error": 0.5104209297848123
+    },
+    {
+      "seed": 47,
+      "method": "residual",
+      "spearman_abs_error": 0.6997229129636162,
+      "top_decile_recall": 0.10101010101010101,
+      "correction_norm_ratio": null,
+      "relative_l2_error": 0.4900002403958888
+    },
+    {
+      "seed": 47,
+      "method": "linearized_zero_constraint",
+      "spearman_abs_error": 0.6311616510478054,
+      "top_decile_recall": 0.5454545454545454,
+      "correction_norm_ratio": 0.5379043683275004,
+      "relative_l2_error": 0.4900002403958888
+    },
+    {
+      "seed": 47,
+      "method": "linearized_boundary_aware",
+      "spearman_abs_error": 0.9381715520574961,
+      "top_decile_recall": 0.6262626262626263,
+      "correction_norm_ratio": 1.5299620020589584,
+      "relative_l2_error": 0.4900002403958888
+    },
+    {
+      "seed": 48,
+      "method": "residual",
+      "spearman_abs_error": 0.6086897591390505,
+      "top_decile_recall": 0.15151515151515152,
+      "correction_norm_ratio": null,
+      "relative_l2_error": 0.517480151266755
+    },
+    {
+      "seed": 48,
+      "method": "linearized_zero_constraint",
+      "spearman_abs_error": 0.44962628543368854,
+      "top_decile_recall": 0.5858585858585859,
+      "correction_norm_ratio": 0.4597124461623506,
+      "relative_l2_error": 0.517480151266755
+    },
+    {
+      "seed": 48,
+      "method": "linearized_boundary_aware",
+      "spearman_abs_error": 0.9224029780293995,
+      "top_decile_recall": 0.5858585858585859,
+      "correction_norm_ratio": 1.4345623276956154,
+      "relative_l2_error": 0.517480151266755
+    },
+    {
+      "seed": 49,
+      "method": "residual",
+      "spearman_abs_error": 0.6882152319368356,
+      "top_decile_recall": 0.23232323232323232,
+      "correction_norm_ratio": null,
+      "relative_l2_error": 0.5211460007907212
+    },
+    {
+      "seed": 49,
+      "method": "linearized_zero_constraint",
+      "spearman_abs_error": 0.573116296507709,
+      "top_decile_recall": 0.5757575757575758,
+      "correction_norm_ratio": 0.5031536443717075,
+      "relative_l2_error": 0.5211460007907212
+    },
+    {
+      "seed": 49,
+      "method": "linearized_boundary_aware",
+      "spearman_abs_error": 0.9139253681454009,
+      "top_decile_recall": 0.5454545454545454,
+      "correction_norm_ratio": 1.4328007307175714,
+      "relative_l2_error": 0.5211460007907212
+    },
+    {
+      "seed": 50,
+      "method": "residual",
+      "spearman_abs_error": 0.6183823359588257,
+      "top_decile_recall": 0.1717171717171717,
+      "correction_norm_ratio": null,
+      "relative_l2_error": 0.5058923185918449
+    },
+    {
+      "seed": 50,
+      "method": "linearized_zero_constraint",
+      "spearman_abs_error": 0.4786470272158963,
+      "top_decile_recall": 0.5555555555555556,
+      "correction_norm_ratio": 0.4750225870053896,
+      "relative_l2_error": 0.5058923185918449
+    },
+    {
+      "seed": 50,
+      "method": "linearized_boundary_aware",
+      "spearman_abs_error": 0.9067143093491453,
+      "top_decile_recall": 0.6060606060606061,
+      "correction_norm_ratio": 1.4629755611724544,
+      "relative_l2_error": 0.5058923185918449
+    },
+    {
+      "seed": 51,
+      "method": "residual",
+      "spearman_abs_error": 0.6861579629540826,
+      "top_decile_recall": 0.12121212121212122,
+      "correction_norm_ratio": null,
+      "relative_l2_error": 0.49638789619218515
+    },
+    {
+      "seed": 51,
+      "method": "linearized_zero_constraint",
+      "spearman_abs_error": 0.5636306993971882,
+      "top_decile_recall": 0.5353535353535354,
+      "correction_norm_ratio": 0.5175081943923571,
+      "relative_l2_error": 0.49638789619218515
+    },
+    {
+      "seed": 51,
+      "method": "linearized_boundary_aware",
+      "spearman_abs_error": 0.9352358684111906,
+      "top_decile_recall": 0.5959595959595959,
+      "correction_norm_ratio": 1.4899579039922146,
+      "relative_l2_error": 0.49638789619218515
+    },
+    {
+      "seed": 52,
+      "method": "residual",
+      "spearman_abs_error": 0.648680128695719,
+      "top_decile_recall": 0.13131313131313133,
+      "correction_norm_ratio": null,
+      "relative_l2_error": 0.5300203322664897
+    },
+    {
+      "seed": 52,
+      "method": "linearized_zero_constraint",
+      "spearman_abs_error": 0.5386313324501202,
+      "top_decile_recall": 0.5353535353535354,
+      "correction_norm_ratio": 0.4835523582563518,
+      "relative_l2_error": 0.5300203322664897
+    },
+    {
+      "seed": 52,
+      "method": "linearized_boundary_aware",
+      "spearman_abs_error": 0.9055029042056882,
+      "top_decile_recall": 0.5252525252525253,
+      "correction_norm_ratio": 1.4333005143326232,
+      "relative_l2_error": 0.5300203322664897
+    },
+    {
+      "seed": 53,
+      "method": "residual",
+      "spearman_abs_error": 0.6904847614806507,
+      "top_decile_recall": 0.1414141414141414,
+      "correction_norm_ratio": null,
+      "relative_l2_error": 0.5243547815173222
+    },
+    {
+      "seed": 53,
+      "method": "linearized_zero_constraint",
+      "spearman_abs_error": 0.5500429316556055,
+      "top_decile_recall": 0.5656565656565656,
+      "correction_norm_ratio": 0.48249626933430895,
+      "relative_l2_error": 0.5243547815173222
+    },
+    {
+      "seed": 53,
+      "method": "linearized_boundary_aware",
+      "spearman_abs_error": 0.9124352156509112,
+      "top_decile_recall": 0.5656565656565656,
+      "correction_norm_ratio": 1.4385995998253984,
+      "relative_l2_error": 0.5243547815173222
+    },
+    {
+      "seed": 54,
+      "method": "residual",
+      "spearman_abs_error": 0.685778471296669,
+      "top_decile_recall": 0.1111111111111111,
+      "correction_norm_ratio": null,
+      "relative_l2_error": 0.485160909853965
+    },
+    {
+      "seed": 54,
+      "method": "linearized_zero_constraint",
+      "spearman_abs_error": 0.6263586359411374,
+      "top_decile_recall": 0.5656565656565656,
+      "correction_norm_ratio": 0.592048194699521,
+      "relative_l2_error": 0.485160909853965
+    },
+    {
+      "seed": 54,
+      "method": "linearized_boundary_aware",
+      "spearman_abs_error": 0.9465444848227608,
+      "top_decile_recall": 0.6464646464646465,
+      "correction_norm_ratio": 1.5370061846773915,
+      "relative_l2_error": 0.485160909853965
+    },
+    {
+      "seed": 55,
+      "method": "residual",
+      "spearman_abs_error": 0.6169750693397794,
+      "top_decile_recall": 0.20202020202020202,
+      "correction_norm_ratio": null,
+      "relative_l2_error": 0.49089365573987914
+    },
+    {
+      "seed": 55,
+      "method": "linearized_zero_constraint",
+      "spearman_abs_error": 0.5430239004612615,
+      "top_decile_recall": 0.5252525252525253,
+      "correction_norm_ratio": 0.5722435002750521,
+      "relative_l2_error": 0.49089365573987914
+    },
+    {
+      "seed": 55,
+      "method": "linearized_boundary_aware",
+      "spearman_abs_error": 0.9692508366579048,
+      "top_decile_recall": 0.6363636363636364,
+      "correction_norm_ratio": 1.5332189879397948,
+      "relative_l2_error": 0.49089365573987914
+    }
+  ],
+  "residual_spearman_mean": 0.6598505772468812,
+  "residual_spearman_sd": 0.0340474168604383,
+  "linearized_zero_constraint_spearman_mean": 0.5611842856402437,
+  "linearized_zero_constraint_spearman_sd": 0.059146722722810595,
+  "linearized_boundary_aware_spearman_mean": 0.9334110962466056,
+  "linearized_boundary_aware_spearman_sd": 0.022682264810738418,
+  "status": "exploratory three-seed pilot (41-43), subsequently assigned to E013 development split; not holdout evidence"
+}

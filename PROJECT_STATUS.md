@@ -2,7 +2,7 @@
 
 ## Current phase
 
-Stage 12: two warning candidates failed cross-PDE transfer. The h²-scaled condition threshold that worked across grids within Allen–Cahn flagged every Burgers case, yielding zero specificity. The warning is operator-specific. Further work must find a principled cross-operator normalization or pivot. Fully trainable shallow-network pilot exposed optimizer nonconvergence. Stage 1 remains blocked; novelty is unestablished.
+Stage 14: PINNacle Burgers1D external-reference and correction-grid sensitivity tests. A locked 15-seed holdout replicated improved pointwise error ranking for the boundary-aware local FDM correction (mean Spearman 0.930 vs 0.674 raw residual, 0.575 zero-mismatch), but its correction norm remains about 1.48x too large. Grid refinement raised ranking correlation while worsening scale and top-decile metrics. This is one nonlinear PDE, reduced 20x2 network and 1,000 steps; full benchmark baseline reproduction, second PDE, closest-work comparison, novelty and practical decision utility remain unestablished.
 
 ## Completed
 
@@ -35,11 +35,11 @@ The broad localized-error-estimator direction is likely too weak as stated given
 - Full audit of closest 2026 papers and classical nonlinear a posteriori error literature.
 - Final selection/approval of the research statement.
 - Reliable fully trainable network optimization, public benchmark and independent solver reproduction, condition-warning validation, matched-budget comparisons, and a defensible novel contribution.
-- Public benchmark execution and independent reproduction.
+- Full PINNacle benchmark/default-budget reproduction and independent external implementation reproduction; only the short-budget Burgers subset has been run.
 
 ## Next checkpoint
 
-Complete Stages 1–3, revise the candidate comparison, and present the final research statement for approval before designing experiments.
+E013 and E014 are completed and documented. Measure full-architecture compute feasibility, then run the smallest independent second-PDE test that adds genuine cross-problem evidence. The prior FDM-PINN source remains unavailable, and the review/gap assessment remain incomplete; do not present the work as novel or complete.
 
 
 ## E009 update (2026-12-12)
@@ -48,4 +48,12 @@ The nonlinear-remainder warning also failed cross-operator transfer: direction s
 
 ## E010 literature update (2026-12-12)
 
-The 2026-11 Fuhrer?Rojas a posteriori analysis adds close theoretical/methodological prior art: weak formulations, weak boundary imposition, residual projection plus bounded complement, and mesh adaptation for elliptic neural PDE approximations. The potential contribution must be narrower than posteriori reliability/adaptivity generally. PINNacle is selected as an external benchmark candidate but has not been executed due the current missing PyTorch/network setup. Review remains targeted and no novelty claim is established.
+The 2026-11 Fuhrer/Rojas a posteriori analysis adds close methodological prior art: weak formulations, weak boundary imposition, residual projection plus bounded complement, and mesh adaptation for elliptic neural PDE approximations. PINNacle has now been executed for a short-budget Burgers1D subset; full default benchmark and multi-case replication remain incomplete. Review remains targeted and no novelty claim is established.
+
+## E013 update (2026-12-12)
+
+External benchmark work is now running on PINNacle's COMSOL Burgers1D trajectory. A boundary-aware linearized FDM correction improved pointwise error ranking against raw residual and zero-mismatch correction on 15 untouched seed holdouts, with paired intervals/tests; it still overestimates global error magnitude by about 48%. This is a promising one-case short-budget result, not completed baseline reproduction or contribution evidence. Need full-budget/default architecture, additional PINNacle cases, cost matching, full closest-work reproduction, and prior FDM project audit.
+
+## E014 update (2026-12-12)
+
+The boundary-aware ranking gain persists and slightly strengthens when the FDM correction grid is refined on the same holdout models. However, global scale overestimation worsens and top-decile recall falls. The method is promising for ranking on this trajectory, but decision utility and calibrated error estimates remain unproven.

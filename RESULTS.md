@@ -70,3 +70,13 @@ The Allen–Cahn threshold 1.85311 on `h^2 * cond` was applied unchanged to conv
 ## E009: remainder-proxy direction reverses across operators
 
 On Allen-Cahn, a development-selected low-proxy warning had AUC 0.981 and 0.990 on two seed holdouts, but each holdout contained only 7 or 4 non-failure cases. Transferred unchanged to Burgers, it missed all four development failures, flagged 144/176 non-failures, and had AUC 0.104; the opposite direction had development AUC 0.896. Burgers holdout had no positive cases and specificity was 0.172 (149/180 alarms). This is a negative transfer result with sparse classes, not evidence for a practical warning system. Detailed exact intervals and counts are in `results/remainder_proxy_transfer.json`.
+
+
+## E013: public COMSOL Burgers trajectory ? held-out seed result
+
+On the PINNacle Burgers1D COMSOL 6.0 reference, 15 untouched seeds (56?70) show mean error-map Spearman 0.930 for the boundary-aware local correction, versus 0.674 for raw residual and 0.575 for zero-mismatch correction. Paired seed-level gains were +0.256 [0.236,0.275] and +0.355 [0.326,0.383] (95% paired bootstrap CIs); exact one-sided Wilcoxon p=3.05e-5, Holm-adjusted p=6.10e-5 for both comparisons. The gain was positive in all 15 seeds. Top-decile recall was 0.596 vs 0.197 and 0.552. Yet correction norm was overestimated by 1.48x (95% bootstrap CI [1.459,1.497]); location ranking is not magnitude calibration. This is one external PDE case, reduced 20x2 network, and 1,000 steps (5% of default), so it is a promising pilot only. See paired development/holdout artifacts and figure.
+
+
+## E014: error-map ranking survives FDM grid refinement; calibration worsens
+
+On E013 holdout seeds, boundary-aware Spearman increased from 0.930 at 101x11 (dx=0.02, dt=0.1) to 0.947 at 201x21 (dx=0.01, dt=0.05) and 0.956 at 201x41 (dx=0.01, dt=0.025). It beat residual and zero-mismatch correction on all 15 seeds at every grid; Holm-adjusted p=1.83e-4 across six comparisons. But norm ratio rose from 1.480 to 1.526 and 1.560, and top-decile recall fell from 0.596 to 0.570 and 0.557. The spatial ranking gain is robust to this resolution change, while magnitude calibration remains poor and top-decile utility is not uniformly improved. Grid evaluations are repeated measures on the same trained seeds. Full per-grid intervals/counts are in `results/pinnacle_burgers_grid_refinement.json`.

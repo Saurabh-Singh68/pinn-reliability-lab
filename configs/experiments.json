@@ -1,15 +1,273 @@
 {
-  "E001": {"script": "experiments/boundary_defect_control.py", "seeds": [0, 49], "grid_points": 401, "residual_noise_fraction": 0.015},
-  "E002": {"script": "experiments/nonlinear_soft_pinn.py", "seeds": [0, 29], "viscosity": 0.1, "boundary_penalties": [0.1, 1.0, 10.0], "collocation_points": 100, "evaluation_points": 401, "hidden_features": 10, "ridge": 0.00001},
-  "E003_development": {"script": "experiments/nonlinearity_stress.py", "seed_start": 0, "seeds_per_regime": 20, "viscosities": [0.1, 0.03, 0.01], "amplitudes": [0.5, 1.0, 2.0], "boundary_penalty": 0.1},
-  "E003_holdout": {"script": "experiments/nonlinearity_stress.py 100", "seed_start": 100, "seeds_per_regime": 20, "viscosities": [0.1, 0.03, 0.01], "amplitudes": [0.5, 1.0, 2.0], "boundary_penalty": 0.1},
-  "E004_pilot": {"script": "experiments/fully_trainable_soft_pinn.py", "status": "optimization failure; do not treat aggregate estimator metrics as valid evidence", "seeds": 30},
-  "E005": {"script": "experiments/random_feature_multimode.py", "seeds": [200, 229], "viscosity": 0.1, "boundary_penalties": [0.1, 1.0, 10.0], "collocation_points": 100, "evaluation_points": 401, "hidden_features": 10, "ridge": 0.00001},
-  "E006_development": {"script": "experiments/allen_cahn_random_features.py", "seeds": [400, 429], "viscosity": 0.05, "boundary_penalties": [0.1, 1.0, 10.0], "collocation_points": 120, "evaluation_points": 401, "hidden_features": 12},
-  "E006_holdout": {"script": "experiments/allen_cahn_random_features.py 500", "seeds": [500, 529], "viscosity": 0.05, "boundary_penalties": [0.1, 1.0, 10.0], "collocation_points": 120, "evaluation_points": 401, "hidden_features": 12},
-  "E006_holdout2": {"script": "experiments/allen_cahn_random_features.py 600", "seeds": [600, 629], "viscosity": 0.05, "boundary_penalties": [0.1, 1.0, 10.0], "collocation_points": 120, "evaluation_points": 401, "hidden_features": 12},
-  "E006_warning_analysis": {"script": "experiments/analyze_allen_cahn_warning.py", "threshold_fit_seeds": [400, 429], "threshold_test_seeds": [[500, 529], [600, 629]], "metric": "linearized operator condition number"},
-  "E007": {"script": "experiments/condition_grid_sweep.py", "seed_ranges": [[400, 429], [500, 529], [600, 629]], "evaluation_grid_points": [101, 201, 401, 801], "boundary_penalty": 1.0, "warning_normalization": "h^2 * condition number"},
-  "E008": {"script": "experiments/analyze_cross_operator_warning.py", "threshold_source": "Allen-Cahn development at 401 points", "application": "Burgers development and holdout, no retuning"},
-  "E009": {"script": "experiments/allen_cahn_remainder_proxy.py; experiments/analyze_remainder_proxy_transfer.py", "threshold_fit_seeds": [400, 429], "threshold_holdout_seeds": [[500, 529], [600, 629]], "transfer": "Burgers development 0-19 and seed holdout 100-119; no retuning", "result": "negative: score direction reverses across operators"}
+  "E001": {
+    "script": "experiments/boundary_defect_control.py",
+    "seeds": [
+      0,
+      49
+    ],
+    "grid_points": 401,
+    "residual_noise_fraction": 0.015
+  },
+  "E002": {
+    "script": "experiments/nonlinear_soft_pinn.py",
+    "seeds": [
+      0,
+      29
+    ],
+    "viscosity": 0.1,
+    "boundary_penalties": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "collocation_points": 100,
+    "evaluation_points": 401,
+    "hidden_features": 10,
+    "ridge": 1e-05
+  },
+  "E003_development": {
+    "script": "experiments/nonlinearity_stress.py",
+    "seed_start": 0,
+    "seeds_per_regime": 20,
+    "viscosities": [
+      0.1,
+      0.03,
+      0.01
+    ],
+    "amplitudes": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "boundary_penalty": 0.1
+  },
+  "E003_holdout": {
+    "script": "experiments/nonlinearity_stress.py 100",
+    "seed_start": 100,
+    "seeds_per_regime": 20,
+    "viscosities": [
+      0.1,
+      0.03,
+      0.01
+    ],
+    "amplitudes": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "boundary_penalty": 0.1
+  },
+  "E004_pilot": {
+    "script": "experiments/fully_trainable_soft_pinn.py",
+    "status": "optimization failure; do not treat aggregate estimator metrics as valid evidence",
+    "seeds": 30
+  },
+  "E005": {
+    "script": "experiments/random_feature_multimode.py",
+    "seeds": [
+      200,
+      229
+    ],
+    "viscosity": 0.1,
+    "boundary_penalties": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "collocation_points": 100,
+    "evaluation_points": 401,
+    "hidden_features": 10,
+    "ridge": 1e-05
+  },
+  "E006_development": {
+    "script": "experiments/allen_cahn_random_features.py",
+    "seeds": [
+      400,
+      429
+    ],
+    "viscosity": 0.05,
+    "boundary_penalties": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "collocation_points": 120,
+    "evaluation_points": 401,
+    "hidden_features": 12
+  },
+  "E006_holdout": {
+    "script": "experiments/allen_cahn_random_features.py 500",
+    "seeds": [
+      500,
+      529
+    ],
+    "viscosity": 0.05,
+    "boundary_penalties": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "collocation_points": 120,
+    "evaluation_points": 401,
+    "hidden_features": 12
+  },
+  "E006_holdout2": {
+    "script": "experiments/allen_cahn_random_features.py 600",
+    "seeds": [
+      600,
+      629
+    ],
+    "viscosity": 0.05,
+    "boundary_penalties": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "collocation_points": 120,
+    "evaluation_points": 401,
+    "hidden_features": 12
+  },
+  "E006_warning_analysis": {
+    "script": "experiments/analyze_allen_cahn_warning.py",
+    "threshold_fit_seeds": [
+      400,
+      429
+    ],
+    "threshold_test_seeds": [
+      [
+        500,
+        529
+      ],
+      [
+        600,
+        629
+      ]
+    ],
+    "metric": "linearized operator condition number"
+  },
+  "E007": {
+    "script": "experiments/condition_grid_sweep.py",
+    "seed_ranges": [
+      [
+        400,
+        429
+      ],
+      [
+        500,
+        529
+      ],
+      [
+        600,
+        629
+      ]
+    ],
+    "evaluation_grid_points": [
+      101,
+      201,
+      401,
+      801
+    ],
+    "boundary_penalty": 1.0,
+    "warning_normalization": "h^2 * condition number"
+  },
+  "E008": {
+    "script": "experiments/analyze_cross_operator_warning.py",
+    "threshold_source": "Allen-Cahn development at 401 points",
+    "application": "Burgers development and holdout, no retuning"
+  },
+  "E009": {
+    "script": "experiments/allen_cahn_remainder_proxy.py; experiments/analyze_remainder_proxy_transfer.py",
+    "threshold_fit_seeds": [
+      400,
+      429
+    ],
+    "threshold_holdout_seeds": [
+      [
+        500,
+        529
+      ],
+      [
+        600,
+        629
+      ]
+    ],
+    "transfer": "Burgers development 0-19 and seed holdout 100-119; no retuning",
+    "result": "negative: score direction reverses across operators"
+  },
+  "E011": {
+    "benchmark_commit": "6f8d69c9c84c41d19644e4ceebdc64c4a11d3adf",
+    "case": "PINNacle Burgers1D",
+    "iterations": 100,
+    "seeds": [
+      41,
+      42,
+      43
+    ],
+    "architecture": "20x2 tanh",
+    "method": "vanilla PINN Adam",
+    "status": "smoke only"
+  },
+  "E012": {
+    "benchmark_commit": "6f8d69c9c84c41d19644e4ceebdc64c4a11d3adf",
+    "case": "PINNacle Burgers1D",
+    "iterations": 1000,
+    "seeds": [
+      41,
+      42,
+      43
+    ],
+    "architecture": "20x2 tanh",
+    "method": "vanilla PINN Adam",
+    "status": "short-budget pilot"
+  },
+  "E013_development": {
+    "script": "experiments/analyze_pinnacle_burgers_maps.py",
+    "benchmark_training": "benchmark/PINNacle/benchmark_burgers_smoke.py",
+    "seeds": [
+      41,
+      55
+    ],
+    "iterations": 1000,
+    "architecture": "20x2 tanh",
+    "methods": [
+      "raw PDE residual",
+      "linearized correction, zero IC/BC mismatch",
+      "linearized correction with known IC/BC mismatch"
+    ],
+    "primary_metric": "within-seed Spearman of score vs true absolute error on interior x and t>0",
+    "training_budget_fraction": 0.05,
+    "benchmark_commit": "6f8d69c9c84c41d19644e4ceebdc64c4a11d3adf"
+  },
+  "E013_holdout": {
+    "script": "experiments/analyze_pinnacle_burgers_maps.py",
+    "seeds": [
+      56,
+      70
+    ],
+    "threshold_or_method_tuning": "none; all method choices and score regions fixed from E013 development",
+    "benchmark_commit": "6f8d69c9c84c41d19644e4ceebdc64c4a11d3adf"
+  },
+  "E014": {
+    "script": "experiments/analyze_pinnacle_grid_refinement.py",
+    "benchmark_case": "PINNacle Burgers1D COMSOL reference",
+    "seeds": [
+      56,
+      70
+    ],
+    "meshes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "meaning": "spatial/temporal FDM correction-grid sensitivity; same trained heldout models, no retuning"
+  }
 }

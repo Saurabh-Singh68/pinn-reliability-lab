@@ -4,11 +4,11 @@ This folder contains a discovery-stage investigation of localized error estimati
 
 ## Current status
 
-Controlled random-feature PINN experiments now cover a linear sanity case, nonlinear Burgers solution shapes, and stationary Allen–Cahn with a fresh-seed replication. Burgers error-map ranking transfers within the same PDE family but magnitude calibration fails on the new shape. Allen–Cahn shows a replicated scale-underestimation failure at one boundary penalty, while ranking advantages vary. A fully trainable shallow-network pilot has low convergence and is excluded as estimator evidence. Adjacent literature on nonlinear VPINN posteriori estimation, PINN error certification, adaptive estimators, and Allen–Cahn low-loss/high-error failures is substantial.
+The project combines controlled manufactured PINN experiments with a PINNacle public COMSOL Burgers1D trajectory study (30 model seeds, 15-seed locked holdout). The boundary-aware FDM correction ranks error better than residual and zero-mismatch baselines on this case, but overestimates global error and does not show decision utility. The correction-grid refinement test preserves ranking while worsening calibration/top-decile recall. Literature on nonlinear posteriori estimation and certification is substantial; no contribution or novelty is established.
 
 ## Reproduce
 
-Requires Python 3.11+ (tested with the available Python), NumPy, SciPy, and a Windows PowerShell or compatible shell. PyTorch could not be installed because package-index DNS resolution failed.
+The manufactured studies require Python 3.11+, NumPy and SciPy. PINNacle uses a project-local Python 3.9/PyTorch environment; see `benchmark/README.md` for setup and external benchmark reproduction.
 
 ```powershell
 python experiments/boundary_defect_control.py
@@ -50,3 +50,10 @@ The boundary-aware correction ranked pointwise error better than a zero-boundary
 The warning analyses have now failed cross-PDE transfer: both the h-squared condition threshold and the nonlinear-remainder proxy are operator/setup dependent. E009's holdout warning metrics have very small negative classes; see `EXPERIMENTS.md` and the JSON artifact. No contribution or general safety claim is established.
 
 The 2026-11 a posteriori analysis by F?hrer and Rojas further narrows the gap: their work studies computable residual decomposition and weak boundary treatment for neural PDE approximations (elliptic model problems). See the updated `LITERATURE_REVIEW.md` and `RESEARCH_GAPS.md`. No novelty claim is defensible at this stage.
+
+
+## Latest public benchmark result (E013)
+
+On PINNacle's COMSOL Burgers1D reference, a boundary-aware FDM defect map improved held-out seed error ranking over raw residual and a zero-mismatch correction (Spearman 0.930 vs 0.674/0.575; 15 independent holdout seeds). The map overestimated global error magnitude by about 48%. The run used only 1,000 steps and a reduced 20x2 network; no novelty, full-budget reproduction, second-PDE transfer, or decision benefit is established. Reproduce the setup described in `benchmark/README.md`; see `results/pinnacle_burgers_maps_holdout.json`.
+
+E014 refined the FDM grid on the same holdout networks: Spearman rose to 0.947 and 0.956, but correction norm overestimation increased to 1.53x and 1.56x, and top-decile recall declined. See `results/pinnacle_burgers_grid_refinement.json` for the repeated-measures grid analysis.

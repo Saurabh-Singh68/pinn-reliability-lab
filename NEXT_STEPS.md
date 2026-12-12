@@ -1,17 +1,14 @@
 # Next steps
 
-1. Audit the prior FDM-PINN files if they are added to this folder; they are still missing at the current check.
-2. Read and compare the closest implementations and full texts: Krasowski et al. FDM defect estimator; Hu et al. 2026 nonlinear VPINN estimator; R-PINN recovery-based estimator; Hillebrecht/Unger certification; and the Allen–Cahn low-loss/high-error paper.
-3. Investigate whether a dimensionless operator-scaled condition diagnostic can transfer across PDEs; the E008 raw `h^2` normalization failed on Burgers. Compare against established equilibration and posteriori stability bounds.
-4. Compare warning signals against training residual/loss using split seeds, calibration, confidence intervals, and false-negative rates. Avoid tuning thresholds on holdout.
-5. Test at least one materially different PDE and an independent numerical reference/public benchmark. Audit method equivalence before describing a gap.
-6. If no signal adds predictive value beyond existing loss/residual checks or known certification bounds, document the negative result and pivot the research question.
-7. Complete systematic database and citation screening; the current web search is targeted, not systematic.
+1. Audit the prior FDM-PINN project and compare the exact defect equation to Krasowski et al., F?hrer?Rojas (arXiv:2507.06017v2), nonlinear VPINN estimators, and certified bounds. The prior project is not currently present in this folder.
+2. Measure the official 100x5 architecture's runtime on a fresh seed at the same 1,000-step budget; estimate full 20,000-step cost and document CPU feasibility before scheduling a longer run. E011?E013 used 20x2 and 1,000 steps (5% budget).
+3. Validate the locked boundary-aware estimator on a second materially different PINNacle PDE, keeping a new seed/PDE holdout untouched. Compare residual, zero-mismatch correction, and established posteriori/certification baselines under matched operator-evaluation cost.
+4. Evaluate whether error-map-guided decisions/refinement improve error per total operator call. Until then, this is estimator ranking evidence, not decision utility.
+5. Complete a systematic literature search protocol and screen citations/implementations. The current review is targeted; no novelty claim is established.
+6. If the effect does not survive full-budget/multi-case/baseline comparisons, report this as a negative feasibility study. Do not tune additional warnings on the same manufactured examples.
 
 ## Current gate
 
-E001–E008 are logged. The Allen–Cahn condition-warning signal generalized across evaluation grids after h² scaling but failed cross-PDE transfer to Burgers. This negative result prevents a general condition-aware abstention claim. Novelty remains unproven; the prior project is unavailable. PyTorch installation failed due package-index DNS, so experiments use SciPy random-feature networks; one fully trainable pilot had inadequate convergence and is excluded from estimator evidence.
+E001?E014 are logged. The E013 seed holdout provides encouraging external-reference ranking evidence on one public COMSOL Burgers trajectory, with a clear magnitude-calibration failure and strict scope limits. Cross-PDE condition and remainder warning candidates failed. E014 shows rank robustness to grid refinement but continued scale/top-decile failures. The project is not complete and has no defensible novel contribution yet. The public benchmark checkout and Python 3.9/PyTorch environment are project-local; full PINNacle execution remains incomplete.
 
-8. E009 shows the remainder proxy also fails cross-PDE transfer (direction reverses); stop tuning the same manufactured warning family. Prioritize a systematic literature/implementation audit and public benchmark/reference. If those cannot reveal an unaddressed, testable gap, write up the negative feasibility study and explicitly leave the contribution unresolved.
-
-9. E010 literature update: audit the full assumptions and definitions of F?hrer & Rojas (arXiv:2507.06017v2) against our correction estimator; update novelty/gap matrix. Then provision a project-local Python/PyTorch environment if package access works and run a predeclared PINNacle subset (at least one nonlinear case and one baseline) with an estimator comparison. If dependencies/network remain unavailable, record benchmark execution as blocked rather than substituting synthetic claims.
+E014 shows grid refinement (dx 0.02?0.01, dt 0.1?0.025) strengthens Spearman ranking but worsens correction norm calibration and top-decile recall. The next robustness tests are architecture/operator transfer and, only if justified, a normalization method fitted on development data and checked on a separate holdout.

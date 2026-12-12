@@ -73,3 +73,13 @@ E007 tested grid transfer. The raw threshold's holdout sensitivity/specificity c
 
 E008 then applied the locked Allen–Cahn threshold to Burgers. It flagged every case, including all 176 development non-events and all 180 holdout cases; the holdout had no false-reassurance positives. Thus the h² scaling corrected grid dependence only within Allen–Cahn and did not transfer across PDE operators. A general condition-aware warning is not supported. Any continuation must derive operator-aware normalization and test it on further unseen PDEs, or pivot to documenting estimator non-transfer as a benchmark study.
 
+
+
+### Public trajectory update (E011?E013)
+
+A project-local Python 3.9/PyTorch environment enabled a restricted PINNacle Burgers1D run against its bundled COMSOL 6.0 reference trajectory. With a reduced 20x2 tanh network and only 1,000 Adam steps (5% of the default budget), the estimator comparison used 15 development seeds and 15 untouched seed holdouts. On holdout, a boundary-aware FDM solve of the local nonlinear defect equation achieved mean Spearman 0.930 (SD 0.016) against interior pointwise absolute error, versus 0.674 raw residual and 0.575 zero-boundary correction. Paired seed-level gains were +0.256 and +0.355, bootstrap 95% CIs [0.236,0.275] and [0.326,0.383], exact one-sided Wilcoxon p=3.05e-5 with Holm-adjusted p=6.10e-5. The correction norm was about 1.48x the actual error norm, so magnitude calibration failed. This is promising external-reference evidence for ranking only; one PDE, a coarse 11-time-level correction grid, reduced architecture/budget, and no adaptive decision utility prevent a general or novelty claim. Details: [EXPERIMENTS.md](EXPERIMENTS.md), [RESULTS.md](RESULTS.md), and the JSON/CSV artifacts.
+
+
+### Grid-refinement result (E014)
+
+On the same 15 holdout PINNs, refining the FDM solve from dx=0.02/dt=0.1 to dx=0.01/dt=0.05 and dx=0.01/dt=0.025 increased boundary-aware Spearman from 0.930 to 0.947 and 0.956. The gain over both baselines remained positive across all seeds (Holm-adjusted p=1.83e-4 across six comparisons). But norm ratio increased from 1.48x to 1.53x/1.56x, while top-decile recall fell from 0.596 to 0.570/0.557. This is repeated-grid analysis on the same models, not new samples. It supports ranking robustness to the correction mesh and underscores unresolved calibration and decision utility.

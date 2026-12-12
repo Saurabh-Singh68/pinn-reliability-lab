@@ -1,0 +1,46 @@
+# Public benchmark integration
+
+External benchmark: [PINNacle](https://github.com/i207M/PINNacle), NeurIPS 2024 benchmark repository. The exact checkout used for the pilot is recorded in `configs/experiments.json`. Source checkout and project-local Python 3.9 environment are intentionally ignored by the parent Git repository; recreate with the commands below.
+
+The repository pins Python 3.9-era packages in `benchmark/PINNacle/requirements.txt`, so use the local runtime manager (installed under `benchmark/tooling`) and `benchmark/.venv`. Set `DDEBACKEND=pytorch`, `MPLCONFIGDIR=benchmark/mpl-config`, and `PYTHONUTF8=1` before running on Windows. The last setting is needed because the bundled reference text contains UTF-8 comment bytes.
+
+`E011` is a **smoke pilot only**: official PINNacle Burgers1D model/data/runner, one seed, 100 Adam iterations, 20x2 tanh network. It is not a reproduced benchmark result. Official paper settings use a far longer training budget and the full benchmark; this run only validates the environment and reference-data path. No method comparison, statistical inference, or research conclusion is drawn. Machine-readable extraction is in `results/pinnacle_burgers_smoke.*`.
+
+The experiment-specific case list is derived from the unchanged official runner by replacing only its PDE list with `[Burgers1D]`; the generated copy is ignored with the external checkout. The command/config and source commit are in `configs/experiments.json`.
+
+
+## Recreate the local environment
+
+From the project root, in PowerShell, run `./benchmark/setup_pinnacle.ps1`. It clones/checks out the recorded commit, provisions the locked local Python 3.9 environment, and regenerates the case-limited runner. If Windows blocks uv's minor-version link creation, the setup script checks whether the explicit managed interpreter was extracted before proceeding.
+
+```powershell
+git clone --depth 1 https://github.com/i207M/PINNacle.git benchmark/PINNacle
+git -C benchmark/PINNacle checkout 6f8d69c9c84c41d19644e4ceebdc64c4a11d3adf
+python -m pip install --target benchmark/tooling uv
+$env:UV_CACHE_DIR=(Join-Path (Get-Location) 'benchmark/uv-cache')
+& .\benchmark\tooling\bin\uv.exe python install 3.9 --install-dir benchmark/python --no-bin
+& .\benchmark\tooling\bin\uv.exe venv benchmark/.venv --python benchmark/python/cpython-3.9.25-windows-x86_64-none/python.exe
+& .\benchmark\tooling\bin\uv.exe pip install --python benchmark/.venv/Scripts/python.exe -r benchmark/PINNacle/requirements.txt
+python benchmark/prepare_pinnacle_runner.py
+```
+
+`requirements-lock-py39.txt` records the exact installed transitive versions for this Windows/Python 3.9.25 run. The case-limited runner generator asserts that it found the original PDE-list block before modifying it.
+
+## E013 research evaluation
+
+The public trajectory pilot now has separate model seeds 41-55 (development) and 56-70 (holdout). Train each seed with the same case-limited runner, then run the analysis script from the PINNacle checkout so its relative reference paths resolve:
+
+```powershell
+$env:DDEBACKEND='pytorch'
+$env:MPLCONFIGDIR=(Join-Path (Get-Location) '..\mpl-config')
+$env:PYTHONUTF8='1'
+foreach ($seed in 41..70) {
+  ..\.venv\Scripts\python.exe benchmark_burgers_smoke.py --device cpu --seed $seed --iter 1000 --log-every 1000 --plot-every 2000 --hidden-layers 20*2 --name "research_1000_seed$seed"
+}
+..\.venv\Scripts\python.exe ..\..\experiments\analyze_pinnacle_burgers_maps.py --seeds 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 --output pinnacle_burgers_maps_development
+..\.venv\Scripts\python.exe ..\..\experiments\analyze_pinnacle_burgers_maps.py --seeds 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 --output pinnacle_burgers_maps_holdout
+```
+
+`requirements-lock-py39.txt` captures the installed transitive versions from the local benchmark environment; the cloned repository is pinned by commit in `configs/experiments.json`. On a clean setup, recreate Python 3.9 locally with `uv`, install `benchmark/PINNacle/requirements.txt` (or the lock file), and keep all caches under `benchmark/`. The generated case-limited runner changes only `pde_list` in the official script. Training outputs/checkpoints remain local and ignored; their SHA-256 hashes are included in the tracked result CSVs so recreated checkpoints can be compared.
+
+E013 initially inspected seeds 41?43 as an exploratory pilot; these were later included in the development pool 41?55. The independent holdout is seeds 56?70. E014 reuses these holdout checkpoints to assess correction-grid sensitivity; it does not train additional models.

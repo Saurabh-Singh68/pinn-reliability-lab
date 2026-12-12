@@ -3,3 +3,11 @@ __pycache__/
 .venv/
 venv/
 .pytest_cache/
+
+# External PINNacle checkout and project-local benchmark toolchain
+benchmark/PINNacle/
+benchmark/.venv/
+benchmark/python/
+benchmark/tooling/
+benchmark/uv-cache/
+benchmark/mpl-config/

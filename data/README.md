@@ -20,3 +20,7 @@ E003 uses feature initialization seeds 0–19 for development and 100–119 as a
 Manufactured references remove numerical-reference error but do not provide external validity. The current random-feature PINNs have fixed hidden layers; the full trainable shallow network pilot did not converge reliably. No real-world trajectories, PINNacle tasks, or independent external solver data have been run.
 
 - **E009:** Reuses converged Allen-Cahn penalty-1 model seeds 400-429, 500-529, 600-629 to compute a post-fit observable Taylor-remainder proxy; threshold calibration uses only 400-429. Transfer evaluation reuses Burgers E003 development and holdout outputs. See `EXPERIMENTS.md`; this is not external data.
+
+- **E011?E013 external benchmark:** PINNacle's vendored `ref/burgers1d.dat` labels its source model `burgers1d.mph`, COMSOL 6.0.0.354, 101 nodes and 11 expressions/times. Training uses the benchmark's PDE residual and soft IC/BC losses; the COMSOL trajectory is used for validation and post-fit error-map scoring only. E013 uses model seeds 41?55 for estimator development and 56?70 for untouched seed holdout. Exact benchmark commit and checkpoints' hashes are recorded in result files.
+
+- **E014:** Reuses E013 trained checkpoints on the same held-out seed set and COMSOL reference nodes; finite-difference correction grids are refined to 201x21 and 201x41, with scores sampled back to the 101x11 reference nodes. These are repeated evaluations of the same trained models, not new samples.

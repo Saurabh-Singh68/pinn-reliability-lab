@@ -1,0 +1,60 @@
+{
+  "experiment": "E012",
+  "benchmark": "PINNacle Burgers1D",
+  "benchmark_commit": "6f8d69c9c84c41d19644e4ceebdc64c4a11d3adf",
+  "method": "vanilla PINN, Adam",
+  "iterations": 1000,
+  "architecture": "20x2 tanh",
+  "device": "CPU",
+  "python": "3.9.25",
+  "torch": "2.0.0+cpu",
+  "deepxde": "1.8.1",
+  "reference": "bundled PINNacle Burgers 1D trajectory",
+  "n_runs": 3,
+  "per_seed": [
+    {
+      "seed": 41,
+      "elapsed_seconds": 58.692547,
+      "training_loss_final": 0.04663249850273132,
+      "validation_mse": 0.08398446775054019,
+      "validation_mae": 0.19363275627185314,
+      "validation_max_abs_error": 0.9020428657531738,
+      "validation_l1_relative_error": 0.36716332627434706,
+      "validation_l2_relative_error": 0.47610891713474573,
+      "validation_centered_rmse": 0.006018042130162425,
+      "checkpoint_sha256": "43859f6e1dfc3f84c95f969378131eff548198f1c108aac3bdb20fce6d131066"
+    },
+    {
+      "seed": 42,
+      "elapsed_seconds": 58.541499,
+      "training_loss_final": 0.04727904498577118,
+      "validation_mse": 0.08318098266198341,
+      "validation_mae": 0.192790034077021,
+      "validation_max_abs_error": 0.9222458675503731,
+      "validation_l1_relative_error": 0.36556536996707134,
+      "validation_l2_relative_error": 0.4738259605912379,
+      "validation_centered_rmse": 0.0005043377759423271,
+      "checkpoint_sha256": "6477c4587a5761384efe04e9f240b5c4950e1fddea04f7e86e4c98b2837c5b9b"
+    },
+    {
+      "seed": 43,
+      "elapsed_seconds": 59.060157,
+      "training_loss_final": 0.049134302884340286,
+      "validation_mse": 0.09341852912997486,
+      "validation_mae": 0.20742742445330195,
+      "validation_max_abs_error": 0.9056258350610733,
+      "validation_l1_relative_error": 0.39332055479223643,
+      "validation_l2_relative_error": 0.5021382919289858,
+      "validation_centered_rmse": 0.005287280827630231,
+      "checkpoint_sha256": "11020c90ed8c7d5f67f63905fbceaa0d0c05f57ef6da6769dfdc571a9550bb49"
+    }
+  ],
+  "l2_relative_error_mean": 0.48402438988498986,
+  "l2_relative_error_sd": 0.01572857457271634,
+  "l2_relative_error_mean_t95_ci": [
+    0.44495244463682787,
+    0.5230963351331519
+  ],
+  "statistical_test": null,
+  "status": "short-budget three-seed pilot, 5% of default 20,000 iterations; only one method, descriptive interval only, not a benchmark reproduction"
+}
