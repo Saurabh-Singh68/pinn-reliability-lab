@@ -46,3 +46,5 @@ For soft-constrained PINNs on selected nonlinear PDEs, a localized correction th
 
 
 - E009 tested an observable nonlinear Taylor-remainder proxy. Allen-Cahn threshold/direction fit on seeds 400-429 achieved holdout AUC 0.981 and 0.990 (negative classes n=7 and n=4); transferring unchanged to Burgers reversed the score direction, missed 4/4 dev events, and flagged 144/176 non-events. Burgers holdout had no positive events and specificity 31/180. This rejects a generic cross-PDE proxy warning; detailed counts/intervals are in `results/remainder_proxy_transfer.json`.
+
+- E010 full-text audit: PINNacle is a 22-case, ~10-method DeepXDE/PyTorch benchmark with standard error metrics; the published suite has not been run here because PyTorch is unavailable and package-index DNS previously failed. Read the 2026-11 version of F?hrer & Rojas (arXiv:2507.06017v2): computable residual projection plus upper-bounded complementary residual, weak formulations, soft boundary strategies, and estimator-guided mesh refinement for elliptic PDEs. This materially narrows the prospective gap. The review is still targeted, not systematic; novelty remains unestablished.

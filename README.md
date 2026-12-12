@@ -48,3 +48,5 @@ The boundary-aware correction ranked pointwise error better than a zero-boundary
 
 
 The warning analyses have now failed cross-PDE transfer: both the h-squared condition threshold and the nonlinear-remainder proxy are operator/setup dependent. E009's holdout warning metrics have very small negative classes; see `EXPERIMENTS.md` and the JSON artifact. No contribution or general safety claim is established.
+
+The 2026-11 a posteriori analysis by F?hrer and Rojas further narrows the gap: their work studies computable residual decomposition and weak boundary treatment for neural PDE approximations (elliptic model problems). See the updated `LITERATURE_REVIEW.md` and `RESEARCH_GAPS.md`. No novelty claim is defensible at this stage.

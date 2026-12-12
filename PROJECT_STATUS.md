@@ -45,3 +45,7 @@ Complete Stages 1–3, revise the candidate comparison, and present the final re
 ## E009 update (2026-12-12)
 
 The nonlinear-remainder warning also failed cross-operator transfer: direction selected on Allen-Cahn missed all four Burgers development false-reassurance cases and flagged 144/176 non-events. Its Allen-Cahn holdout specificity is based on only 11 negatives combined. Both simple warning candidates now fail as general rules; novelty is unestablished. Continue with literature/benchmark audit or close this branch as a negative feasibility study rather than threshold tuning.
+
+## E010 literature update (2026-12-12)
+
+The 2026-11 Fuhrer?Rojas a posteriori analysis adds close theoretical/methodological prior art: weak formulations, weak boundary imposition, residual projection plus bounded complement, and mesh adaptation for elliptic neural PDE approximations. The potential contribution must be narrower than posteriori reliability/adaptivity generally. PINNacle is selected as an external benchmark candidate but has not been executed due the current missing PyTorch/network setup. Review remains targeted and no novelty claim is established.

@@ -16,3 +16,8 @@ This is a candidate statement, not a novelty claim or a final method specificati
 
 All five remain hypotheses. If H2–H5 fail or an equivalent method is found, stop or reframe the contribution rather than tune until it appears positive.
 
+
+
+## Current status after E009-E010
+
+The candidate question above is superseded as an unvalidated exploration. The observed warning metrics do not transfer across the two manufactured PDE operators, and close 2026 posteriori work covers broader neural-PDE residual estimation and weak boundary handling. No novelty claim or proposed contribution is currently defensible. Next decision should follow a direct implementation/theory comparison and public benchmark trial, not additional threshold tuning.

@@ -44,3 +44,8 @@ E007 showed the raw condition threshold does not transfer across evaluation grid
 
 E008 falsified direct cross-PDE transfer: the Allen–Cahn threshold flagged every Burgers sample, yielding zero specificity. The warning's apparent success is therefore conditional on the operator, and `h^2` alone is not a sufficient normalization. The current candidate has no general predictive criterion yet. A useful contribution would need either a principled operator-scaled diagnostic with unseen-PDE validation or a carefully designed study documenting when local defect maps transfer and when they fail.
 
+
+
+## Superseding assessment after E009-E010 (2026-12-12)
+
+The previous candidate-gap language is outdated and should not be used as an established gap. E008 and E009 both show failure of warning-score transfer from Allen-Cahn to Burgers. The November 2026 F?hrer?Rojas analysis (arXiv:2507.06017v2) also covers computable posteriori decomposition, weak boundary treatment, and adaptive refinement for neural PDE approximations in elliptic settings. That work is not the same nonlinear strong-form localized defect correction, but it narrows the potential distinction substantially. At present there is **no defensible, demonstrated research gap**. The only honest path to a contribution is a direct method-equivalence audit plus external benchmark and matched-budget baselines; otherwise the result should be framed as a negative feasibility study.
