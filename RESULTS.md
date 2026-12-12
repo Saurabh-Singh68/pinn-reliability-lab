@@ -60,4 +60,8 @@ Using the development set only, a condition threshold `cond(L_hat)<296,497.74` w
 
 The locked raw condition threshold failed to transfer across evaluation resolutions: holdout sensitivity/specificity fell from 1.00/0.00 (101 points) to 0.125/1.00 (801 points). A threshold selected on development data for `h^2 * cond(L_hat)` transferred across all four grids: sensitivity 46/48 (exact 95% CI [0.857,0.995]), specificity 11/11 ([0.715,1.00]), AUC 1.00 at each resolution. This supports the need for mesh normalization on this operator. It does not establish that `h^2` scaling works across PDEs or architectures. Full grid-stratified counts and intervals are in `results/condition_grid_analysis.json`.
 
+## E008: cross-PDE threshold transfer failed
+
+The Allen–Cahn threshold 1.85311 on `h^2 * cond` was applied unchanged to converged Burgers results. In development it flagged 4/4 false-reassurance cases but also 176/176 non-events (specificity 0; AUC 0.892). In the separate Burgers seed range it flagged all 180 cases, despite zero observed false-reassurance events. This shows the threshold is operator-specific and unusable as a general warning. The seed-holdout has no positive events, so sensitivity/AUC are undefined. See `results/cross_operator_warning_analysis.json`.
+
 ![Error-map ranking and Allen–Cahn failure summary](results/estimator_reliability_summary.svg)

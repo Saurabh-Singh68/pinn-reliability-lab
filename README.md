@@ -23,6 +23,7 @@ python experiments/allen_cahn_random_features.py 600
 python experiments/analyze_allen_cahn_warning.py
 python experiments/condition_grid_sweep.py
 python experiments/analyze_condition_grid.py
+python experiments/analyze_cross_operator_warning.py
 python experiments/make_figures.py
 python -m unittest discover -s tests -v
 ```

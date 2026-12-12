@@ -1,0 +1,36 @@
+{
+  "threshold_origin": "selected on Allen-Cahn development set and grid 401; applied unchanged to Burgers",
+  "burgers_development_seeds_0_19": {
+    "n": 180,
+    "false_reassurance_events": 4,
+    "threshold": 1.8531108718878615,
+    "tp": 4,
+    "fn": 0,
+    "fp": 176,
+    "tn": 0,
+    "sensitivity": 1.0,
+    "specificity": 0.0,
+    "auc": 0.8920454545454546,
+    "scaled_condition_range": [
+      0.01164242743763104,
+      0.34307335647993475
+    ]
+  },
+  "burgers_seed_holdout_100_119": {
+    "n": 180,
+    "false_reassurance_events": 0,
+    "threshold": 1.8531108718878615,
+    "tp": 0,
+    "fn": 0,
+    "fp": 180,
+    "tn": 0,
+    "sensitivity": null,
+    "specificity": 0.0,
+    "auc": null,
+    "scaled_condition_range": [
+      0.03436087413044862,
+      0.3417564056217337
+    ]
+  },
+  "interpretation": "Cross-PDE transfer fails at the locked threshold; this is a negative result. The Burgers holdout contains no false-reassurance positives, so sensitivity/AUC cannot be estimated there."
+}

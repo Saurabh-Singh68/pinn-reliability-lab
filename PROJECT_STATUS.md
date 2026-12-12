@@ -2,7 +2,7 @@
 
 ## Current phase
 
-Stage 10: the E006 condition warning was tested across four grid resolutions. Raw condition thresholds failed to transfer; h²-scaled condition retained 46/48 sensitivity and 11/11 specificity across two holdouts at all grids. This remains one operator/model and requires cross-PDE validation. Fully trainable shallow-network pilot exposed optimizer nonconvergence. Stage 1 remains blocked; novelty is unestablished.
+Stage 11: cross-PDE transfer test failed. The h²-scaled condition threshold that worked across grids within Allen–Cahn flagged every Burgers case, yielding zero specificity. The warning is operator-specific. Further work must find a principled cross-operator normalization or pivot. Fully trainable shallow-network pilot exposed optimizer nonconvergence. Stage 1 remains blocked; novelty is unestablished.
 
 ## Completed
 
@@ -22,6 +22,7 @@ Stage 10: the E006 condition warning was tested across four grid resolutions. Ra
 - E006 tested a new operator, stationary Allen–Cahn, with separate seed ranges. At boundary penalty 1, 29/30 fits converged in each range; a >2x error-underestimate failure replicated in 25/29 and 22/29 fits, while rank advantage varied (development p=0.147; holdout p=0.00162). Other penalty settings had low convergence and are not inferential evidence.
 - The E006 condition threshold was selected on development and locked on two holdouts: sensitivity 46/48=0.958 (exact 95% CI [0.857,0.995]); specificity 11/11=1.00 (exact CI [0.715,1.00]). Promising but narrow, small negative class, grid-dependent raw threshold.
 - E007 tested the locked raw threshold and an h²-scaled condition warning at 101/201/401/801 points using fixed fitted predictions. Raw threshold specificity collapsed at low grid and sensitivity at high grid; the normalized threshold retained the same 46/48 sensitivity and 11/11 specificity at every resolution. Scripts/results and caveats are logged.
+- E008 applied the Allen–Cahn h² threshold unchanged to Burgers. It flagged all 180 converged holdout cases (zero observed false-reassurance events), specificity 0. This is a negative result: grid normalization did not normalize across operators.
 
 ## Current assessment
 

@@ -59,3 +59,9 @@ E002–E003 also weaken the proposed contribution: the estimated nonlinear-remai
 4. Review PINNacle's implementation, metrics, run budgets, and limitations to avoid duplicating its benchmark scope.
 5. Record exact search strings, databases, dates, inclusion/exclusion criteria, versions, and screening decisions for a systematic review.
 
+## E007–E008 and classical conditioning review
+
+Classical nonlinear a posteriori methods already separate discretization, linearization, and algebraic errors, often with computable remainder indicators and stopping rules. Examples include [guaranteed robust estimates for nonlinear problems](https://cermics.gitlab.enpc.fr/ern/PDFs/11_EEV_Cmame.pdf) and [adaptive inexact Newton methods with a posteriori stopping](https://acc-ern.tul.cz/archiv/PDF/ACC_2012_4_08.pdf). Conditioning times normalized residual is a standard forward-error warning. Thus the E006 condition signal is not novel in principle.
+
+E007's `h^2 * cond` scaling stabilized the threshold across grids within one Allen–Cahn setup, but E008 showed that same threshold flags every Burgers sample. The current warning is operator-specific; a general contribution would require principled operator normalization and tests on unseen PDEs. The recent [Allen–Cahn low-loss/high-error paper](https://www.mdpi.com/2079-3197/14/12/321) also preempts broad reliability claims. The work here provides a distinct numerical setup, not evidence of a new Allen–Cahn failure phenomenon.
+
