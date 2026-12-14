@@ -2,7 +2,7 @@
 
 ## Current phase
 
-Stage 23: Public benchmark, selective-risk, and trajectory-level calibration analysis. E013 found a 15-seed 20x2 Burgers ranking gain with 1.48x norm overestimation. E015-E018 show strong mesh sensitivity on 100x5 Burgers models: a fixed 2x2 refinement reduced correction/error norm ratios on three fresh seeds, but still overestimated by 13-32%. This is one PDE and n=3; no calibrated mesh rule, decision utility, novelty, full benchmark reproduction, or systematic review is established.
+Stage 24: Public benchmark, selective-risk, and cross-seed calibration feasibility. E013 found a 15-seed 20x2 Burgers ranking gain with 1.48x norm overestimation. E015-E018 show strong mesh sensitivity on 100x5 Burgers models: a fixed 2x2 refinement reduced correction/error norm ratios on three fresh seeds, but still overestimated by 13-32%. This is one PDE and n=3; no calibrated mesh rule, decision utility, novelty, full benchmark reproduction, or systematic review is established.
 
 ## Completed
 
@@ -39,7 +39,7 @@ The broad localized-error-estimator direction is likely too weak as stated given
 
 ## Next checkpoint
 
-E023 is completed and documented. E022 suggests selective-risk value on Burgers, while E023 rejects naive local max-ratio conformal scaling due extreme widths. Next test a predeclared, regularized scale estimator on a newly trained seed holdout and compare against global split conformal/local conformal baselines. Then replicate on a second nonlinear reference case with cost accounting. Obtain the closest paper source/full configuration when network access permits. The prior FDM-PINN source remains unavailable, and the review/gap assessment remain incomplete; do not present the work as novel or complete.
+E023 is completed and documented. E022 suggests selective-risk value on Burgers, while E023 rejects naive local max-ratio conformal scaling due extreme widths. E024 completed that fresh-seed test: development selected near-global scaling and local bands remained wider. Stop iterating floors on this case. Next test selective-risk trade-offs on newly trained seeds, then prioritize a second nonlinear reference case with cost accounting and an established posteriori baseline. Obtain the closest paper source/full configuration when network access permits. The prior FDM-PINN source remains unavailable, and the review/gap assessment remain incomplete; do not present the work as novel or complete.
 
 
 ## E009 update (2026-12-12)
@@ -87,3 +87,8 @@ Fixed-coverage abstention on the same E013 holdout showed boundary-aware score r
 ## E023 update (2026-12-14)
 
 Trajectory-level split-conformal calibration of raw local scores (calibration seeds 41–55; test 56–70) was highly inefficient: at nominal 90%, boundary-aware simultaneous coverage 10/15 with mean width 359x reference-field RMS versus global 14/15 coverage at 3.05x; residual and zero-constraint local widths were even larger. At nominal 75%, boundary-aware coverage 8/15 and width 208x. Broad exact coverage intervals reflect only 15 test trajectories; empirical shortfall does not refute split conformal guarantees. Near-zero local scores cause huge max-ratio multipliers. Local conformal PINN UQ is prior art (Yu et al., JCP 2026); no novelty claim.
+
+
+## E024 update (2026-12-14)
+
+The fresh-seed regularized conformal check validated the E023 failure mode. Leave-one-seed-out floor selection on 41–55 chose rho=1.0 (highest candidate) for all local signals; calibration on 56–70 then test on fresh trained 96–110 gave 90% simultaneous coverage in 15/15 for all scores, but boundary-aware local width was 3.678 field-RMS units vs 3.118 global. At nominal 75%, boundary-aware covered 13/15 vs global 12/15 but remained wider (3.572 vs 3.019). No efficiency advantage; stop floor tuning on this case.

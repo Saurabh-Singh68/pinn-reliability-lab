@@ -66,3 +66,6 @@ E022 reports a simulated fixed-coverage abstention trade-off on the E013 Burgers
 
 
 E023 attempted trajectory-level conformal error bands. Raw residual/defect-based local scaling produced extreme mean widths and imperfect small-sample coverage, while a global constant band was much more compact. This negative result is documented with exact intervals and does not disprove conformal guarantees; it exposes the problem of local score maps approaching zero. The closest 2026 local conformal PINN work is now included in the literature review.
+
+
+E024 selected a local-score floor using only development seeds, calibrated on a separate old seed block, and tested on 15 newly trained seeds. All three local-score floors collapsed to rho=1.0 in development; fresh-test local simultaneous bands covered well but were wider than a simple global constant band. This independently supports dropping the current local max-ratio interval branch for Burgers. See E024 in the logs.

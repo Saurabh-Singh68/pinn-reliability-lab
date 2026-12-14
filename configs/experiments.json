@@ -509,5 +509,91 @@
     ],
     "unit": "full PINN trajectory seed; simultaneous space-time coverage",
     "status": "negative efficiency result; local multipliers explode near score zeros; 15 calibration and 15 test seeds only"
+  },
+  "E024": {
+    "training_seeds": [
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "training": "PINNacle Burgers1D 20x2 tanh, CPU, Adam, 1000 steps",
+    "script": "experiments/analyze_pinnacle_regularized_conformal.py",
+    "validator": "experiments/validate_pinnacle_regularized_conformal.py",
+    "floor_selection_seeds": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55
+    ],
+    "calibration_seeds": [
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70
+    ],
+    "test_seeds": [
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "candidate_rho": [
+      0.01,
+      0.03,
+      0.1,
+      0.2,
+      0.5,
+      1.0
+    ],
+    "alphas": [
+      0.1,
+      0.25
+    ],
+    "status": "fresh-seed negative feasibility result; development selected rho=1 for all local scores; local bands wider than global"
   }
 }

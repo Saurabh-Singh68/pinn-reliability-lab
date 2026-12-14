@@ -81,3 +81,17 @@ $env:OPENBLAS_NUM_THREADS='1'
 ```
 
 The 2x2 correction-grid setting was selected using seed 71; seeds 72-74 are fresh descriptive checks, not a large-sample validation. CSV/JSON include checkpoint hashes, and the script emits the comparison figure.
+
+## E021-E024 reproduction commands
+
+From the project root, with PINNacle's project-local Python 3.9 environment, the closest-paper heat check is:
+
+```powershell
+$env:OMP_NUM_THREADS='1'; $env:MKL_NUM_THREADS='1'; $env:OPENBLAS_NUM_THREADS='1'
+Push-Location benchmark/PINNacle
+..\.venv\Scripts\python.exe ..\..\experiments\reproduce_fdm_paper_heat.py --seeds 901 902 903 --steps 1000 --train-n 1024 --grids 16 32 64
+..\.venv\Scripts\python.exe ..\..\experiments\validate_fdm_paper_heat.py
+Pop-Location
+```
+
+The E022 selective-risk, E023 trajectory-conformal, and E024 regularized-conformal analysis scripts run from `benchmark/PINNacle` with `DDEBACKEND=pytorch`, single-thread BLAS and `PYTHONUTF8=1`. E024's new evaluation checkpoints (seeds 96–110) are recreated by the E018 training command with `--name "research_1000_seed$seed"`, then the E024 analysis and validator. E024 uses development 41–55 to choose the score floor, calibration 56–70, and never uses 96–110 until final evaluation.
