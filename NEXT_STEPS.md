@@ -9,9 +9,9 @@
 
 ## Current gate
 
-E001-E021 are logged. E013 provides a 15-seed Burgers ranking gain on 20x2/1,000-step models with 1.48x norm overestimation. E015-E018 show severe mesh sensitivity on default 100x5 Burgers; refinement lowered ratios on all three fresh seeds, but still leaves 13-32% overestimation. E016 is an expected linear control; E021 is a reduced closest-paper heat-method check (not full reproduction). No adaptive decision benefit, novelty, full benchmark reproduction, or systematic review has been established.
+E001-E022 are logged. E013 provides a 15-seed Burgers ranking gain on 20x2/1,000-step models with 1.48x norm overestimation. E015-E018 show severe mesh sensitivity on default 100x5 Burgers; refinement lowered ratios on all three fresh seeds, but still leaves 13-32% overestimation. E016 is an expected linear control; E021 is a reduced closest-paper heat-method check (not full reproduction); E022 is selective-risk evidence on the reused E013 holdout. No adaptive decision benefit, novelty, full benchmark reproduction, or systematic review has been established.
 
-E018 completed the three-seed fixed 2x2 mesh check; E019-E020 showed architecture-confounded disagreement and a rank-versus-hotspot trade-off; E021 directionally validated the closest FDM method on a reduced heat setup. None supports a guardrail or novelty claim.
+E018 completed the three-seed fixed 2x2 mesh check; E019-E020 showed architecture-confounded disagreement and a rank-versus-hotspot trade-off; E021 directionally checked the closest FDM method on reduced heat; E022 showed selective risk/coverage value on reused Burgers holdout. No independent cross-case replication, operational cost validation, or novelty claim yet.
 
 ## E019-E020 update (2026-12-14)
 

@@ -2,7 +2,7 @@
 
 ## Current phase
 
-Stage 21: Public benchmark architecture/grid stress test, linear controls, and closest-paper implementation check. E013 found a 15-seed 20x2 Burgers ranking gain with 1.48x norm overestimation. E015-E018 show strong mesh sensitivity on 100x5 Burgers models: a fixed 2x2 refinement reduced correction/error norm ratios on three fresh seeds, but still overestimated by 13-32%. This is one PDE and n=3; no calibrated mesh rule, decision utility, novelty, full benchmark reproduction, or systematic review is established.
+Stage 22: Public benchmark, closest-paper method check, and selective-risk evaluation. E013 found a 15-seed 20x2 Burgers ranking gain with 1.48x norm overestimation. E015-E018 show strong mesh sensitivity on 100x5 Burgers models: a fixed 2x2 refinement reduced correction/error norm ratios on three fresh seeds, but still overestimated by 13-32%. This is one PDE and n=3; no calibrated mesh rule, decision utility, novelty, full benchmark reproduction, or systematic review is established.
 
 ## Completed
 
@@ -39,7 +39,7 @@ The broad localized-error-estimator direction is likely too weak as stated given
 
 ## Next checkpoint
 
-E021 is completed and documented. Next obtain the closest paper code and run its full configuration when network access permits; then test a predeclared calibration/abstention metric on an independent nonlinear reference case. The prior FDM-PINN source remains unavailable, and the review/gap assessment remain incomplete; do not present the work as novel or complete.
+E022 is completed and documented. The selective-risk signal is promising on the reused Burgers holdout. Next repeat fixed-capacity evaluation on genuinely independent models and a second nonlinear reference case, with a cost model and matched established baselines. Obtain the closest paper source/full configuration when network access permits. The prior FDM-PINN source remains unavailable, and the review/gap assessment remain incomplete; do not present the work as novel or complete.
 
 
 ## E009 update (2026-12-12)
@@ -77,3 +77,8 @@ An exploratory test on four 100x5 Burgers checkpoints showed large two-grid disa
 ## E021 update (2026-12-14)
 
 Reproduced the closest method's heat error-equation solve on a reduced independent setup. Defect-based map error was lower than direct-FDM baseline at all three evaluation grids across 3 seeds (mean relative L2 0.0787/0.0180/0.00433 vs 0.1129/0.0262/0.00634); exact one-sided Wilcoxon p=.125 throughout. This is only an implementation check at 1,000 steps/1,024 collocation samples, below the paper's 10,000/10,000 protocol. It does not show new contribution. Literature now clearly treats residual-driven linear FDM error maps as prior art; unresolved question is whether nonlinear/soft-boundary reliability and action utility add robust value over existing calibration/certification methods.
+
+
+## E022 update (2026-12-14)
+
+Fixed-coverage abstention on the same E013 holdout showed boundary-aware score rejection improves retained-cell RMSE over residual and zero-constraint score baselines at 90%, 75%, and 50% coverage; it removes 40.7%, 80.4%, and 99.0% of squared error by rejecting the corresponding 10%, 25%, and 50% of cells. Seed-level paired tests survive Holm correction. This is practical utility evidence for a single reused benchmark split, not an independent replication. Need new models/reference, matched computational costs, and explicit action costs before a contribution or deployment claim.

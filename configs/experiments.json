@@ -423,5 +423,41 @@
       64
     ],
     "status": "reduced method implementation check only; paper protocol uses 10000 steps and 10000 points; no confirmatory inference"
+  },
+  "E022": {
+    "script": "experiments/analyze_pinnacle_selective_abstention.py",
+    "validator": "experiments/validate_pinnacle_selective_abstention.py",
+    "seeds": [
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70
+    ],
+    "split": "reused E013 locked Burgers1D 20x2 holdout; exploratory follow-up, not independent replication",
+    "fixed_coverages": [
+      0.9,
+      0.75,
+      0.5
+    ],
+    "methods": [
+      "residual",
+      "zero_constraint",
+      "boundary_aware",
+      "oracle_upper_bound",
+      "random_expected"
+    ],
+    "threshold_fitting": false,
+    "status": "post-hoc selective-risk analysis; one PDE/architecture; no operational cost model"
   }
 }
