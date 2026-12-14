@@ -69,3 +69,6 @@ E023 attempted trajectory-level conformal error bands. Raw residual/defect-based
 
 
 E024 selected a local-score floor using only development seeds, calibrated on a separate old seed block, and tested on 15 newly trained seeds. All three local-score floors collapsed to rho=1.0 in development; fresh-test local simultaneous bands covered well but were wider than a simple global constant band. This independently supports dropping the current local max-ratio interval branch for Burgers. See E024 in the logs.
+
+
+E025 independently replicated E022's selective-risk pattern on 15 new Burgers PINNs (seeds 111–125): boundary-aware rejection retained cells with RMSE 0.795/0.472/0.125 times full-domain RMSE at 90/75/50% coverage, beating residual and zero-constraint scores in paired tests. This is a fresh seed block for the same PDE/architecture, not cross-case generalization.

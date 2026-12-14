@@ -2,7 +2,7 @@
 
 ## Current phase
 
-Stage 24: Public benchmark, selective-risk, and cross-seed calibration feasibility. E013 found a 15-seed 20x2 Burgers ranking gain with 1.48x norm overestimation. E015-E018 show strong mesh sensitivity on 100x5 Burgers models: a fixed 2x2 refinement reduced correction/error norm ratios on three fresh seeds, but still overestimated by 13-32%. This is one PDE and n=3; no calibrated mesh rule, decision utility, novelty, full benchmark reproduction, or systematic review is established.
+Stage 25: Public benchmark, selective-risk replication, and calibration feasibility. E013 found a 15-seed 20x2 Burgers ranking gain with 1.48x norm overestimation. E015-E018 show strong mesh sensitivity on 100x5 Burgers models: a fixed 2x2 refinement reduced correction/error norm ratios on three fresh seeds, but still overestimated by 13-32%. This is one PDE and n=3; no calibrated mesh rule, decision utility, novelty, full benchmark reproduction, or systematic review is established.
 
 ## Completed
 
@@ -92,3 +92,8 @@ Trajectory-level split-conformal calibration of raw local scores (calibration se
 ## E024 update (2026-12-14)
 
 The fresh-seed regularized conformal check validated the E023 failure mode. Leave-one-seed-out floor selection on 41–55 chose rho=1.0 (highest candidate) for all local signals; calibration on 56–70 then test on fresh trained 96–110 gave 90% simultaneous coverage in 15/15 for all scores, but boundary-aware local width was 3.678 field-RMS units vs 3.118 global. At nominal 75%, boundary-aware covered 13/15 vs global 12/15 but remained wider (3.572 vs 3.019). No efficiency advantage; stop floor tuning on this case.
+
+
+## E025 update (2026-12-14)
+
+Fresh PINNs trained on seeds 111–125 replicated the E022 selective-risk result at all three fixed coverages. Boundary-aware accepted RMSE/full RMSE was 0.795/0.472/0.125 at 90/75/50% coverage, and squared-error removal was 43.1/83.2/99.2%. All paired seed-level comparisons against residual and zero-constraint scores survive Holm correction. This is a second seed block on the same Burgers1D setup, not cross-equation or architecture evidence. The next experiment must move to a second nonlinear public reference case and include estimator evaluation cost.

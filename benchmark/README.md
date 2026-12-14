@@ -95,3 +95,5 @@ Pop-Location
 ```
 
 The E022 selective-risk, E023 trajectory-conformal, and E024 regularized-conformal analysis scripts run from `benchmark/PINNacle` with `DDEBACKEND=pytorch`, single-thread BLAS and `PYTHONUTF8=1`. E024's new evaluation checkpoints (seeds 96–110) are recreated by the E018 training command with `--name "research_1000_seed$seed"`, then the E024 analysis and validator. E024 uses development 41–55 to choose the score floor, calibration 56–70, and never uses 96–110 until final evaluation.
+
+E025 fresh-seed selective-risk replication used seeds 111–125 trained with the E018 command (same 20x2, 1,000-step settings). Run `experiments/analyze_pinnacle_fresh_selective_abstention.py` from `benchmark/PINNacle`, then verify via `experiments/validate_pinnacle_fresh_selective_abstention.py`. Its fixed coverage fractions and score rules are identical to E022; no cutoffs were tuned on the new models.
