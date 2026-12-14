@@ -2,7 +2,7 @@
 
 ## Current phase
 
-Stage 22: Public benchmark, closest-paper method check, and selective-risk evaluation. E013 found a 15-seed 20x2 Burgers ranking gain with 1.48x norm overestimation. E015-E018 show strong mesh sensitivity on 100x5 Burgers models: a fixed 2x2 refinement reduced correction/error norm ratios on three fresh seeds, but still overestimated by 13-32%. This is one PDE and n=3; no calibrated mesh rule, decision utility, novelty, full benchmark reproduction, or systematic review is established.
+Stage 23: Public benchmark, selective-risk, and trajectory-level calibration analysis. E013 found a 15-seed 20x2 Burgers ranking gain with 1.48x norm overestimation. E015-E018 show strong mesh sensitivity on 100x5 Burgers models: a fixed 2x2 refinement reduced correction/error norm ratios on three fresh seeds, but still overestimated by 13-32%. This is one PDE and n=3; no calibrated mesh rule, decision utility, novelty, full benchmark reproduction, or systematic review is established.
 
 ## Completed
 
@@ -39,7 +39,7 @@ The broad localized-error-estimator direction is likely too weak as stated given
 
 ## Next checkpoint
 
-E022 is completed and documented. The selective-risk signal is promising on the reused Burgers holdout. Next repeat fixed-capacity evaluation on genuinely independent models and a second nonlinear reference case, with a cost model and matched established baselines. Obtain the closest paper source/full configuration when network access permits. The prior FDM-PINN source remains unavailable, and the review/gap assessment remain incomplete; do not present the work as novel or complete.
+E023 is completed and documented. E022 suggests selective-risk value on Burgers, while E023 rejects naive local max-ratio conformal scaling due extreme widths. Next test a predeclared, regularized scale estimator on a newly trained seed holdout and compare against global split conformal/local conformal baselines. Then replicate on a second nonlinear reference case with cost accounting. Obtain the closest paper source/full configuration when network access permits. The prior FDM-PINN source remains unavailable, and the review/gap assessment remain incomplete; do not present the work as novel or complete.
 
 
 ## E009 update (2026-12-12)
@@ -82,3 +82,8 @@ Reproduced the closest method's heat error-equation solve on a reduced independe
 ## E022 update (2026-12-14)
 
 Fixed-coverage abstention on the same E013 holdout showed boundary-aware score rejection improves retained-cell RMSE over residual and zero-constraint score baselines at 90%, 75%, and 50% coverage; it removes 40.7%, 80.4%, and 99.0% of squared error by rejecting the corresponding 10%, 25%, and 50% of cells. Seed-level paired tests survive Holm correction. This is practical utility evidence for a single reused benchmark split, not an independent replication. Need new models/reference, matched computational costs, and explicit action costs before a contribution or deployment claim.
+
+
+## E023 update (2026-12-14)
+
+Trajectory-level split-conformal calibration of raw local scores (calibration seeds 41–55; test 56–70) was highly inefficient: at nominal 90%, boundary-aware simultaneous coverage 10/15 with mean width 359x reference-field RMS versus global 14/15 coverage at 3.05x; residual and zero-constraint local widths were even larger. At nominal 75%, boundary-aware coverage 8/15 and width 208x. Broad exact coverage intervals reflect only 15 test trajectories; empirical shortfall does not refute split conformal guarantees. Near-zero local scores cause huge max-ratio multipliers. Local conformal PINN UQ is prior art (Yu et al., JCP 2026); no novelty claim.

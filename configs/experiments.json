@@ -459,5 +459,55 @@
     ],
     "threshold_fitting": false,
     "status": "post-hoc selective-risk analysis; one PDE/architecture; no operational cost model"
+  },
+  "E023": {
+    "script": "experiments/analyze_pinnacle_trajectory_conformal.py",
+    "validator": "experiments/validate_pinnacle_trajectory_conformal.py",
+    "calibration_seeds": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55
+    ],
+    "test_seeds": [
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70
+    ],
+    "alpha": [
+      0.1,
+      0.25
+    ],
+    "scores": [
+      "global_constant",
+      "residual",
+      "zero_constraint",
+      "boundary_aware"
+    ],
+    "unit": "full PINN trajectory seed; simultaneous space-time coverage",
+    "status": "negative efficiency result; local multipliers explode near score zeros; 15 calibration and 15 test seeds only"
   }
 }

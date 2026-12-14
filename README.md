@@ -63,3 +63,6 @@ E021 reproduced the core residual-driven FDM error-equation implementation in a 
 
 
 E022 reports a simulated fixed-coverage abstention trade-off on the E013 Burgers holdout: boundary-aware score rejection at 90/75/50% coverage retained cells with mean RMSE 0.812/0.511/0.140 times full-domain RMSE, outperforming residual and zero-constraint scores in this sample. The same holdout was reused; this is not independent confirmation or a deployment guarantee. See the experiment logs and CSV/JSON/SVG outputs.
+
+
+E023 attempted trajectory-level conformal error bands. Raw residual/defect-based local scaling produced extreme mean widths and imperfect small-sample coverage, while a global constant band was much more compact. This negative result is documented with exact intervals and does not disprove conformal guarantees; it exposes the problem of local score maps approaching zero. The closest 2026 local conformal PINN work is now included in the literature review.
