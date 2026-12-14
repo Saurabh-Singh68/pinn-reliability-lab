@@ -2,7 +2,7 @@
 
 ## Current phase
 
-Stage 18: Public benchmark architecture/grid stress test, linear-Poisson control, and targeted literature expansion. E013 found a 15-seed 20x2 Burgers ranking gain with 1.48x norm overestimation. E015-E018 show strong mesh sensitivity on 100x5 Burgers models: a fixed 2x2 refinement reduced correction/error norm ratios on three fresh seeds, but still overestimated by 13-32%. This is one PDE and n=3; no calibrated mesh rule, decision utility, novelty, full benchmark reproduction, or systematic review is established.
+Stage 21: Public benchmark architecture/grid stress test, linear controls, and closest-paper implementation check. E013 found a 15-seed 20x2 Burgers ranking gain with 1.48x norm overestimation. E015-E018 show strong mesh sensitivity on 100x5 Burgers models: a fixed 2x2 refinement reduced correction/error norm ratios on three fresh seeds, but still overestimated by 13-32%. This is one PDE and n=3; no calibrated mesh rule, decision utility, novelty, full benchmark reproduction, or systematic review is established.
 
 ## Completed
 
@@ -39,7 +39,7 @@ The broad localized-error-estimator direction is likely too weak as stated given
 
 ## Next checkpoint
 
-E018 is completed and documented. Next reproduce the closest published FDM estimator baseline and test the failure on a second nonlinear reference PDE under a feasible locked protocol. The prior FDM-PINN source remains unavailable, and the review/gap assessment remain incomplete; do not present the work as novel or complete.
+E021 is completed and documented. Next obtain the closest paper code and run its full configuration when network access permits; then test a predeclared calibration/abstention metric on an independent nonlinear reference case. The prior FDM-PINN source remains unavailable, and the review/gap assessment remain incomplete; do not present the work as novel or complete.
 
 
 ## E009 update (2026-12-12)
@@ -73,3 +73,7 @@ Fresh seeds 72-74 at 100x5 / 1,000 steps confirmed that a fixed 2x2 correction-g
 ## E019-E020 (2026-12-14): resolution-consistency diagnostic
 
 An exploratory test on four 100x5 Burgers checkpoints showed large two-grid disagreement alongside extreme coarse-grid scale errors. Applying the same comparison to E013's 15 locked 20x2 holdouts produced much smaller disagreement, but the fine mesh worsened pointwise map error and hotspot recall for every seed even as rank correlation rose. The comparison suggests disagreement may expose architecture-resolution mismatch, but does not identify a safe alarm threshold: four positive-pattern cases, one architecture, one PDE, and no calibrated definition of “unsafe” are insufficient. The transfer control also shows that a better global rank statistic need not mean better decisions on the highest-risk cells. Artifacts and validations are listed in EXPERIMENTS.md. No novel contribution is established.
+
+## E021 update (2026-12-14)
+
+Reproduced the closest method's heat error-equation solve on a reduced independent setup. Defect-based map error was lower than direct-FDM baseline at all three evaluation grids across 3 seeds (mean relative L2 0.0787/0.0180/0.00433 vs 0.1129/0.0262/0.00634); exact one-sided Wilcoxon p=.125 throughout. This is only an implementation check at 1,000 steps/1,024 collocation samples, below the paper's 10,000/10,000 protocol. It does not show new contribution. Literature now clearly treats residual-driven linear FDM error maps as prior art; unresolved question is whether nonlinear/soft-boundary reliability and action utility add robust value over existing calibration/certification methods.

@@ -400,5 +400,28 @@
       ]
     ],
     "purpose": "cross-architecture low-disagreement control; tests specificity qualitatively, no threshold fit"
+  },
+  "E021": {
+    "script": "experiments/reproduce_fdm_paper_heat.py",
+    "validator": "experiments/validate_fdm_paper_heat.py",
+    "seeds": [
+      901,
+      902,
+      903
+    ],
+    "equation": "1D heat, alpha=0.05, frequency=2, [0,1]x[0,1]",
+    "architecture": "hard-constrained 3x20 tanh",
+    "training": {
+      "steps": 1000,
+      "collocation_points_per_step": 1024,
+      "optimizer": "Adam",
+      "learning_rate": 0.001
+    },
+    "evaluation_grids": [
+      16,
+      32,
+      64
+    ],
+    "status": "reduced method implementation check only; paper protocol uses 10000 steps and 10000 points; no confirmatory inference"
   }
 }

@@ -1,0 +1,205 @@
+{
+  "experiment": "E021 closest-paper heat FDM estimator reproduction check",
+  "reference": "Krasowski et al., arXiv:2603.15526v1; heat setup alpha=0.05, frequency=2, domain [0,1]x[0,1]",
+  "design": "hard-constrained 3x20 tanh PINN, Adam lr=1e-3; residual-driven heat-error equation solved by Crank-Nicolson; compare direct-FDM-solution minus PINN",
+  "seeds": [
+    901,
+    902,
+    903
+  ],
+  "steps": 1000,
+  "train_collocation_points": 1024,
+  "grids": [
+    16,
+    32,
+    64
+  ],
+  "records": [
+    {
+      "seed": 901,
+      "model_state_sha256": "eed19e177f835608d2b145898fa35c88953572d8ea40716794672ba75e968d76",
+      "steps": 1000,
+      "train_collocation_points": 1024,
+      "grid_n": 16,
+      "grid_points": 256,
+      "training_seconds": 3.573201899999999,
+      "final_train_residual_rms": 0.2209546149677889,
+      "defect_map_relative_l2_error": 0.07775357236682423,
+      "direct_fdm_map_relative_l2_error": 0.11257997872108937,
+      "defect_error_norm_ratio": 1.0501156312493563,
+      "direct_fdm_error_norm_ratio": 0.9055550393230345,
+      "defect_rmse": 0.0020964166249069992,
+      "direct_fdm_rmse": 0.003035417304160681
+    },
+    {
+      "seed": 901,
+      "model_state_sha256": "eed19e177f835608d2b145898fa35c88953572d8ea40716794672ba75e968d76",
+      "steps": 1000,
+      "train_collocation_points": 1024,
+      "grid_n": 32,
+      "grid_points": 1024,
+      "training_seconds": 3.573201899999999,
+      "final_train_residual_rms": 0.2209546149677889,
+      "defect_map_relative_l2_error": 0.017811392797867226,
+      "direct_fdm_map_relative_l2_error": 0.026151532623902667,
+      "defect_error_norm_ratio": 1.0116417478973359,
+      "direct_fdm_error_norm_ratio": 0.9774051535044751,
+      "defect_rmse": 0.0004703544565190737,
+      "direct_fdm_rmse": 0.0006905967463661489
+    },
+    {
+      "seed": 901,
+      "model_state_sha256": "eed19e177f835608d2b145898fa35c88953572d8ea40716794672ba75e968d76",
+      "steps": 1000,
+      "train_collocation_points": 1024,
+      "grid_n": 64,
+      "grid_points": 4096,
+      "training_seconds": 3.573201899999999,
+      "final_train_residual_rms": 0.2209546149677889,
+      "defect_map_relative_l2_error": 0.004277437996441829,
+      "direct_fdm_map_relative_l2_error": 0.0063157236271118794,
+      "defect_error_norm_ratio": 1.0028302381824312,
+      "direct_fdm_error_norm_ratio": 0.9944913512799562,
+      "defect_rmse": 0.00011184100936072858,
+      "direct_fdm_rmse": 0.00016513551006167116
+    },
+    {
+      "seed": 902,
+      "model_state_sha256": "f157e034a7e154ea6653cf0ead6b8eb816093ab9480a1b2a6f28e329ba94082f",
+      "steps": 1000,
+      "train_collocation_points": 1024,
+      "grid_n": 16,
+      "grid_points": 256,
+      "training_seconds": 3.520422,
+      "final_train_residual_rms": 0.2204077688240776,
+      "defect_map_relative_l2_error": 0.07699882515765037,
+      "direct_fdm_map_relative_l2_error": 0.10888633407481428,
+      "defect_error_norm_ratio": 1.0453696296606512,
+      "direct_fdm_error_norm_ratio": 0.9139255488323926,
+      "defect_rmse": 0.002146491277068676,
+      "direct_fdm_rmse": 0.003035417304160681
+    },
+    {
+      "seed": 902,
+      "model_state_sha256": "f157e034a7e154ea6653cf0ead6b8eb816093ab9480a1b2a6f28e329ba94082f",
+      "steps": 1000,
+      "train_collocation_points": 1024,
+      "grid_n": 32,
+      "grid_points": 1024,
+      "training_seconds": 3.520422,
+      "final_train_residual_rms": 0.2204077688240776,
+      "defect_map_relative_l2_error": 0.01766186783423119,
+      "direct_fdm_map_relative_l2_error": 0.02531770793103747,
+      "defect_error_norm_ratio": 1.0105014023284693,
+      "direct_fdm_error_norm_ratio": 0.9792684476235234,
+      "defect_rmse": 0.0004817666944532597,
+      "direct_fdm_rmse": 0.0006905967463661489
+    },
+    {
+      "seed": 902,
+      "model_state_sha256": "f157e034a7e154ea6653cf0ead6b8eb816093ab9480a1b2a6f28e329ba94082f",
+      "steps": 1000,
+      "train_collocation_points": 1024,
+      "grid_n": 64,
+      "grid_points": 4096,
+      "training_seconds": 3.520422,
+      "final_train_residual_rms": 0.2204077688240776,
+      "defect_map_relative_l2_error": 0.004244381954718383,
+      "direct_fdm_map_relative_l2_error": 0.006117291918515947,
+      "defect_error_norm_ratio": 1.0025535471341682,
+      "direct_fdm_error_norm_ratio": 0.994934867793287,
+      "defect_rmse": 0.00011457654601499069,
+      "direct_fdm_rmse": 0.00016513551006167116
+    },
+    {
+      "seed": 903,
+      "model_state_sha256": "eea453a39b830eaf6256540a019859e23c77afb06a9f7abbbe6be1f98c0493e2",
+      "steps": 1000,
+      "train_collocation_points": 1024,
+      "grid_n": 16,
+      "grid_points": 256,
+      "training_seconds": 3.4997586000000016,
+      "final_train_residual_rms": 0.2041794558378284,
+      "defect_map_relative_l2_error": 0.08124848426706051,
+      "direct_fdm_map_relative_l2_error": 0.11736416519508786,
+      "defect_error_norm_ratio": 1.0517571781320614,
+      "direct_fdm_error_norm_ratio": 0.9030328659056231,
+      "defect_rmse": 0.002101348862926896,
+      "direct_fdm_rmse": 0.003035417304160681
+    },
+    {
+      "seed": 903,
+      "model_state_sha256": "eea453a39b830eaf6256540a019859e23c77afb06a9f7abbbe6be1f98c0493e2",
+      "steps": 1000,
+      "train_collocation_points": 1024,
+      "grid_n": 32,
+      "grid_points": 1024,
+      "training_seconds": 3.4997586000000016,
+      "final_train_residual_rms": 0.2041794558378284,
+      "defect_map_relative_l2_error": 0.018653632047375482,
+      "direct_fdm_map_relative_l2_error": 0.027264397727477133,
+      "defect_error_norm_ratio": 1.012061605561365,
+      "direct_fdm_error_norm_ratio": 0.9767487846343504,
+      "defect_rmse": 0.00047248935144627023,
+      "direct_fdm_rmse": 0.0006905967463661489
+    },
+    {
+      "seed": 903,
+      "model_state_sha256": "eea453a39b830eaf6256540a019859e23c77afb06a9f7abbbe6be1f98c0493e2",
+      "steps": 1000,
+      "train_collocation_points": 1024,
+      "grid_n": 64,
+      "grid_points": 4096,
+      "training_seconds": 3.4997586000000016,
+      "final_train_residual_rms": 0.2041794558378284,
+      "defect_map_relative_l2_error": 0.0044804863890707605,
+      "direct_fdm_map_relative_l2_error": 0.006585106310053808,
+      "defect_error_norm_ratio": 1.0029304846878169,
+      "direct_fdm_error_norm_ratio": 0.9943278136887697,
+      "defect_rmse": 0.0001123577009005842,
+      "direct_fdm_rmse": 0.00016513551006167116
+    }
+  ],
+  "seed_level_summaries": [
+    {
+      "grid_n": 16,
+      "n_seeds": 3,
+      "mean_defect_relative_l2_error": 0.07866696059717837,
+      "mean_direct_fdm_relative_l2_error": 0.11294349266366384,
+      "mean_paired_gain_direct_minus_defect": 0.03427653206648546,
+      "paired_bootstrap_95_ci": [
+        0.03188750891716391,
+        0.03611568092802735
+      ],
+      "exact_one_sided_wilcoxon_p": 0.125,
+      "inference_note": "n=3 exploratory; intervals and p-value are not confirmatory"
+    },
+    {
+      "grid_n": 32,
+      "n_seeds": 3,
+      "mean_defect_relative_l2_error": 0.018042297559824633,
+      "mean_direct_fdm_relative_l2_error": 0.02624454609413909,
+      "mean_paired_gain_direct_minus_defect": 0.008202248534314458,
+      "paired_bootstrap_95_ci": [
+        0.007655840096806282,
+        0.008610765680101651
+      ],
+      "exact_one_sided_wilcoxon_p": 0.125,
+      "inference_note": "n=3 exploratory; intervals and p-value are not confirmatory"
+    },
+    {
+      "grid_n": 64,
+      "n_seeds": 3,
+      "mean_defect_relative_l2_error": 0.004334102113410324,
+      "mean_direct_fdm_relative_l2_error": 0.0063393739518938785,
+      "mean_paired_gain_direct_minus_defect": 0.002005271838483554,
+      "paired_bootstrap_95_ci": [
+        0.0018729099637975642,
+        0.002104619920983047
+      ],
+      "exact_one_sided_wilcoxon_p": 0.125,
+      "inference_note": "n=3 exploratory; intervals and p-value are not confirmatory"
+    }
+  ],
+  "status": "implementation reproduction check, reduced training budget and seed count; not a full reproduction or claim of paper result"
+}

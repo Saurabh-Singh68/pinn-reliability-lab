@@ -9,10 +9,14 @@
 
 ## Current gate
 
-E001-E018 are logged. E013 provides a 15-seed Burgers ranking gain on 20x2/1,000-step models with 1.48x norm overestimation. E015-E018 show severe mesh sensitivity on default 100x5 Burgers; refinement lowered ratios on all three fresh seeds, but still leaves 13-32% overestimation. E016 is an expected linear control. No adaptive decision benefit, novelty, full benchmark reproduction, or systematic review has been established.
+E001-E021 are logged. E013 provides a 15-seed Burgers ranking gain on 20x2/1,000-step models with 1.48x norm overestimation. E015-E018 show severe mesh sensitivity on default 100x5 Burgers; refinement lowered ratios on all three fresh seeds, but still leaves 13-32% overestimation. E016 is an expected linear control; E021 is a reduced closest-paper heat-method check (not full reproduction). No adaptive decision benefit, novelty, full benchmark reproduction, or systematic review has been established.
 
-E018 completed the three-seed fixed 2x2 mesh check on fresh 100x5 models. The observed resolution sensitivity merits a larger predeclared study, but the 2x2 setting is not a general mesh-selection rule.
+E018 completed the three-seed fixed 2x2 mesh check; E019-E020 showed architecture-confounded disagreement and a rank-versus-hotspot trade-off; E021 directionally validated the closest FDM method on a reduced heat setup. None supports a guardrail or novelty claim.
 
 ## E019-E020 update (2026-12-14)
 
 The cross-grid disagreement pilot found very high coarse/fine map disagreement in four 100x5 Burgers models, co-occurring with severe coarse-grid norm errors. A cross-architecture control on 15 locked 20x2 models had low disagreement, but refinement worsened pointwise map error and top-decile recall in all 15 while improving Spearman rank. This mixed pattern does not justify a threshold or guardrail. It identifies a concrete next test: a predeclared, compute-matched mesh-selection protocol on a new architecture/PDE with decision-relevant hotspot metrics and independent holdout models. Current project evidence remains one nonlinear benchmark case; no defensible novelty or decision benefit is established.
+
+## E021 update (2026-12-14)
+
+A reduced closest-paper heat reproduction check (3 seeds, 1,000 training steps, 1,024 collocation samples per step) found lower error-map discrepancy for residual-driven FDM defect integration than direct FDM reference-minus-PINN at 16²/32²/64² grids. Exact Wilcoxon p=.125 at each grid; the sample is exploratory. This is below the paper's 10,000-step/10,000-collocation protocol, so it is an implementation check, not a full reproduction. The literature review now records this and sharpens the gap: generic FDM defect estimation on hard-constrained linear PINNs is occupied prior art; only a narrowly framed soft/nonlinear/calibration/decision question remains plausible, pending systematic review.
