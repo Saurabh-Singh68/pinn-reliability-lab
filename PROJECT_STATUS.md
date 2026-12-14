@@ -2,7 +2,7 @@
 
 ## Current phase
 
-Stage 17: Public benchmark, architecture/grid stress test, and linear-Poisson control. E013 had a 15-seed Burgers holdout ranking gain at 20x2/1,000 steps but 1.48x norm overestimation. E015 found a catastrophic 13,554x ratio on one 100x5 seed at the coarse mesh; E017 showed that 2x2 correction-grid refinement rescues that one seed, with three new default-architecture seeds now being evaluated. E016 independently verified the expected linear Poisson defect identity on an 8/7 seed split. No general nonlinear reliability, decision utility, novelty, full PINNacle reproduction, or systematic review has been established.
+Stage 18: Public benchmark architecture/grid stress test, linear-Poisson control, and targeted literature expansion. E013 found a 15-seed 20x2 Burgers ranking gain with 1.48x norm overestimation. E015-E018 show strong mesh sensitivity on 100x5 Burgers models: a fixed 2x2 refinement reduced correction/error norm ratios on three fresh seeds, but still overestimated by 13-32%. This is one PDE and n=3; no calibrated mesh rule, decision utility, novelty, full benchmark reproduction, or systematic review is established.
 
 ## Completed
 
@@ -39,7 +39,7 @@ The broad localized-error-estimator direction is likely too weak as stated given
 
 ## Next checkpoint
 
-E013 and E014 are completed and documented. Measure full-architecture compute feasibility, then run the smallest independent second-PDE test that adds genuine cross-problem evidence. The prior FDM-PINN source remains unavailable, and the review/gap assessment remain incomplete; do not present the work as novel or complete.
+E018 is completed and documented. Next reproduce the closest published FDM estimator baseline and test the failure on a second nonlinear reference PDE under a feasible locked protocol. The prior FDM-PINN source remains unavailable, and the review/gap assessment remain incomplete; do not present the work as novel or complete.
 
 
 ## E009 update (2026-12-12)
@@ -65,3 +65,7 @@ Fresh seed 71 at PINNacle default 100x5 architecture / 1,000 steps produced mixe
 ## E015-E017 current status (2026-12-12)
 
 E015 reveals the central unresolved issue is correction-grid resolution relative to the trained network: one official 100x5 Burgers checkpoint produced a 13,554x correction/error ratio at 101x11, but 1.066x at 201x21. Seed 71 is development; seeds 72-74 are an exploratory fixed-grid check. E016 is an expected-positive linear Poisson control and does not establish novelty. The estimator remains unvalidated across multiple nonlinear PDEs at adequate architecture/budget, and there is no demonstrated adaptive decision benefit.
+
+## E018 update (2026-12-14)
+
+Fresh seeds 72-74 at 100x5 / 1,000 steps confirmed that a fixed 2x2 correction-grid refinement lowers correction/error norm ratio and improves point ranking/top-decile recall relative to the 101x11 grid on each seed. Ratios changed 2.29->1.32, 711.65->1.21, and 4,048.87->1.13. This is a descriptive three-seed check on Burgers; the fine grid is still high by 13-32% and no general mesh rule or novelty claim is established.

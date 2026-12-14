@@ -1,0 +1,83 @@
+{
+  "experiment": "E018 locked default-architecture mesh check",
+  "seeds": [
+    72,
+    73,
+    74
+  ],
+  "split": "fresh seeds; seed 71 selected 2x2 refinement on development",
+  "architecture": "100x5 tanh, PINNacle Burgers1D, Adam 1,000 steps",
+  "meshes": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "records": [
+    {
+      "seed": 72,
+      "space_factor": 1,
+      "time_factor": 1,
+      "checkpoint_sha256": "6d14921dd68b5ab685067dd2a73764e3d6acc20337a34cac0d0f796f6eda4865",
+      "relative_l2_error": 0.28476244877731494,
+      "spearman_abs_error": 0.9495300582962136,
+      "top_decile_recall": 0.7070707070707071,
+      "correction_norm_ratio": 2.287798197937491
+    },
+    {
+      "seed": 72,
+      "space_factor": 2,
+      "time_factor": 2,
+      "checkpoint_sha256": "6d14921dd68b5ab685067dd2a73764e3d6acc20337a34cac0d0f796f6eda4865",
+      "relative_l2_error": 0.28476244877731494,
+      "spearman_abs_error": 0.9635123563738938,
+      "top_decile_recall": 0.7171717171717171,
+      "correction_norm_ratio": 1.3225587167373063
+    },
+    {
+      "seed": 73,
+      "space_factor": 1,
+      "time_factor": 1,
+      "checkpoint_sha256": "627ae9acdbbdc99392f48e272577a829254e50ae06543ea14a2c88c8b4ded48e",
+      "relative_l2_error": 0.24327587307499204,
+      "spearman_abs_error": 0.9450172797942767,
+      "top_decile_recall": 0.6060606060606061,
+      "correction_norm_ratio": 711.651861437317
+    },
+    {
+      "seed": 73,
+      "space_factor": 2,
+      "time_factor": 2,
+      "checkpoint_sha256": "627ae9acdbbdc99392f48e272577a829254e50ae06543ea14a2c88c8b4ded48e",
+      "relative_l2_error": 0.24327587307499204,
+      "spearman_abs_error": 0.9884785046606455,
+      "top_decile_recall": 0.8383838383838383,
+      "correction_norm_ratio": 1.2065959589545987
+    },
+    {
+      "seed": 74,
+      "space_factor": 1,
+      "time_factor": 1,
+      "checkpoint_sha256": "61d676eb3e37f8289a3ec51d8156c971169dffef0c39f56b3d5fce447220061e",
+      "relative_l2_error": 0.16204245354086053,
+      "spearman_abs_error": 0.9315131647028732,
+      "top_decile_recall": 0.5656565656565656,
+      "correction_norm_ratio": 4048.8652339884256
+    },
+    {
+      "seed": 74,
+      "space_factor": 2,
+      "time_factor": 2,
+      "checkpoint_sha256": "61d676eb3e37f8289a3ec51d8156c971169dffef0c39f56b3d5fce447220061e",
+      "relative_l2_error": 0.16204245354086053,
+      "spearman_abs_error": 0.9631197182399663,
+      "top_decile_recall": 0.9393939393939394,
+      "correction_norm_ratio": 1.1312138661530298
+    }
+  ],
+  "analysis": "Descriptive paired per-seed comparison; small n, no inferential test or broad generalization claim."
+}

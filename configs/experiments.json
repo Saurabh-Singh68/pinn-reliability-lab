@@ -323,5 +323,27 @@
     ],
     "purpose": "post-hoc decomposition of correction-grid aliasing; repeated evaluations of one development checkpoint; no independent inference",
     "status": "2x2 refinement rescued scale on seed 71; seeds 72-74 reserved as exploratory confirmation"
+  },
+  "E018": {
+    "script": "experiments/analyze_pinnacle_architecture_grid_holdout.py --seeds 72 73 74",
+    "case": "PINNacle Burgers1D COMSOL reference",
+    "architecture": "100x5 tanh, Adam, 1000 iterations, CPU",
+    "development_seed": 71,
+    "holdout_seeds": [
+      72,
+      73,
+      74
+    ],
+    "meshes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "status": "descriptive n=3; fixed 2x2 mesh improves all three metrics on all three seeds; not a validated mesh rule"
   }
 }

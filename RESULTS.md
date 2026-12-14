@@ -96,3 +96,7 @@ On an 8-seed development split and 7-seed locked holdout, the boundary-aware FDM
 ## E017 grid-resolution diagnosis
 
 On the E015 default-width/depth seed, the coarse 101x11 correction mesh gave a 13,554x norm ratio. A 2x2 refined correction mesh reduced this to 1.066 and improved ranking/top-decile recall; the local time-slice matrix condition number stayed modest (max 190 at the coarse grid). This one-checkpoint refinement suggests unresolved residual/derivative structure, not a stable general rescue. Fresh seeds 72-74 are the locked exploratory follow-up. See `results/pinnacle_burgers_architecture_diagnosis.json`.
+
+## E018 default-architecture mesh check
+
+On three fresh PINNacle Burgers 100x5 models, the 2x2 correction-grid refinement selected on seed 71 reduced correction/error norm ratios from 2.29, 711.65, and 4,048.87 at 101x11 to 1.32, 1.21, and 1.13 at 201x21. Spearman and top-decile recall improved on each seed. These are descriptive n=3 results, not an inferential estimate or validated mesh rule; the refined grid still overestimates by 13-32%. Training required 10-14 minutes per seed for just 1,000 iterations. See `results/pinnacle_burgers_architecture_grid_holdout.json`.

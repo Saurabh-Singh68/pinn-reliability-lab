@@ -4,7 +4,7 @@ This folder contains a discovery-stage investigation of localized error estimati
 
 ## Current status
 
-The project combines controlled studies, PINNacle Burgers1D COMSOL-reference trials, and a separate analytical Poisson1D control. Burgers 20x2/1,000-step holdout ranking improved, but correction scale was grid sensitive: one 100x5 checkpoint moved from 13,554x overestimate on 101x11 to 1.066x on 201x21. Three fresh default-architecture seeds are being checked. Poisson1D verifies the expected linear defect identity; it is not novelty evidence. No decision utility or defensible contribution is established.
+The project combines controlled studies, PINNacle Burgers1D COMSOL-reference trials, and an analytical Poisson1D control. Burgers 20x2/1,000-step holdout ranking improved, but default 100x5 correction maps were highly grid sensitive: on three fresh seeds, a fixed 2x2 refinement reduced norm ratios from 2.29/711.65/4,048.87 to 1.32/1.21/1.13. The refined estimates still overshoot magnitude. Poisson1D verifies an expected linear identity, not novelty. No decision utility or defensible contribution is established.
 
 ## Reproduce
 

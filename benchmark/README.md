@@ -65,3 +65,19 @@ foreach ($seed in 81..95) {
 ```
 
 The first two analysis calls use disjoint development/holdout seeds. The E015 analyzer expects its separately trained seed-71 default-width/depth checkpoint. These are short-budget experiments; neither is a full PINNacle reproduction.
+
+## E018 fresh-seed mesh check
+
+From `benchmark/PINNacle`, after training seeds 72, 73, and 74 with the E015 command/architecture, reproduce the paired correction-grid check and plot:
+
+```powershell
+$env:DDEBACKEND='pytorch'
+$env:MPLCONFIGDIR=(Join-Path (Get-Location) '..\mpl-config')
+$env:PYTHONUTF8='1'
+$env:OMP_NUM_THREADS='1'
+$env:MKL_NUM_THREADS='1'
+$env:OPENBLAS_NUM_THREADS='1'
+..\.venv\Scripts\python.exe ..\..\experiments\analyze_pinnacle_architecture_grid_holdout.py --seeds 72 73 74
+```
+
+The 2x2 correction-grid setting was selected using seed 71; seeds 72-74 are fresh descriptive checks, not a large-sample validation. CSV/JSON include checkpoint hashes, and the script emits the comparison figure.

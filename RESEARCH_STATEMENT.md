@@ -31,3 +31,8 @@ The locked PINNacle Burgers seed holdout now gives evidence for a localized rank
 ## E015-E017 revision
 
 The most important unresolved hypothesis is now mesh adequacy for the local correction, especially relative to high-capacity PINN derivative structure. E015 initially appeared to show architectural failure (13,554x correction norm), but post-hoc refinement on that same checkpoint reduced the ratio to 1.066x at a 2x2 finer space-time grid. This was selected on seed 71, so fresh seeds 72-74 are being used as an exploratory locked check. The result weakens any claim of a simple architecture failure while showing that the estimator can be unusable on the benchmark grid. E016 Poisson1D is an expected-positive linear control, not contribution evidence. No novelty claim is established.
+
+
+## E018 update
+
+Three fresh 100x5 Burgers seeds support the E017 mesh-sensitivity observation: the fixed 2x2 correction grid improved ranking and reduced magnitude inflation on each seed, but correction norms still exceeded true-error norms by 13-32%. The sample is exploratory and the mesh was selected on seed 71. The remaining candidate is an empirical mesh-adequacy/failure-boundary study, not an estimator novelty claim; published FDM defect-map work and local calibration/adaptivity papers remain close prior art.
