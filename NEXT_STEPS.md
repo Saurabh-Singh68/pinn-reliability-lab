@@ -12,3 +12,7 @@
 E001-E018 are logged. E013 provides a 15-seed Burgers ranking gain on 20x2/1,000-step models with 1.48x norm overestimation. E015-E018 show severe mesh sensitivity on default 100x5 Burgers; refinement lowered ratios on all three fresh seeds, but still leaves 13-32% overestimation. E016 is an expected linear control. No adaptive decision benefit, novelty, full benchmark reproduction, or systematic review has been established.
 
 E018 completed the three-seed fixed 2x2 mesh check on fresh 100x5 models. The observed resolution sensitivity merits a larger predeclared study, but the 2x2 setting is not a general mesh-selection rule.
+
+## E019-E020 update (2026-12-14)
+
+The cross-grid disagreement pilot found very high coarse/fine map disagreement in four 100x5 Burgers models, co-occurring with severe coarse-grid norm errors. A cross-architecture control on 15 locked 20x2 models had low disagreement, but refinement worsened pointwise map error and top-decile recall in all 15 while improving Spearman rank. This mixed pattern does not justify a threshold or guardrail. It identifies a concrete next test: a predeclared, compute-matched mesh-selection protocol on a new architecture/PDE with decision-relevant hotspot metrics and independent holdout models. Current project evidence remains one nonlinear benchmark case; no defensible novelty or decision benefit is established.

@@ -69,3 +69,7 @@ E015 reveals the central unresolved issue is correction-grid resolution relative
 ## E018 update (2026-12-14)
 
 Fresh seeds 72-74 at 100x5 / 1,000 steps confirmed that a fixed 2x2 correction-grid refinement lowers correction/error norm ratio and improves point ranking/top-decile recall relative to the 101x11 grid on each seed. Ratios changed 2.29->1.32, 711.65->1.21, and 4,048.87->1.13. This is a descriptive three-seed check on Burgers; the fine grid is still high by 13-32% and no general mesh rule or novelty claim is established.
+
+## E019-E020 (2026-12-14): resolution-consistency diagnostic
+
+An exploratory test on four 100x5 Burgers checkpoints showed large two-grid disagreement alongside extreme coarse-grid scale errors. Applying the same comparison to E013's 15 locked 20x2 holdouts produced much smaller disagreement, but the fine mesh worsened pointwise map error and hotspot recall for every seed even as rank correlation rose. The comparison suggests disagreement may expose architecture-resolution mismatch, but does not identify a safe alarm threshold: four positive-pattern cases, one architecture, one PDE, and no calibrated definition of “unsafe” are insufficient. The transfer control also shows that a better global rank statistic need not mean better decisions on the highest-risk cells. Artifacts and validations are listed in EXPERIMENTS.md. No novel contribution is established.

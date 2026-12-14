@@ -181,3 +181,19 @@
 - **Compute:** Seed training wall times were about 844 seconds (72), 643 seconds (73), and 622 seconds (74) for 1,000 steps. Full PINNacle default 20,000-step multi-seed runs remain impractical on this CPU.
 - **Artifacts:** `experiments/analyze_pinnacle_architecture_grid_holdout.py`, `results/pinnacle_burgers_architecture_grid_holdout.csv/.json/.png`; checkpoint hashes are included in CSV.
 - **Interpretation:** This strengthens the evidence that local FDM error maps can be badly under-resolved at the native reference grid for default-capacity Burgers PINNs, and that 2x2 refinement reduces the error for these three fresh seeds. It is not a calibrated mesh-selection rule: the mesh was chosen on one development model, the sample is three seeds, and the fine estimates still overshoot. A second nonlinear PDE, richer mesh schedule, cost accounting, and a published estimator baseline remain necessary. No novelty claim follows.
+
+## E019 — Cross-grid disagreement pilot
+
+- **Question:** Can disagreement between coarse (101x11) and refined (201x21) boundary-aware correction maps flag under-resolved estimates?
+- **Design:** Compare existing PINNacle Burgers1D 100x5 checkpoints, seed 71 as development context and fresh seeds 72–74 as small exploratory checks. No disagreement threshold was fitted. Same checkpoint and reference grid; only correction-evaluation mesh changes.
+- **Findings:** Relative map disagreements were 12,715.86, 1.2075, 589.60, and 3,579.52 for seeds 71–74. The coarse norm ratios were 13,553.74, 2.288, 711.65, and 4,048.87; refined ratios were 1.066, 1.323, 1.207, and 1.131. Refinement improved rank and top-decile recall in each of the four cases.
+- **Interpretation:** Large disagreement co-occurred with severe coarse-grid scale error in these cases. This is only a post-hoc four-checkpoint association. No estimated false-alarm rate, operational threshold, decision benefit, or general reliability claim is supported.
+- **Artifacts/validation:** `experiments/analyze_pinnacle_grid_consistency.py`; `results/pinnacle_burgers_grid_consistency.csv/.json`.
+
+## E020 — Cross-architecture grid-consistency control
+
+- **Question:** Does the disagreement flag merely respond to any mesh change, or does it track the 100x5 coarse-grid failure pattern?
+- **Design:** Apply the same two meshes to E013's 15 locked 20x2 Burgers holdout checkpoints. This is a cross-architecture descriptive control, not a threshold evaluation on a population sample.
+- **Findings:** Disagreement ranged 0.0435–0.0537 (median 0.0506), well below the minimum E019 value (1.2075). Coarse correction/error norm ratio median was 1.487; the refined median was 1.537. Fine-grid rank correlation was higher in all 15, but fine-grid pointwise map error was larger and top-decile recall lower in all 15.
+- **Interpretation:** The two sets show strong descriptive separation in disagreement, but architecture and scale differ and the E019 set is only four checkpoints. E020 also falsifies a universal “refinement improves the map” interpretation: ranking improves while pointwise error and hotspot recall worsen. No threshold, specificity, alarm utility, or novelty is established. Treat mesh disagreement as a candidate diagnostic requiring predeclared multi-architecture/multi-equation evaluation, not a safety guardrail.
+- **Artifacts/validation:** `experiments/analyze_pinnacle_grid_consistency_transfer.py`; `results/pinnacle_burgers_grid_consistency_20x2_holdout.csv/.json`; `experiments/validate_pinnacle_grid_consistency.py` independently checks row consistency and checkpoint hashes.

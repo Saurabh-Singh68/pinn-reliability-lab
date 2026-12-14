@@ -1,0 +1,79 @@
+{
+  "experiment": "E019 grid-consistency reliability indicator pilot",
+  "seeds": [
+    71,
+    72,
+    73,
+    74
+  ],
+  "grids": {
+    "coarse": [
+      101,
+      11
+    ],
+    "fine": [
+      201,
+      21
+    ]
+  },
+  "design": "post-hoc same-network two-grid comparisons; no new training; seed 71 development context, seeds 72-74 fresh checks; no threshold chosen",
+  "records": [
+    {
+      "seed": 71,
+      "checkpoint_sha256": "f8143333c3872ffbbade6275c89c7f88f3756095bbf1c653c01d6f5b6687d706",
+      "relative_l2_error": 0.16671953974571246,
+      "coarse_fine_relative_map_disagreement": 12715.863930706499,
+      "coarse_correction_norm_ratio": 13553.742517723238,
+      "fine_correction_norm_ratio": 1.0658922517533425,
+      "coarse_spearman": 0.9087959419807531,
+      "fine_spearman": 0.976081711226018,
+      "coarse_map_relative_l2_error": 13553.708373208387,
+      "fine_map_relative_l2_error": 0.1994620590641057,
+      "coarse_top_decile_recall": 0.3434343434343434,
+      "fine_top_decile_recall": 0.8585858585858586
+    },
+    {
+      "seed": 72,
+      "checkpoint_sha256": "6d14921dd68b5ab685067dd2a73764e3d6acc20337a34cac0d0f796f6eda4865",
+      "relative_l2_error": 0.28476244877731494,
+      "coarse_fine_relative_map_disagreement": 1.2074772728067573,
+      "coarse_correction_norm_ratio": 2.287798197937491,
+      "fine_correction_norm_ratio": 1.3225587725357362,
+      "coarse_spearman": 0.9495300582962136,
+      "fine_spearman": 0.9635123563738938,
+      "coarse_map_relative_l2_error": 1.92757796798043,
+      "fine_map_relative_l2_error": 0.6019719561888597,
+      "coarse_top_decile_recall": 0.7070707070707071,
+      "fine_top_decile_recall": 0.7171717171717171
+    },
+    {
+      "seed": 73,
+      "checkpoint_sha256": "627ae9acdbbdc99392f48e272577a829254e50ae06543ea14a2c88c8b4ded48e",
+      "relative_l2_error": 0.24327587307499204,
+      "coarse_fine_relative_map_disagreement": 589.5976964827959,
+      "coarse_correction_norm_ratio": 711.651861437317,
+      "fine_correction_norm_ratio": 1.2065959396938915,
+      "coarse_spearman": 0.9450172797942767,
+      "fine_spearman": 0.9884785046606455,
+      "coarse_map_relative_l2_error": 711.4241178585656,
+      "fine_map_relative_l2_error": 0.38588225093231304,
+      "coarse_top_decile_recall": 0.6060606060606061,
+      "fine_top_decile_recall": 0.8383838383838383
+    },
+    {
+      "seed": 74,
+      "checkpoint_sha256": "61d676eb3e37f8289a3ec51d8156c971169dffef0c39f56b3d5fce447220061e",
+      "relative_l2_error": 0.16204245354086053,
+      "coarse_fine_relative_map_disagreement": 3579.522885804558,
+      "coarse_correction_norm_ratio": 4048.8652339884256,
+      "fine_correction_norm_ratio": 1.1312138781826497,
+      "coarse_spearman": 0.9315131647028732,
+      "fine_spearman": 0.9631197182399663,
+      "coarse_map_relative_l2_error": 4048.614354705415,
+      "fine_map_relative_l2_error": 0.5462315196302602,
+      "coarse_top_decile_recall": 0.5656565656565656,
+      "fine_top_decile_recall": 0.9393939393939394
+    }
+  ],
+  "limitations": "Only four seeds from one equation and one architecture. Grid disagreement is a descriptive consistency diagnostic; no calibrated threshold, specificity, decision utility, or novelty claim."
+}
