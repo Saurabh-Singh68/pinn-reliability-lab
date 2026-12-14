@@ -88,7 +88,7 @@ An earlier soft-periodic Burgers2D pilot (E026) is invalid and explicitly quaran
 ## Repository map
 
 - `pinn_reliability/`: installable Poisson defect solver, score-map metrics, and CLI
-- `docs/`: input schema and research README archive
+- `docs/`: input schema and usage details
 - `experiments/`: controlled studies, PINNacle runners, and independent artifact validators
 - `tests/`: numerical and package tests
 - `results/`: tracked CSV, JSON, and SVG experiment artifacts
