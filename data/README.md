@@ -24,3 +24,8 @@ Manufactured references remove numerical-reference error but do not provide exte
 - **E011?E013 external benchmark:** PINNacle's vendored `ref/burgers1d.dat` labels its source model `burgers1d.mph`, COMSOL 6.0.0.354, 101 nodes and 11 expressions/times. Training uses the benchmark's PDE residual and soft IC/BC losses; the COMSOL trajectory is used for validation and post-fit error-map scoring only. E013 uses model seeds 41?55 for estimator development and 56?70 for untouched seed holdout. Exact benchmark commit and checkpoints' hashes are recorded in result files.
 
 - **E014:** Reuses E013 trained checkpoints on the same held-out seed set and COMSOL reference nodes; finite-difference correction grids are refined to 201x21 and 201x41, with scores sampled back to the 101x11 reference nodes. These are repeated evaluations of the same trained models, not new samples.
+
+
+## PINNacle Burgers2D reference used in E026-E028
+
+The public benchmark checkout under `benchmark/PINNacle/` includes the COMSOL Burgers2D trajectory `ref/burgers2d_0.dat` and initial-condition point clouds `ref/burgers2d_init_u_0.dat` / `ref/burgers2d_init_v_0.dat`. E027/E028 do not train on the reference trajectory: it is used only for retrospective grid interpolation and evaluation. The two initial-condition fields are used by the benchmark's initial condition and by the defect solver's initial mismatch. Evaluation interpolates each unstructured time slice onto a periodic 32x32 grid with linear interpolation. Record the reduced model budget and grid limitation whenever citing E028. E026 is invalid and its metrics must not be used.

@@ -1,0 +1,228 @@
+{
+  "case": "PINNacle Burgers2D COMSOL periodic reference",
+  "architecture": "Fourier periodic input transform [sin/cos(2pi x/4), sin/cos(2pi y/4), t] then 20x2 tanh MLP; output is exactly periodic",
+  "training": "DeepXDE/PyTorch Adam 1e-3, 500 steps; reduced point counts after official problem construction: domain 2048, boundary 256, initial 256, test 2048",
+  "records": [
+    {
+      "seed": 142,
+      "checkpoint": "runs\\research_burgers2d_periodic500_seed142.pt",
+      "checkpoint_sha256": "cd0bfbe9b76d48a74a18868e76a5c99bcdb11e93ff185d1971c4fd2df64aabe6",
+      "training_seconds": 15.538164899999998,
+      "training_loss_final": [
+        0.0012468760833144188,
+        0.00126531848218292,
+        0.5204313397407532,
+        0.2899804413318634,
+        5.405398351143731e-15,
+        1.176836406102666e-14,
+        4.096636732912797e-15,
+        9.253579991836108e-15
+      ],
+      "periodic_loss_final": [
+        5.405398351143731e-15,
+        1.176836406102666e-14,
+        4.096636732912797e-15,
+        9.253579991836108e-15
+      ]
+    },
+    {
+      "seed": 143,
+      "checkpoint": "runs\\research_burgers2d_periodic500_seed143.pt",
+      "checkpoint_sha256": "9967e10435e29e095d9b4d7145dd6c5fc386a627f270fee436e618f189bc37f3",
+      "training_seconds": 15.8092899,
+      "training_loss_final": [
+        0.0004143228870816529,
+        0.0012723749969154596,
+        0.5197718143463135,
+        0.2896154820919037,
+        1.7277845820728999e-15,
+        8.548717289613705e-15,
+        1.115386855108974e-15,
+        8.592609689907476e-15
+      ],
+      "periodic_loss_final": [
+        1.7277845820728999e-15,
+        8.548717289613705e-15,
+        1.115386855108974e-15,
+        8.592609689907476e-15
+      ]
+    },
+    {
+      "seed": 144,
+      "checkpoint": "runs\\research_burgers2d_periodic500_seed144.pt",
+      "checkpoint_sha256": "23f4bb9a2dd1d69b9cebbdbbe67b5e467ed2ab3df47bf610bde3b8ea5bd0a030",
+      "training_seconds": 16.0423281,
+      "training_loss_final": [
+        0.0006616341415792704,
+        0.0009403186850249767,
+        0.5200590491294861,
+        0.28948500752449036,
+        2.706168622523819e-15,
+        1.3322676295501878e-14,
+        2.9468244471241587e-15,
+        1.454133986616632e-14
+      ],
+      "periodic_loss_final": [
+        2.706168622523819e-15,
+        1.3322676295501878e-14,
+        2.9468244471241587e-15,
+        1.454133986616632e-14
+      ]
+    },
+    {
+      "seed": 145,
+      "checkpoint": "runs\\research_burgers2d_periodic500_seed145.pt",
+      "checkpoint_sha256": "db9a1016b19f18cc530b4175f3b7963a4082d62ce821fdc906127038f0d615a8",
+      "training_seconds": 15.990654400000004,
+      "training_loss_final": [
+        0.0010514447931200266,
+        0.0016964992973953485,
+        0.5204635858535767,
+        0.289719820022583,
+        2.6853519408120974e-15,
+        6.439293542825908e-15,
+        1.8865185563883557e-15,
+        9.033256557859897e-15
+      ],
+      "periodic_loss_final": [
+        2.6853519408120974e-15,
+        6.439293542825908e-15,
+        1.8865185563883557e-15,
+        9.033256557859897e-15
+      ]
+    },
+    {
+      "seed": 146,
+      "checkpoint": "runs\\research_burgers2d_periodic500_seed146.pt",
+      "checkpoint_sha256": "f010e67c7bcc678e0977d7b3c509fd815c2889ee04e01ea4a1b19e39c03c8335",
+      "training_seconds": 13.746107800000004,
+      "training_loss_final": [
+        0.0012944091577082872,
+        0.0013335429830476642,
+        0.5207235813140869,
+        0.28859737515449524,
+        3.594347042223944e-15,
+        1.021405182655144e-14,
+        3.669760503100363e-15,
+        1.167713607150853e-14
+      ],
+      "periodic_loss_final": [
+        3.594347042223944e-15,
+        1.021405182655144e-14,
+        3.669760503100363e-15,
+        1.167713607150853e-14
+      ]
+    },
+    {
+      "seed": 147,
+      "checkpoint": "runs\\research_burgers2d_periodic500_seed147.pt",
+      "checkpoint_sha256": "aeffe73521381e7b25d348acae74b185fa98aa08748dbcc46c0a4ca32f342dd0",
+      "training_seconds": 13.514173800000009,
+      "training_loss_final": [
+        0.001336071640253067,
+        0.0033391700126230717,
+        0.5201444625854492,
+        0.2913312315940857,
+        2.3800406090401793e-15,
+        1.2545520178264269e-14,
+        2.2583141394649743e-15,
+        1.0795843182636634e-14
+      ],
+      "periodic_loss_final": [
+        2.3800406090401793e-15,
+        1.2545520178264269e-14,
+        2.2583141394649743e-15,
+        1.0795843182636634e-14
+      ]
+    },
+    {
+      "seed": 148,
+      "checkpoint": "runs\\research_burgers2d_periodic500_seed148.pt",
+      "checkpoint_sha256": "8d5059237fe53dac77c13360355aa372649414cf69795a145f7853340429505f",
+      "training_seconds": 13.543602799999988,
+      "training_loss_final": [
+        0.00017600279534235597,
+        0.0005578090203925967,
+        0.5198743343353271,
+        0.2886996865272522,
+        1.3530843112619095e-15,
+        8.43769498715119e-15,
+        8.881784197001252e-16,
+        7.49099336705937e-15
+      ],
+      "periodic_loss_final": [
+        1.3530843112619095e-15,
+        8.43769498715119e-15,
+        8.881784197001252e-16,
+        7.49099336705937e-15
+      ]
+    },
+    {
+      "seed": 149,
+      "checkpoint": "runs\\research_burgers2d_periodic500_seed149.pt",
+      "checkpoint_sha256": "5dc2b2f372725c12072b255e17ddbf442a515541422a55f4b2f74f1dc500791a",
+      "training_seconds": 13.247663200000005,
+      "training_loss_final": [
+        0.00040122453356161714,
+        0.000960150093305856,
+        0.520115852355957,
+        0.288618266582489,
+        1.6375789613221059e-15,
+        5.218048215738236e-15,
+        1.700620658970928e-15,
+        4.957274723365896e-15
+      ],
+      "periodic_loss_final": [
+        1.6375789613221059e-15,
+        5.218048215738236e-15,
+        1.700620658970928e-15,
+        4.957274723365896e-15
+      ]
+    },
+    {
+      "seed": 150,
+      "checkpoint": "runs\\research_burgers2d_periodic500_seed150.pt",
+      "checkpoint_sha256": "77bc392af6c9cb35c0fcda9d1902b800d5bbe75fc6ced5b06ea75b86f2d9d3c2",
+      "training_seconds": 13.293650400000004,
+      "training_loss_final": [
+        0.0004506958066485822,
+        0.0008449889719486237,
+        0.5199714303016663,
+        0.2896091341972351,
+        1.5057399771478686e-15,
+        5.88418203051333e-15,
+        1.831437697894303e-15,
+        6.940184782118844e-15
+      ],
+      "periodic_loss_final": [
+        1.5057399771478686e-15,
+        5.88418203051333e-15,
+        1.831437697894303e-15,
+        6.940184782118844e-15
+      ]
+    },
+    {
+      "seed": 151,
+      "checkpoint": "runs\\research_burgers2d_periodic500_seed151.pt",
+      "checkpoint_sha256": "94900c11f1a9ae01fc1657404f4d88bcc08060f737672f7bfc6ddbd0d741e8d3",
+      "training_seconds": 13.37486389999998,
+      "training_loss_final": [
+        0.0010448889806866646,
+        0.0011906232684850693,
+        0.5205439329147339,
+        0.2890874445438385,
+        2.5118795932144167e-15,
+        9.325873406851315e-15,
+        2.4304418222588888e-15,
+        1.1456813484565266e-14
+      ],
+      "periodic_loss_final": [
+        2.5118795932144167e-15,
+        9.325873406851315e-15,
+        2.4304418222588888e-15,
+        1.1456813484565266e-14
+      ]
+    }
+  ],
+  "note": "fresh ten-seed holdout models; exact periodicity removes the soft periodic defect-boundary mismatch in the FDM evaluation"
+}

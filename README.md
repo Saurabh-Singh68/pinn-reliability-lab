@@ -72,3 +72,8 @@ E024 selected a local-score floor using only development seeds, calibrated on a 
 
 
 E025 independently replicated E022's selective-risk pattern on 15 new Burgers PINNs (seeds 111–125): boundary-aware rejection retained cells with RMSE 0.795/0.472/0.125 times full-domain RMSE at 90/75/50% coverage, beating residual and zero-constraint scores in paired tests. This is a fresh seed block for the same PDE/architecture, not cross-case generalization.
+
+
+## E028 second nonlinear reference check
+
+A fresh ten-seed study on PINNacle Burgers2D extends the earlier Burgers1D tests. Under reduced 500-step training and a coarse 32x32 evaluation grid, a boundary-aware FDM defect score improved fixed-coverage spatial rejection versus residual and zero-initial-mismatch baselines. This supports further work but does not establish a useful online policy, deployment safety, or novelty. E026's soft-periodic pilot was invalidated due to a boundary-condition mismatch and is explicitly excluded. See `EXPERIMENTS.md`, `RESULTS.md`, and `benchmark/README.md`.

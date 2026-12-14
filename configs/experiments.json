@@ -630,5 +630,56 @@
       "random_expected"
     ],
     "status": "independent seed-block replication of E022 selective-risk analysis; same PDE/architecture, no tuning on test seeds"
+  },
+  "E026": {
+    "seeds": [
+      126,
+      127,
+      128
+    ],
+    "case": "PINNacle Burgers2D, reduced 500-step model; soft periodic boundary penalty",
+    "script": "experiments/analyze_pinnacle_burgers2d_pilot.py",
+    "status": "INVALIDATED: soft periodic network evaluated by exact-periodic FDM closure that omitted learned boundary mismatch; retain as failure record only"
+  },
+  "E027": {
+    "development_seeds": [
+      139,
+      140,
+      141
+    ],
+    "case": "PINNacle Burgers2D COMSOL periodic reference",
+    "training": "Fourier-coordinate exactly periodic 20x2 tanh model; Adam 500 steps; reduced collocation domain=2048, boundary=256, initial=256",
+    "script": "experiments/analyze_pinnacle_burgers2d_periodic_pilot.py",
+    "status": "three-seed method feasibility development only; fixed grid, solver, and score before fresh holdout"
+  },
+  "E028": {
+    "test_seeds": [
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151
+    ],
+    "case": "PINNacle Burgers2D COMSOL periodic reference",
+    "training": "same E027 exact-periodic model/training configuration; 10 newly trained models; independent of E027 seed block",
+    "script": "experiments/analyze_pinnacle_burgers2d_periodic_holdout.py",
+    "validator": "experiments/validate_burgers2d_periodic_holdout.py",
+    "coverage": [
+      0.9,
+      0.75,
+      0.5
+    ],
+    "methods": [
+      "residual",
+      "zero_constraint",
+      "boundary_aware",
+      "oracle_upper_bound"
+    ],
+    "status": "fresh ten-seed second-PDE selective-risk holdout; reduced budgets/coarse grid; does not establish generality or novelty"
   }
 }

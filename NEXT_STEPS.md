@@ -20,3 +20,13 @@ The cross-grid disagreement pilot found very high coarse/fine map disagreement i
 ## E021 update (2026-12-14)
 
 A reduced closest-paper heat reproduction check (3 seeds, 1,000 training steps, 1,024 collocation samples per step) found lower error-map discrepancy for residual-driven FDM defect integration than direct FDM reference-minus-PINN at 16²/32²/64² grids. Exact Wilcoxon p=.125 at each grid; the sample is exploratory. This is below the paper's 10,000-step/10,000-collocation protocol, so it is an implementation check, not a full reproduction. The literature review now records this and sharpens the gap: generic FDM defect estimation on hard-constrained linear PINNs is occupied prior art; only a narrowly framed soft/nonlinear/calibration/decision question remains plausible, pending systematic review.
+
+
+## E028 update (2026-12-14)
+
+A second nonlinear reference case now has a fresh ten-seed selective-risk result under a reduced exact-periodic Burgers2D architecture. The ranking/retained-risk signal replicated across this case, but mission requirements remain incomplete: systematic literature search counts and full texts, audit of missing earlier FDM-PINN source, full-budget and compute-matched baselines, action-cost/reward evaluation, delayed or selectively observed feedback, and unseen-environment tests. Next highest-value experiment: compare boundary-aware, residual-only, and established posteriori baselines under matched operator-evaluation cost, then evaluate a predeclared action/reward protocol with delayed and MNAR feedback on public trajectories. No novelty or completion claim until those gaps and systematic review are addressed.
+
+
+## Literature follow-up (2026-12-14)
+
+Targeted screening confirms strong neighboring work in VPINN a posteriori estimation, PINN ODE certification, local PINN conformal calibration, residual-aware neural-operator conformal prediction, and operator-budget adaptive sampling. Full systematic database search, deduplication, and screening remain open. The next experiment should be compute-matched against direct-FDM/certified bounds and evaluate a predeclared decision under delayed/selective labels; E028's retrospective results cannot answer that.

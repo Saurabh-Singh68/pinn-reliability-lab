@@ -97,3 +97,11 @@ The fresh-seed regularized conformal check validated the E023 failure mode. Leav
 ## E025 update (2026-12-14)
 
 Fresh PINNs trained on seeds 111–125 replicated the E022 selective-risk result at all three fixed coverages. Boundary-aware accepted RMSE/full RMSE was 0.795/0.472/0.125 at 90/75/50% coverage, and squared-error removal was 43.1/83.2/99.2%. All paired seed-level comparisons against residual and zero-constraint scores survive Holm correction. This is a second seed block on the same Burgers1D setup, not cross-equation or architecture evidence. The next experiment must move to a second nonlinear public reference case and include estimator evaluation cost.
+
+
+## Latest verified state — E028 (2026-12-14)
+
+E026's soft-periodic pilot has been invalidated and labeled in artifacts. E027/E028 use exactly periodic Fourier-feature Burgers2D PINNs. Fresh ten-seed E028 results show boundary-aware fixed-coverage abstention beats residual and zero-constraint score baselines at 90/75/50% coverage; all six paired seed tests survive Holm correction. This adds a second nonlinear public reference case, but training is reduced (500 steps), evaluation uses a coarse 32x32 interpolated reference, the architecture is modified, and defect scoring takes about 4.16x the residual-only wall time in single-run host timing. The experiment evaluates retrospective spatial rejection, not online actions, safety, feedback delay/MNAR, or reward. No novelty is established; project remains active and incomplete.
+
+
+The literature review was extended with a targeted December 14 scan, but remains explicitly non-systematic. Existing work preempts broad localized-estimation, certification, and physics-residual UQ claims. E028 also reveals a 4.16x residual-only evaluation-time cost for the defect estimator in single-run host measurements; no compute-matched decision benefit has been shown.

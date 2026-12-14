@@ -97,3 +97,22 @@ Pop-Location
 The E022 selective-risk, E023 trajectory-conformal, and E024 regularized-conformal analysis scripts run from `benchmark/PINNacle` with `DDEBACKEND=pytorch`, single-thread BLAS and `PYTHONUTF8=1`. E024's new evaluation checkpoints (seeds 96–110) are recreated by the E018 training command with `--name "research_1000_seed$seed"`, then the E024 analysis and validator. E024 uses development 41–55 to choose the score floor, calibration 56–70, and never uses 96–110 until final evaluation.
 
 E025 fresh-seed selective-risk replication used seeds 111–125 trained with the E018 command (same 20x2, 1,000-step settings). Run `experiments/analyze_pinnacle_fresh_selective_abstention.py` from `benchmark/PINNacle`, then verify via `experiments/validate_pinnacle_fresh_selective_abstention.py`. Its fixed coverage fractions and score rules are identical to E022; no cutoffs were tuned on the new models.
+
+
+## E026-E028: Burgers2D periodic-reference study
+
+PINNacle supplies the Burgers2D COMSOL trajectory and initial-condition files under `PINNacle/ref/` (`burgers2d_0.dat`, `burgers2d_init_u_0.dat`, `burgers2d_init_v_0.dat`). The raw reference is an unstructured space-time point cloud; E027/E028 linearly interpolate each time slice and the initial condition to a periodic 32x32 grid. This grid/interpolation is part of the evaluation protocol, not the training data.
+
+E026 is invalid and retained only as a failure record: its soft-periodic model was scored by an exact-periodic solver. E027/E028 replace this with Fourier-feature input coordinates that enforce exact periodic outputs. The reduced training budget (500 Adam iterations, 2048 domain, 256 boundary, 256 initial points) is a feasibility setting, not PINNacle's full benchmark budget.
+
+From `benchmark/PINNacle`, with the environment variables used above, reproduce the E027 development models and E028 test models/evaluation as follows:
+
+```powershell
+..\.venv\Scripts\python.exe ..\..\experiments\train_burgers2d_periodic_pilot.py
+..\.venv\Scripts\python.exe ..\..\experiments\analyze_pinnacle_burgers2d_periodic_pilot.py
+..\.venv\Scripts\python.exe ..\..\experiments\train_burgers2d_periodic_holdout.py
+..\.venv\Scripts\python.exe ..\..\experiments\analyze_pinnacle_burgers2d_periodic_holdout.py
+..\.venv\Scripts\python.exe ..\..\experiments\validate_burgers2d_periodic_holdout.py
+```
+
+Training scripts save checkpoints under `PINNacle/runs/` and record SHA-256 hashes and training diagnostics in root `results/`. The validator checks the holdout hashes, CSV/JSON consistency, and inferential calculations. Do not use E026 metrics.

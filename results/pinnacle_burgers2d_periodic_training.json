@@ -1,0 +1,74 @@
+{
+  "case": "PINNacle Burgers2D COMSOL periodic reference",
+  "architecture": "Fourier periodic input transform [sin/cos(2pi x/4), sin/cos(2pi y/4), t] then 20x2 tanh MLP; output is exactly periodic",
+  "training": "DeepXDE/PyTorch Adam 1e-3, 500 steps; reduced point counts after official problem construction: domain 2048, boundary 256, initial 256, test 2048",
+  "records": [
+    {
+      "seed": 139,
+      "checkpoint": "runs\\research_burgers2d_periodic500_seed139.pt",
+      "checkpoint_sha256": "d53c1c6c98ab297e4949aee17330d7de8518a97bb9e974a15dd4f2f49d4fb206",
+      "training_seconds": 16.9678584,
+      "training_loss_final": [
+        0.00014829295105300844,
+        0.0005830723093822598,
+        0.5199843049049377,
+        0.2889687716960907,
+        2.491062911502695e-15,
+        7.66053886991358e-15,
+        1.7075057662826847e-15,
+        6.719861348142633e-15
+      ],
+      "periodic_loss_final": [
+        2.491062911502695e-15,
+        7.66053886991358e-15,
+        1.7075057662826847e-15,
+        6.719861348142633e-15
+      ]
+    },
+    {
+      "seed": 140,
+      "checkpoint": "runs\\research_burgers2d_periodic500_seed140.pt",
+      "checkpoint_sha256": "f5b965338ac4af1810bed404dfd470f67956b29e4c359775bf000c6108a9b26b",
+      "training_seconds": 17.31943,
+      "training_loss_final": [
+        0.0006269493023864925,
+        0.0030856220982968807,
+        0.5203217267990112,
+        0.2915995419025421,
+        1.3808398868775384e-15,
+        7.882583474838611e-15,
+        2.2858545687120006e-15,
+        1.1456813484565266e-14
+      ],
+      "periodic_loss_final": [
+        1.3808398868775384e-15,
+        7.882583474838611e-15,
+        2.2858545687120006e-15,
+        1.1456813484565266e-14
+      ]
+    },
+    {
+      "seed": 141,
+      "checkpoint": "runs\\research_burgers2d_periodic500_seed141.pt",
+      "checkpoint_sha256": "db46f6ab4a1bb3f1df17eac91cef3d2a4a1040794b6d7137b4faf0d72933c8fd",
+      "training_seconds": 15.379040599999996,
+      "training_loss_final": [
+        0.0010463579092174768,
+        0.0032258331775665283,
+        0.5202370882034302,
+        0.28998544812202454,
+        3.5318969970887792e-15,
+        8.881784197001252e-15,
+        3.304850027335501e-15,
+        8.372286255931265e-15
+      ],
+      "periodic_loss_final": [
+        3.5318969970887792e-15,
+        8.881784197001252e-15,
+        3.304850027335501e-15,
+        8.372286255931265e-15
+      ]
+    }
+  ],
+  "note": "reduced feasibility models; exact periodicity removes the soft periodic defect-boundary mismatch in the FDM evaluation"
+}
