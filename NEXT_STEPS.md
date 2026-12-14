@@ -1,18 +1,18 @@
-# Next steps
+# Project roadmap
 
-## Verified state
+## Current state (2026-12-14)
 
-E001–E028 are documented. E026 was invalidated because a soft-periodic network was evaluated with exact-periodic closure; E027 fixed the boundary mismatch through Fourier features, and E028 evaluated ten fresh Burgers2D seeds. E028 supports a retrospective selective-localization signal on a second nonlinear PDE, but defect scoring took 4.16x the residual-only wall time in single-run host timing. There is no compute-matched action benefit, novelty claim, or mission completion.
+The repository is now organized as a GitHub-ready alpha software project with an installable Python package, a CLI, a reproducible synthetic demo, tests, a wheel build, GitHub Actions CI, and benchmark/research documentation. The supported estimator is deliberately narrow: 1D constant-coefficient Poisson defect solve on a uniform grid with Dirichlet endpoint error. The generic evaluator scores offline error maps; it does not make live risk decisions.
 
-## Ordered work remaining
+## Before sharing publicly
 
-1. **Recover and audit the earlier FDM-PINN source** inside the PINN research directory. Compare its equations, assumptions, and code path against the current defect operator; document any missing source material explicitly.
-2. **Reproduce the closest published FDM baseline at matched work** on its linear benchmark: direct FDM error, residual-driven defect map, and semigroup/certified bound. E021 is an independent reduced implementation check, not a reproduction of the released source.
-3. **Design a compute-matched second-case experiment** using new seeds and a predeclared total operator/derivative evaluation budget. Include residual-only, direct-FDM error estimate, boundary-aware defect, and an established posteriori/certification baseline. Count both score generation and policy/refinement actions; report wall time separately.
-4. **Test an actual decision protocol** (for example local refinement or abstention) with task-specific reward/error and action costs. Simulate delayed labels and missing-not-at-random feedback with a locked mechanism, plus an unseen coefficient regime. Use no reference values for score tuning.
-5. **Complete the systematic literature review.** Search bibliographic databases and preprint repositories with recorded date, exact query, export counts, duplicate removal, inclusion/exclusion rules, screened full text/code, and a coverage map across a posteriori error, calibration, residual-adaptive sampling, safe/goal-oriented decisions, and distribution shift. The current review is targeted and non-systematic.
-6. Revisit the candidate gap only after these studies. If costs erase the selective-risk gain or prior methods cover the proposed mechanism, report a negative result and close/reframe the candidate.
+1. Choose a project license. There is intentionally no license yet; do not imply redistribution rights until the owner selects one and checks upstream data/code terms.
+2. Optionally create a GitHub repository and push after review. No remote is configured and no code has been published.
+3. Validate CI on GitHub Actions after the first push; local equivalents pass.
 
-## Literature follow-up (2026-12-14)
+## Product roadmap
 
-Targeted screening confirms strong neighboring work in VPINN a posteriori estimation, PINN ODE certification, local PINN conformal calibration, residual-aware neural-operator conformal prediction, recovery/goal-oriented error maps, and operator-budget adaptive sampling. Full systematic database search, deduplication, and screening remain open.
+1. Add a user guide showing how to calculate a PINN residual and boundary mismatch for the supported Poisson operator, with sign checks against a manufactured solution.
+2. Add one supported end-to-end adapter for a popular PINN framework only after validating its derivative and boundary semantics; keep the numerical core framework-independent.
+3. Expand to another PDE only with a tested discrete operator, boundary/initial mismatch handling, convergence checks, and explicit assumptions. Do not advertise a generic nonlinear-PDE estimator.
+4. Preserve the research artifact trail and limitations. E028 is a reduced-budget second-PDE selective-risk result with about 4.16x residual-only scoring time; it is not compute matched and does not establish safety or novelty.

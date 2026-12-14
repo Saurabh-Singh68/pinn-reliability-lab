@@ -105,3 +105,10 @@ E026's soft-periodic pilot has been invalidated and labeled in artifacts. E027/E
 
 
 The literature review was extended with a targeted December 14 scan, but remains explicitly non-systematic. Existing work preempts broad localized-estimation, certification, and physics-residual UQ claims. E028 also reveals a 4.16x residual-only evaluation-time cost for the defect estimator in single-run host measurements; no compute-matched decision benefit has been shown.
+
+
+## Software delivery milestone (2026-12-14)
+
+The research repository now also has an installable Python package (`pinn_reliability`) and CLI. It provides (1) a finite-difference 1D Poisson defect solver with explicit uniform-grid/Dirichlet/sign assumptions and boundary mismatch, and (2) retrospective ranking/selective-risk evaluation with case-level bootstrap intervals, paired Wilcoxon tests, and Holm correction. It includes a deterministic synthetic demo, NPZ schemas, contributor guidance, pyproject packaging, and GitHub Actions CI. The package wheel built successfully and the CLI was tested from an isolated project environment. The software remains alpha; no generic nonlinear-PDE claim is made.
+
+Before public redistribution, the repository owner must choose a license; the repo currently has none. The project has not been pushed to a GitHub remote.

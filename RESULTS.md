@@ -129,3 +129,7 @@ The E022 coverage-risk result replicated on 15 newly trained PINNacle Burgers se
 ## E026-E028 — Second nonlinear reference case
 
 E026 is invalid because it omitted learned periodic boundary mismatch; it is excluded. After exact periodicity was enforced by Fourier features in E027, the locked ten-seed Burgers2D holdout E028 showed lower retained-cell error for boundary-aware rejection at 90/75/50% coverage (accepted RMSE/full RMSE 0.907/0.862/0.823 vs residual 1.005/1.005/1.010 and zero-constraint 1.030/1.079/1.180). All six one-sided paired tests survived Holm correction (adjusted p=0.00586). Boundary-aware score time averaged 4.16x residual-only on this host (0.119 vs 0.0288 seconds per model, single-run timings; training excluded), so the evidence is not compute matched. This supports a second-case selective-localization signal under reduced training, but has no online feedback, operational cost or action reward, and does not establish robustness, generality, or novelty. See E026-E028 in `EXPERIMENTS.md`.
+
+## Software package behavior
+
+The alpha package exposes a narrow 1D Poisson defect solver and general offline score-map metrics. Its synthetic quick-start data are illustrative only. Numerical correctness for the solver is tested against a manufactured discrete error; no new scientific result follows from packaging this code. E028 remains the strongest public-benchmark evidence with its stated compute/grid limitations.

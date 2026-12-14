@@ -11,3 +11,15 @@ benchmark/python/
 benchmark/tooling/
 benchmark/uv-cache/
 benchmark/mpl-config/
+
+# Local package/demo artifacts
+examples/demo_scores.npz
+examples/poisson_residual_demo.npz
+examples/poisson_estimates_demo.npz
+__pycache__/
+*.egg-info/
+build/
+dist/
+
+.build-tmp/
+examples/demo_report_installed.json

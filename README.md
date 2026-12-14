@@ -1,79 +1,104 @@
-# Forecast-to-Decision Reliability Lab — PINN research branch
+# PINN Reliability Lab
 
-This folder contains a discovery-stage investigation of localized error estimation for physics-informed neural networks (PINNs). The candidate direction is provisional. No novelty claim is established.
+A lightweight research toolkit for estimating and evaluating spatial error scores from physics-informed neural network (PINN) outputs. It provides a clearly scoped 1D Poisson defect solver that includes soft-boundary mismatch, reusable offline ranking/selective-risk metrics, command-line tools, deterministic examples, and benchmark scripts/results.
 
-## Current status
+**Status: alpha research software.** The toolkit evaluates score maps against known error fields. It does not produce calibrated probabilities, certify a PINN, guarantee safety, or choose a production action. The current benchmark evidence is promising but narrow and not compute matched.
 
-The project combines controlled studies, PINNacle Burgers1D COMSOL-reference trials, and an analytical Poisson1D control. Burgers 20x2/1,000-step holdout ranking improved, but default 100x5 correction maps were highly grid sensitive: on three fresh seeds, a fixed 2x2 refinement reduced norm ratios from 2.29/711.65/4,048.87 to 1.32/1.21/1.13. The refined estimates still overshoot magnitude. Poisson1D verifies an expected linear identity, not novelty. No decision utility or defensible contribution is established.
+## Quick start
 
-## Reproduce
+Requires Python 3.10 or later. The core evaluator uses NumPy and SciPy; the optional PINNacle benchmark workflow has additional PyTorch/DeepXDE dependencies.
 
-The manufactured studies require Python 3.11+, NumPy and SciPy. PINNacle uses a project-local Python 3.9/PyTorch environment; see `benchmark/README.md` for setup and external benchmark reproduction.
-
-```powershell
-python experiments/boundary_defect_control.py
-python experiments/nonlinear_soft_pinn.py
-python experiments/nonlinearity_stress.py
-python experiments/nonlinearity_stress.py 100
-python experiments/analyze_stress_diagnostics.py
-python experiments/random_feature_multimode.py
-python experiments/allen_cahn_random_features.py
-python experiments/allen_cahn_random_features.py 500
-python experiments/allen_cahn_random_features.py 600
-python experiments/analyze_allen_cahn_warning.py
-python experiments/condition_grid_sweep.py
-python experiments/analyze_condition_grid.py
-python experiments/analyze_cross_operator_warning.py
-python experiments/allen_cahn_remainder_proxy.py
-python experiments/analyze_remainder_proxy_transfer.py
-python experiments/make_figures.py
+```bash
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -e .
+python examples/create_demo_data.py
+pinn-reliability estimate-poisson --input examples/poisson_residual_demo.npz --output examples/poisson_estimates_demo.npz
+pinn-reliability evaluate --input examples/demo_scores.npz --output examples/demo_report.json
 python -m unittest discover -s tests -v
 ```
 
-See `configs/experiments.json` for key experiment settings, `data/README.md` for the manufactured data and split policy, `EXPERIMENTS.md` for protocols/failure records, and `RESULTS.md` for interpretation.
+The demonstration data are synthetic and exist only to show the input format and report. They are not experimental evidence. If you do not install the console command, replace `pinn-reliability` with `python -m pinn_reliability` in either example.
 
-## Key result so far
+## Estimate a 1D Poisson defect field
 
-The boundary-aware correction ranked pointwise error better than a zero-boundary local correction on a narrow manufactured 1-D Burgers family. However, an estimated nonlinear-remainder warning proxy did not improve over training residual RMS after within-regime stratification, and the sole severe false-reassurance initialization did not replicate in seed holdout. This supports further testing, not a contribution claim.
+The package includes a working numerical estimator for the specific error equation `-e'' = r` on a uniform 1D grid with Dirichlet endpoint error. Supply residual samples and the known endpoint mismatch; it returns a signed correction and its magnitude. The residual sign convention and assumptions are documented in the API. This method does not support arbitrary coefficients, nonuniform grids, nonlinear PDEs, or provide a certified bound.
 
-## Research logs
+```python
+import numpy as np
+from pinn_reliability import solve_1d_poisson_defect
 
-- `RESEARCH_LOG.md`
-- `NEXT_STEPS.md`
-- `EXPERIMENTS.md`
-- `LITERATURE_REVIEW.md`
-- `RESEARCH_GAPS.md`
-- `RESULTS.md`
-- `PROJECT_STATUS.md`
+x = np.linspace(0.0, 1.0, 401)
+residual = np.zeros_like(x)  # replace with f - L(u_PINN) for your operator
+boundary_error = (0.02, -0.01)  # true boundary value minus PINN boundary value
+signed_error_estimate = solve_1d_poisson_defect(x, residual, boundary_error)
+score_map = np.abs(signed_error_estimate)
+```
 
+The same solver is available from the CLI. Its NPZ input must contain `x` (shared 1D grid), `residual` (shape `(nodes,)` or `(cases, nodes)`), and `boundary_error` (shape `(2,)` or `(cases, 2)`). Optional `case_ids` are allowed. The output NPZ contains `signed_correction` and `score__boundary_aware_defect`. See [the full input schema](docs/INPUT_FORMAT.md).
 
-The warning analyses have now failed cross-PDE transfer: both the h-squared condition threshold and the nonlinear-remainder proxy are operator/setup dependent. E009's holdout warning metrics have very small negative classes; see `EXPERIMENTS.md` and the JSON artifact. No contribution or general safety claim is established.
+## Use your own field data
 
-The 2026-11 a posteriori analysis by F?hrer and Rojas further narrows the gap: their work studies computable residual decomposition and weak boundary treatment for neural PDE approximations (elliptic model problems). See the updated `LITERATURE_REVIEW.md` and `RESEARCH_GAPS.md`. No novelty claim is defensible at this stage.
+Save an NPZ file with an absolute error array and one or more nonnegative score arrays. The first axis represents independent cases (for example, trained seeds); remaining dimensions are spatial cells and are flattened for per-field metrics. Keep all arrays the same shape.
 
+```python
+import numpy as np
+np.savez_compressed(
+    "my_fields.npz",
+    case_ids=np.array(["seed-1", "seed-2"]),
+    error=np.abs(reference - prediction),          # shape: (cases, ...grid...)
+    score__residual=np.abs(pde_residual),          # same shape
+    score__my_estimator=np.abs(my_error_score),    # same shape
+)
+```
 
-## Latest public benchmark result (E013)
+Then run:
 
-On PINNacle's COMSOL Burgers1D reference, a boundary-aware FDM defect map improved held-out seed error ranking over raw residual and a zero-mismatch correction (Spearman 0.930 vs 0.674/0.575; 15 independent holdout seeds). The map overestimated global error magnitude by about 48%. The run used only 1,000 steps and a reduced 20x2 network; no novelty, full-budget reproduction, second-PDE transfer, or decision benefit is established. Reproduce the setup described in `benchmark/README.md`; see `results/pinnacle_burgers_maps_holdout.json`.
+```bash
+pinn-reliability evaluate \
+  --input my_fields.npz \
+  --output my_report.json \
+  --coverages 0.9,0.75,0.5 \
+  --baseline residual \
+  --bootstrap-samples 5000 \
+  --random-seed 123
+```
 
-E014 refined the FDM grid on the same holdout networks: Spearman rose to 0.947 and 0.956, but correction norm overestimation increased to 1.53x and 1.56x, and top-decile recall declined. See `results/pinnacle_burgers_grid_refinement.json` for the repeated-measures grid analysis.
+The JSON report includes per-case Spearman rank correlation, top-error-region recall, retained RMSE after rejecting the highest-score cells, paired bootstrap intervals, exact Wilcoxon tests, and Holm-adjusted comparisons against the selected baseline. Statistical resampling uses independent cases, not spatial cells. With fewer than two cases, comparisons remain descriptive and confidence intervals are omitted.
 
-E019-E020 tested whether two-grid disagreement might detect under-resolved correction maps. Four 100x5 cases showed massive disagreement and severe coarse scale errors; 15 20x2 controls had low disagreement, but refinement worsened pointwise map error and hotspot recall in all 15. This cross-architecture observation is exploratory and confounded; do not interpret it as a calibrated safety alarm. E019/E020 raw files are in `results/`, protocol and limitations in `EXPERIMENTS.md`, and integrity checks in `experiments/validate_pinnacle_grid_consistency.py`.
-E021 reproduced the core residual-driven FDM error-equation implementation in a reduced independent heat-equation check, not a full reproduction of the paper's 10k-step/10k-collocation protocol. Mean relative error-map discrepancy at 16²/32²/64² was 0.0787/0.0180/0.00433 for the defect estimate and 0.1129/0.0262/0.00634 for direct FDM. Three seeds only; exact Wilcoxon p=.125 at every grid. The outcome reinforces that FDM defect error maps for hard-constrained linear PINNs are prior art and provides only an implementation sanity check. See `EXPERIMENTS.md`, `LITERATURE_REVIEW.md`, and results artifacts.
+`error` is required only for retrospective evaluation. Never expose reference errors to a live scoring or action-selection policy. Scores are rankings, not calibrated risk probabilities. Tied scores are handled deterministically.
 
+## What the current experiments show
 
-E022 reports a simulated fixed-coverage abstention trade-off on the E013 Burgers holdout: boundary-aware score rejection at 90/75/50% coverage retained cells with mean RMSE 0.812/0.511/0.140 times full-domain RMSE, outperforming residual and zero-constraint scores in this sample. The same holdout was reused; this is not independent confirmation or a deployment guarantee. See the experiment logs and CSV/JSON/SVG outputs.
+The strongest result is E028: a fresh ten-seed evaluation on PINNacle Burgers2D found that boundary-aware defect scores reduced accepted-cell RMSE versus residual-only and zero-initial-mismatch score baselines at 90%, 75%, and 50% fixed coverage. All six paired comparisons survived Holm correction. The evaluator took about 4.16× the residual-only score time in single-run host measurements, so this is not a compute-matched result. Models used 500 training steps and a coarse 32×32 interpolated reference grid. The result supports further investigation, not a broad generalization or safety claim.
 
+An earlier soft-periodic Burgers2D pilot (E026) is invalid and explicitly quarantined because its defect solver omitted the learned periodic boundary mismatch. The corrected exact-periodic development/holdout protocol is E027/E028.
 
-E023 attempted trajectory-level conformal error bands. Raw residual/defect-based local scaling produced extreme mean widths and imperfect small-sample coverage, while a global constant band was much more compact. This negative result is documented with exact intervals and does not disprove conformal guarantees; it exposes the problem of local score maps approaching zero. The closest 2026 local conformal PINN work is now included in the literature review.
+## Reproducibility and benchmark data
 
+- Install/test the reusable evaluator with `python -m pip install -e .` and `python -m unittest discover -s tests -v`.
+- Run CI locally with the same commands; GitHub Actions checks Python 3.10–3.12.
+- PINNacle training/evaluation instructions and reduced-budget caveats are in [benchmark/README.md](benchmark/README.md). The external checkout is excluded from Git; setup instructions describe how to obtain it.
+- Experiment protocols and negative results: [EXPERIMENTS.md](EXPERIMENTS.md).
+- Results and limitations: [RESULTS.md](RESULTS.md) and [PROJECT_STATUS.md](PROJECT_STATUS.md).
+- Prior work and the still-incomplete targeted review: [LITERATURE_REVIEW.md](LITERATURE_REVIEW.md).
+- Reproducible settings: [configs/experiments.json](configs/experiments.json).
 
-E024 selected a local-score floor using only development seeds, calibrated on a separate old seed block, and tested on 15 newly trained seeds. All three local-score floors collapsed to rho=1.0 in development; fresh-test local simultaneous bands covered well but were wider than a simple global constant band. This independently supports dropping the current local max-ratio interval branch for Burgers. See E024 in the logs.
+## Repository map
 
+- `pinn_reliability/`: installable Poisson defect solver, score-map metrics, and CLI
+- `docs/`: input schema and research README archive
+- `experiments/`: controlled studies, PINNacle runners, and independent artifact validators
+- `tests/`: numerical and package tests
+- `results/`: tracked CSV, JSON, and SVG experiment artifacts
+- `benchmark/`: environment/setup instructions; upstream PINNacle checkout is intentionally untracked
+- `data/`: data provenance, interpolation, and split notes
 
-E025 independently replicated E022's selective-risk pattern on 15 new Burgers PINNs (seeds 111–125): boundary-aware rejection retained cells with RMSE 0.795/0.472/0.125 times full-domain RMSE at 90/75/50% coverage, beating residual and zero-constraint scores in paired tests. This is a fresh seed block for the same PDE/architecture, not cross-case generalization.
+## Project maturity and contribution
 
+This project is a reproducible experimental toolkit, not a completed research contribution. The literature review is not yet systematic. Established work already covers finite-difference defect estimation, variational a posteriori PINN estimates, conformal PINN uncertainty, residual-informed neural-operator calibration, adaptive sampling, and cost accounting. The project has not established an incremental decision benefit under matched compute, delayed or selectively missing feedback, or unseen environments. See [NEXT_STEPS.md](NEXT_STEPS.md).
 
-## E028 second nonlinear reference check
+## License
 
-A fresh ten-seed study on PINNacle Burgers2D extends the earlier Burgers1D tests. Under reduced 500-step training and a coarse 32x32 evaluation grid, a boundary-aware FDM defect score improved fixed-coverage spatial rejection versus residual and zero-initial-mismatch baselines. This supports further work but does not establish a useful online policy, deployment safety, or novelty. E026's soft-periodic pilot was invalidated due to a boundary-condition mismatch and is explicitly excluded. See `EXPERIMENTS.md`, `RESULTS.md`, and `benchmark/README.md`.
+No redistribution license has been selected yet. See [DISTRIBUTION_RIGHTS.md](DISTRIBUTION_RIGHTS.md); choose a license before accepting outside contributions or redistributing the code as a library. The upstream PINNacle benchmark has its own terms, which remain applicable to its files and outputs.

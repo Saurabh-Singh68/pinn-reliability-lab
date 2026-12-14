@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pinn-reliability-lab"
+version = "0.1.0"
+description = "Offline evaluation tools for spatial error scores from physics-informed neural networks"
+readme = "README.md"
+requires-python = ">=3.10"
+keywords = ["PINN", "physics-informed neural networks", "error estimation", "selective risk"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+dev = ["build>=1.2", "ruff>=0.6"]
+benchmark = ["torch>=2.0", "deepxde>=1.12"]
+
+[project.scripts]
+pinn-reliability = "pinn_reliability.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pinn_reliability*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
