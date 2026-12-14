@@ -22,4 +22,5 @@ build/
 dist/
 
 .build-tmp/
+.tools/
 examples/demo_report_installed.json
